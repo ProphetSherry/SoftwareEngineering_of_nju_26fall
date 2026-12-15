@@ -1,0 +1,19 @@
+Internal ctest changing into directory: exp3/build
+Test project exp3/build
+    Start 1: core_workflows
+1/5 Test #1: core_workflows ...................   Passed    5.70 sec
+    Start 2: csv_cell
+2/5 Test #2: csv_cell .........................   Passed    0.00 sec
+    Start 3: paid_ticket_flow
+3/5 Test #3: paid_ticket_flow .................   Passed    0.14 sec
+    Start 4: organizer_chinese_input
+4/5 Test #4: organizer_chinese_input ..........   Passed    0.66 sec
+    Start 5: all_ui_buttons
+5/5 Test #5: all_ui_buttons ...................   Passed    4.11 sec
+
+100% tests passed, 0 tests failed out of 5
+
+Label Time Summary:
+integration    =   0.14 sec*proc (1 test)
+
+Total Test time (real) =  10.62 sec

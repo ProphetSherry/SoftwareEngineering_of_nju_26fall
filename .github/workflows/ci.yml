@@ -1,0 +1,30 @@
+name: Campus Tickets CI
+
+on:
+  push:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: exp3
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install C++ and Qt dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y build-essential cmake qtbase5-dev libsqlite3-dev libcrypt-dev fonts-noto-cjk
+      - name: Configure
+        run: cmake -S . -B build -DBUILD_TESTING=ON -DBUILD_GUI=ON
+      - name: Build
+        run: cmake --build build --parallel 2
+      - name: Run all CTest suites
+        run: ctest --test-dir build --output-on-failure --no-tests=error
