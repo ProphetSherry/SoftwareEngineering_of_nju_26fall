@@ -1,0 +1,48 @@
+-- The CXX compiler identification is GNU 13.3.0
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Found SQLite3: /home/chianti/26fall/SE/exp3/build/deps/usr/include (found version "3.45.1") 
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Success
+-- Found Threads: TRUE  
+-- Found Python3: /home/chianti/miniconda3/bin/python3 (found version "3.13.12") found components: Interpreter 
+-- Configuring done (10.1s)
+-- Generating done (0.0s)
+-- Build files have been written to: /home/chianti/26fall/SE/exp4/project/build
+[  8%] Building CXX object CMakeFiles/campus_core.dir/src/service.cpp.o
+[  8%] Building CXX object CMakeFiles/campus_core.dir/src/database.cpp.o
+[ 12%] Linking CXX static library libcampus_core.a
+[ 12%] Built target campus_core
+[ 20%] Building CXX object CMakeFiles/campus_cli.dir/src/cli.cpp.o
+[ 20%] Building CXX object CMakeFiles/campus_gui.dir/src/main.cpp.o
+[ 25%] Linking CXX executable campus_cli
+[ 25%] Built target campus_cli
+[ 29%] Building CXX object CMakeFiles/campus_tests.dir/tests/core_tests.cpp.o
+[ 33%] Building CXX object CMakeFiles/campus_gui.dir/src/window.cpp.o
+[ 37%] Linking CXX executable campus_tests
+[ 37%] Built target campus_tests
+[ 41%] Building CXX object CMakeFiles/repair_tests.dir/tests/repair_tests.cpp.o
+[ 45%] Linking CXX executable repair_tests
+[ 45%] Built target repair_tests
+[ 50%] Building CXX object CMakeFiles/csv_cell_tests.dir/tests/csv_cell_tests.cpp.o
+[ 54%] Linking CXX executable csv_cell_tests
+[ 58%] Linking CXX executable campus_gui
+[ 58%] Built target csv_cell_tests
+[ 62%] Building CXX object CMakeFiles/ticket_integration.dir/tests/ticket_integration.cpp.o
+[ 62%] Built target campus_gui
+[ 66%] Building CXX object CMakeFiles/campus_benchmark.dir/tools/benchmark.cpp.o
+[ 70%] Linking CXX executable ticket_integration
+[ 70%] Built target ticket_integration
+[ 75%] Building CXX object CMakeFiles/campus_gui_tests.dir/tests/gui_tests.cpp.o
+[ 79%] Linking CXX executable campus_benchmark
+[ 79%] Built target campus_benchmark
+[ 83%] Building CXX object CMakeFiles/campus_button_tests.dir/tests/button_tests.cpp.o
+[ 87%] Building CXX object CMakeFiles/campus_gui_tests.dir/src/window.cpp.o
+[ 91%] Building CXX object CMakeFiles/campus_button_tests.dir/src/window.cpp.o
+[ 95%] Linking CXX executable campus_gui_tests
+[ 95%] Built target campus_gui_tests
+[100%] Linking CXX executable campus_button_tests
+[100%] Built target campus_button_tests

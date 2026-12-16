@@ -1,30 +1,33 @@
-name: Campus Tickets CI
-
+name: Campus Tickets Exp4 CI
+# Run every push and pull request, or trigger manually from Actions.
 on:
   push:
   pull_request:
-    branches: [main]
   workflow_dispatch:
-
 permissions:
   contents: read
-
 jobs:
   build-and-test:
     runs-on: ubuntu-24.04
     timeout-minutes: 15
-    defaults:
-      run:
-        working-directory: exp3
     steps:
       - uses: actions/checkout@v4
-      - name: Install C++ and Qt dependencies
+      - name: Locate project
+        run: |
+          if [ -f exp4/project/CMakeLists.txt ]; then
+            echo "PROJECT_DIR=exp4/project" >> "$GITHUB_ENV"
+          else
+            echo "PROJECT_DIR=." >> "$GITHUB_ENV"
+          fi
+      - name: Install C++ Qt and analysis dependencies
         run: |
           sudo apt-get update
-          sudo apt-get install -y build-essential cmake qtbase5-dev libsqlite3-dev libcrypt-dev fonts-noto-cjk
-      - name: Configure
-        run: cmake -S . -B build -DBUILD_TESTING=ON -DBUILD_GUI=ON
-      - name: Build
-        run: cmake --build build --parallel 2
-      - name: Run all CTest suites
-        run: ctest --test-dir build --output-on-failure --no-tests=error
+          sudo apt-get install -y build-essential cmake qtbase5-dev libsqlite3-dev libcrypt-dev fonts-noto-cjk cppcheck
+      - name: Configure and build all tests
+        run: |
+          cmake -S "$PROJECT_DIR" -B build-exp4 -DBUILD_GUI=ON -DBUILD_TESTING=ON
+          cmake --build build-exp4 --parallel 2
+      - name: Run all CTest suites including repairs
+        run: ctest --test-dir build-exp4 --output-on-failure --no-tests=error
+      - name: Check CSV coverage
+        run: bash "$PROJECT_DIR/tools/csv-coverage.sh"

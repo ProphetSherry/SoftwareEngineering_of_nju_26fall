@@ -1,0 +1,448 @@
+Internal ctest changing into directory: /home/chianti/26fall/SE/exp4/project/build
+UpdateCTestConfiguration  from :/home/chianti/26fall/SE/exp4/project/build/DartConfiguration.tcl
+Parse Config file:/home/chianti/26fall/SE/exp4/project/build/DartConfiguration.tcl
+UpdateCTestConfiguration  from :/home/chianti/26fall/SE/exp4/project/build/DartConfiguration.tcl
+Parse Config file:/home/chianti/26fall/SE/exp4/project/build/DartConfiguration.tcl
+Test project /home/chianti/26fall/SE/exp4/project/build
+Constructing a list of tests
+Done constructing a list of tests
+Updating test list for fixtures
+Added 0 tests to meet fixture requirements
+Checking test dependency graph...
+Checking test dependency graph end
+test 1
+    Start 1: core_workflows
+
+1: Test command: /home/chianti/26fall/SE/exp4/project/build/campus_tests
+1: Working Directory: /home/chianti/26fall/SE/exp4/project/build
+1: Test timeout computed to be: 1500
+1: PASS complete_published_edit
+1: PASS complete_published_edit_protection
+1: PASS queue_and_cancellation
+1: PASS payment_and_refund
+1: PASS timeout_boundary
+1: PASS seats_checkin_absence
+1: PASS review_gates
+1: PASS edit_and_notifications
+1: PASS expiry_and_privacy
+1: PASS rollback_backup_csv
+1: PASS concurrent_last_seat
+1: PASS draft_validation
+1: PASS draft_editing
+1: PASS published_ticket_protection
+1: PASS original_ticket_queue
+1: PASS cancellation_gates_and_history
+1: PASS assignment_management
+1: PASS assignment_time_conflicts
+1: PASS assignment_time_edit_protection
+1: PASS concurrent_checker_schedule
+1: PASS complete_draft_workflow
+1: PASS draft_partial_and_rollback
+1: PASS review_withdrawal_lifecycle
+1: PASS concurrent_review_withdrawal
+1: PASS account_editing
+1: PASS account_edit_history_and_rollback
+1: 174 assertions, 26 scenarios, 0 failures
+1/6 Test #1: core_workflows ...................   Passed    5.09 sec
+test 2
+    Start 2: repaired_defects
+
+2: Test command: /home/chianti/miniconda3/bin/python3 "/home/chianti/26fall/SE/exp4/project/tools/run-repair-tests.py" "/home/chianti/26fall/SE/exp4/project/build/repair_tests"
+2: Working Directory: /home/chianti/26fall/SE/exp4/project/build
+2: Test timeout computed to be: 1500
+2: PASS R01 checker cannot read complete version snapshots
+2: PASS R02 expiry releases capacity before admission without Tick
+2: PASS R03 five protected paths rejected; database integrity preserved
+2: PASS R04 zero-byte backup repaired, reopened and integrity checked
+2: 4/4 fixed behaviors verified
+2/6 Test #2: repaired_defects .................   Passed    0.40 sec
+test 3
+    Start 3: csv_cell
+
+3: Test command: /home/chianti/26fall/SE/exp4/project/build/csv_cell_tests
+3: Working Directory: /home/chianti/26fall/SE/exp4/project/build
+3: Test timeout computed to be: 1500
+3: PASS empty
+3: PASS single
+3: PASS utf8
+3: PASS comma
+3: PASS quote
+3: PASS adjacent_quotes
+3: PASS mixed
+3: PASS embedded_crlf
+3: PASS equals_only
+3: PASS plus
+3: PASS minus
+3: PASS at
+3: PASS tab
+3: PASS carriage_return
+3: PASS internal_equals
+3: PASS already_prefixed
+3: PASS formula_quotes
+3: PASS long_field
+3/6 Test #3: csv_cell .........................   Passed    0.01 sec
+test 4
+    Start 4: paid_ticket_flow
+
+4: Test command: /home/chianti/26fall/SE/exp4/project/build/ticket_integration
+4: Working Directory: /home/chianti/26fall/SE/exp4/project/build
+4: Test timeout computed to be: 1500
+4: PASS participant cannot see unapproved event
+4: PASS approved event, session and ticket visible
+4: PASS participant order visible to organizer as pending
+4: PASS underpayment rejected with unchanged registration and receipts
+4: PASS exact payment confirms registration
+4: PASS scheduler assigns seat at deadline
+4: PASS early check-in rejected
+4: PASS check-in accepted at start, duplicate rejected, payment hidden from checker
+4: PASS first check-in time survives database reopen
+4: PASS statistics count one checked seat
+4: PASS filtered CSV contains exactly the original paid and checked order
+4/6 Test #4: paid_ticket_flow .................   Passed    0.13 sec
+test 5
+    Start 5: organizer_chinese_input
+
+5: Test command: /home/chianti/26fall/SE/exp4/project/build/campus_gui_tests
+5: Working Directory: /home/chianti/26fall/SE/exp4/project/build
+5: Environment variables: 
+5:  QT_QPA_PLATFORM=offscreen
+5: Test timeout computed to be: 20
+5: This plugin does not support setParent!
+5: This plugin does not support setParent!
+5: This plugin does not support setParent!
+5: This plugin does not support setParent!
+5: PASS activity-card withdrawal and edit resubmission
+5: PASS admin account editor saves Chinese name and corrected role
+5: PASS complete draft editor, multiple sessions and tickets, submission and approval
+5: PASS organizer Chinese input and draft persistence in main window
+5/6 Test #5: organizer_chinese_input ..........   Passed    0.62 sec
+test 6
+    Start 6: all_ui_buttons
+
+6: Test command: /home/chianti/26fall/SE/exp4/project/build/campus_button_tests "/home/chianti/26fall/SE/exp4/project/evidence/button-tests.json"
+6: Working Directory: /home/chianti/26fall/SE/exp4/project/build
+6: Environment variables: 
+6:  QT_QPA_PLATFORM=offscreen
+6: Test timeout computed to be: 180
+6: PASS L01 登录页底部三个导航
+6: PASS L02 首次使用 · 初始化管理员
+6: This plugin does not support propagateSizeHints()
+6: PASS L03 重复初始化
+6: This plugin does not support propagateSizeHints()
+6: PASS L04 登录错误密码
+6: PASS L05 密码框回车登录
+6: This plugin does not support raise()
+6: This plugin does not support grabbing the keyboard
+6: PASS L06 右上角更多菜单
+6: PASS L07 退出登录
+6: PASS N01 student 登录
+6: PASS N02 student → 发现活动
+6: PASS N03 student → 我的报名
+6: PASS N04 student → 操作记录
+6: PASS N-MSG 消息通知
+6: PASS N05 student 退出
+6: PASS N06 organizer 登录
+6: PASS N07 organizer → 我的活动
+6: PASS N08 organizer → 报名与收退款
+6: PASS N09 organizer → 统计与导出
+6: PASS N10 organizer → 操作记录
+6: PASS N-REQ 我的申请菜单与页面按钮
+6: PASS N11 organizer 退出
+6: PASS N12 admin 登录
+6: PASS N13 admin → 活动审核
+6: PASS N14 admin → 账号管理
+6: PASS N15 admin → 检票分配
+6: PASS N16 admin → 操作记录
+6: PASS N17 admin 退出
+6: PASS N18 checker 登录
+6: PASS N19 checker → 分配场次与检票
+6: PASS N20 checker 退出
+6: This plugin does not support propagateSizeHints()
+6: PASS P01 筛选取消
+6: This plugin does not support propagateSizeHints()
+6: PASS P02 筛选确认
+6: PASS P03 搜索框回车
+6: This plugin does not support propagateSizeHints()
+6: PASS P04 清空组合筛选
+6: PASS P05 类别地点日期下拉框
+6: PASS P06 查看活动
+6: PASS P07 返回发现活动
+6: PASS P08 选择票种
+6: PASS P09 票种单选按钮
+6: PASS P10 返回活动详情
+6: PASS P11 确认报名
+6: PASS P12 取消报名卡片按钮
+6: This plugin does not support propagateSizeHints()
+6: PASS P13 重复报名拦截
+6: PASS P14 取消本人报名菜单
+6: PASS P15 多个票种单选与价格更新
+6: This plugin does not support setParent!
+6: This plugin does not support setParent!
+6: PASS D01 新建活动与取消返回
+6: This plugin does not support setParent!
+6: This plugin does not support setParent!
+6: This plugin does not support propagateSizeHints()
+6: PASS D02 保存空名称
+6: PASS D03 添加场次 ＋
+6: PASS D04 移除此场次
+6: PASS D05 添加票种 ＋
+6: PASS D06 移除此票种
+6: PASS D07 按容量生成座位编号
+6: PASS D08 保存活动草稿
+6: This plugin does not support setParent!
+6: This plugin does not support setParent!
+6: PASS D09 编辑活动卡片
+6: PASS D10 卡片提交发布审核
+6: PASS D11 查看待审核申请
+6: PASS D12 撤回申请卡片按钮
+6: PASS D13 菜单提交发布审核
+6: PASS D14 撤回待审核申请活动按钮
+6: This plugin does not support setParent!
+6: This plugin does not support setParent!
+6: This plugin does not support propagateSizeHints()
+6: PASS D14B 提交不合法时间
+6: This plugin does not support setParent!
+6: This plugin does not support setParent!
+6: PASS D15 保存并提交发布审核
+6: This plugin does not support propagateSizeHints()
+6: PASS D16 查看原版本与申请内容
+6: This plugin does not support propagateSizeHints()
+6: PASS D16B 查看原内容与候选内容菜单
+6: PASS D17 撤回选中申请菜单
+6: This plugin does not support propagateSizeHints()
+6: This plugin does not support propagateSizeHints()
+6: PASS D18 管理员批准首次发布
+6: This plugin does not support propagateSizeHints()
+6: PASS O01 添加场次取消
+6: This plugin does not support propagateSizeHints()
+6: PASS O02 添加场次确认
+6: This plugin does not support propagateSizeHints()
+6: This plugin does not support propagateSizeHints()
+6: PASS O03 添加票种取消选择
+6: This plugin does not support propagateSizeHints()
+6: This plugin does not support propagateSizeHints()
+6: This plugin does not support propagateSizeHints()
+6: PASS O04 添加票种确认
+6: This plugin does not support propagateSizeHints()
+6: This plugin does not support propagateSizeHints()
+6: This plugin does not support propagateSizeHints()
+6: This plugin does not support propagateSizeHints()
+6: PASS O04B 新增票种座位冲突
+6: This plugin does not support propagateSizeHints()
+6: This plugin does not support propagateSizeHints()
+6: This plugin does not support propagateSizeHints()
+6: This plugin does not support propagateSizeHints()
+6: PASS O05 编辑草稿场次取消
+6: This plugin does not support propagateSizeHints()
+6: This plugin does not support propagateSizeHints()
+6: This plugin does not support propagateSizeHints()
+6: This plugin does not support propagateSizeHints()
+6: This plugin does not support propagateSizeHints()
+6: This plugin does not support propagateSizeHints()
+6: This plugin does not support propagateSizeHints()
+6: This plugin does not support propagateSizeHints()
+6: This plugin does not support propagateSizeHints()
+6: This plugin does not support propagateSizeHints()
+6: This plugin does not support propagateSizeHints()
+6: This plugin does not support propagateSizeHints()
+6: This plugin does not support propagateSizeHints()
+6: This plugin does not support propagateSizeHints()
+6: PASS O06 编辑草稿场次确认
+6: This plugin does not support propagateSizeHints()
+6: This plugin does not support propagateSizeHints()
+6: This plugin does not support propagateSizeHints()
+6: This plugin does not support propagateSizeHints()
+6: This plugin does not support propagateSizeHints()
+6: This plugin does not support propagateSizeHints()
+6: This plugin does not support propagateSizeHints()
+6: This plugin does not support propagateSizeHints()
+6: This plugin does not support propagateSizeHints()
+6: This plugin does not support propagateSizeHints()
+6: PASS O07 编辑草稿票种确认
+6: This plugin does not support propagateSizeHints()
+6: This plugin does not support propagateSizeHints()
+6: This plugin does not support propagateSizeHints()
+6: This plugin does not support propagateSizeHints()
+6: This plugin does not support propagateSizeHints()
+6: This plugin does not support propagateSizeHints()
+6: This plugin does not support propagateSizeHints()
+6: This plugin does not support propagateSizeHints()
+6: This plugin does not support propagateSizeHints()
+6: This plugin does not support propagateSizeHints()
+6: This plugin does not support propagateSizeHints()
+6: PASS O07B 编辑票种重复座位
+6: This plugin does not support propagateSizeHints()
+6: This plugin does not support propagateSizeHints()
+6: This plugin does not support propagateSizeHints()
+6: This plugin does not support propagateSizeHints()
+6: PASS O08 删除票种取消
+6: This plugin does not support propagateSizeHints()
+6: This plugin does not support propagateSizeHints()
+6: This plugin does not support propagateSizeHints()
+6: This plugin does not support propagateSizeHints()
+6: This plugin does not support propagateSizeHints()
+6: This plugin does not support propagateSizeHints()
+6: PASS O09 删除草稿票种
+6: This plugin does not support propagateSizeHints()
+6: This plugin does not support propagateSizeHints()
+6: This plugin does not support propagateSizeHints()
+6: This plugin does not support propagateSizeHints()
+6: PASS O10 删除草稿场次
+6: PASS O11 删除草稿菜单
+6: PASS O12 删除草稿卡片
+6: PASS R01 已发布编辑取消
+6: PASS R02 编辑活动 / 申请发布后修改
+6: This plugin does not support propagateSizeHints()
+6: This plugin does not support propagateSizeHints()
+6: This plugin does not support propagateSizeHints()
+6: This plugin does not support propagateSizeHints()
+6: This plugin does not support propagateSizeHints()
+6: This plugin does not support propagateSizeHints()
+6: This plugin does not support propagateSizeHints()
+6: This plugin does not support propagateSizeHints()
+6: This plugin does not support propagateSizeHints()
+6: This plugin does not support propagateSizeHints()
+6: This plugin does not support propagateSizeHints()
+6: This plugin does not support propagateSizeHints()
+6: PASS R03 为修改申请添加场次变更
+6: This plugin does not support propagateSizeHints()
+6: This plugin does not support propagateSizeHints()
+6: This plugin does not support propagateSizeHints()
+6: This plugin does not support propagateSizeHints()
+6: This plugin does not support propagateSizeHints()
+6: This plugin does not support propagateSizeHints()
+6: This plugin does not support propagateSizeHints()
+6: This plugin does not support propagateSizeHints()
+6: This plugin does not support propagateSizeHints()
+6: PASS R04 修改申请中新增票种
+6: This plugin does not support propagateSizeHints()
+6: This plugin does not support propagateSizeHints()
+6: This plugin does not support propagateSizeHints()
+6: This plugin does not support propagateSizeHints()
+6: This plugin does not support propagateSizeHints()
+6: This plugin does not support propagateSizeHints()
+6: This plugin does not support propagateSizeHints()
+6: This plugin does not support propagateSizeHints()
+6: This plugin does not support propagateSizeHints()
+6: This plugin does not support propagateSizeHints()
+6: This plugin does not support propagateSizeHints()
+6: PASS R05 修改申请中修改原票种
+6: This plugin does not support propagateSizeHints()
+6: This plugin does not support propagateSizeHints()
+6: PASS R06 通过审核取消
+6: This plugin does not support propagateSizeHints()
+6: This plugin does not support propagateSizeHints()
+6: PASS R07 通过审核确认
+6: This plugin does not support propagateSizeHints()
+6: This plugin does not support propagateSizeHints()
+6: This plugin does not support propagateSizeHints()
+6: PASS R08 拒绝申请空原因
+6: This plugin does not support propagateSizeHints()
+6: This plugin does not support propagateSizeHints()
+6: PASS R09 拒绝申请有效原因
+6: This plugin does not support propagateSizeHints()
+6: This plugin does not support propagateSizeHints()
+6: PASS R-C1 申请取消 event
+6: This plugin does not support propagateSizeHints()
+6: This plugin does not support propagateSizeHints()
+6: PASS R-CA1 批准取消 event
+6: This plugin does not support propagateSizeHints()
+6: This plugin does not support propagateSizeHints()
+6: This plugin does not support propagateSizeHints()
+6: This plugin does not support propagateSizeHints()
+6: PASS R-C2 申请取消 session
+6: This plugin does not support propagateSizeHints()
+6: This plugin does not support propagateSizeHints()
+6: PASS R-CA2 批准取消 session
+6: This plugin does not support propagateSizeHints()
+6: This plugin does not support propagateSizeHints()
+6: This plugin does not support propagateSizeHints()
+6: This plugin does not support propagateSizeHints()
+6: This plugin does not support propagateSizeHints()
+6: This plugin does not support propagateSizeHints()
+6: PASS R-C3 申请取消 ticket
+6: This plugin does not support propagateSizeHints()
+6: This plugin does not support propagateSizeHints()
+6: PASS R-CA3 批准取消 ticket
+6: This plugin does not support propagateSizeHints()
+6: PASS A01 创建新账号取消
+6: This plugin does not support propagateSizeHints()
+6: PASS A02 创建新账号确认
+6: This plugin does not support propagateSizeHints()
+6: This plugin does not support propagateSizeHints()
+6: PASS A03 重复账号创建
+6: This plugin does not support propagateSizeHints()
+6: This plugin does not support propagateSizeHints()
+6: PASS A04 创建账号短密码
+6: PASS A05 编辑 › 与取消返回
+6: PASS A06 保存账号修改
+6: PASS A07 启用 / 停用菜单
+6: PASS A07B 停用及重新启用菜单
+6: PASS A08 编辑账号菜单
+6: This plugin does not support propagateSizeHints()
+6: PASS A08B 编辑角色与空姓名拒绝
+6: PASS A09 保护当前管理员
+6: This plugin does not support propagateSizeHints()
+6: PASS A09B 当前管理员停用菜单
+6: PASS A10 确认分配
+6: PASS A11 新增候选排除重复
+6: PASS A12 确认撤销分配
+6: PASS A13 活动场次人员联动
+6: PASS A14 刷新与时间冲突过滤
+6: PASS A15 创建新人员后刷新
+6: PASS A16 已结束场次切换与撤销
+6: This plugin does not support propagateSizeHints()
+6: PASS M01 确认线下收款 → 否
+6: This plugin does not support propagateSizeHints()
+6: PASS M02 确认线下收款 → 是
+6: This plugin does not support propagateSizeHints()
+6: This plugin does not support propagateSizeHints()
+6: PASS M03 重复确认收款菜单
+6: This plugin does not support propagateSizeHints()
+6: This plugin does not support propagateSizeHints()
+6: This plugin does not support propagateSizeHints()
+6: PASS M04 确认线下退款 → 否
+6: This plugin does not support propagateSizeHints()
+6: This plugin does not support propagateSizeHints()
+6: This plugin does not support propagateSizeHints()
+6: PASS M05 确认线下退款 → 是
+6: PASS M06 报名状态筛选
+6: PASS M06A 活动与场次联动筛选
+6: This plugin does not support propagateSizeHints()
+6: This plugin does not support propagateSizeHints()
+6: PASS M07 异常实收金额取消
+6: This plugin does not support propagateSizeHints()
+6: This plugin does not support propagateSizeHints()
+6: PASS M08 登记异常实收确认
+6: This plugin does not support propagateSizeHints()
+6: This plugin does not support propagateSizeHints()
+6: This plugin does not support propagateSizeHints()
+6: PASS M09 确认已完成线下全额退款菜单
+6: PASS Q01 活动场次票种状态筛选
+6: This plugin does not support propagateSizeHints()
+6: PASS Q02 导出CSV取消
+6: This plugin does not support propagateSizeHints()
+6: PASS Q03 导出CSV保存
+6: PASS Q04 查询日志有效组合
+6: PASS Q05 查询日志空结果与SQL字符
+6: PASS Q06 检查数据完整性
+6: This plugin does not support propagateSizeHints()
+6: PASS Q07 备份数据库取消
+6: This plugin does not support propagateSizeHints()
+6: PASS Q08 备份数据库保存与恢复读取
+6: This plugin does not support propagateSizeHints()
+6: PASS Q09 完整性异常提示
+6: PASS Q10 参与者查询他人日志
+6: PASS C01 核验并签到卡片按钮
+6: This plugin does not support propagateSizeHints()
+6: PASS C02 重复签到菜单
+6: PASS C03 未分配场次名单隔离
+6: 135 cases, 0 failures, 1131 assertions
+6/6 Test #6: all_ui_buttons ...................   Passed    3.47 sec
+
+100% tests passed, 0 tests failed out of 6
+
+Label Time Summary:
+integration    =   0.13 sec*proc (1 test)
+
+Total Test time (real) =   9.74 sec

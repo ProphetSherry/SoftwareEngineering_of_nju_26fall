@@ -1,0 +1,79 @@
+-- The CXX compiler identification is GNU 13.3.0
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/g++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Found SQLite3: /home/chianti/26fall/SE/exp3/build/deps/usr/include (found version "3.45.1") 
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Success
+-- Found Threads: TRUE  
+-- Found Python3: /home/chianti/miniconda3/bin/python3 (found version "3.13.12") found components: Interpreter 
+-- Configuring done (7.1s)
+-- Generating done (0.0s)
+-- Build files have been written to: /home/chianti/26fall/SE/exp4/project/build-csv-coverage
+[ 20%] Building CXX object CMakeFiles/campus_core.dir/src/database.cpp.o
+[ 40%] Building CXX object CMakeFiles/campus_core.dir/src/service.cpp.o
+[ 60%] Linking CXX static library libcampus_core.a
+[ 60%] Built target campus_core
+[ 80%] Building CXX object CMakeFiles/csv_cell_tests.dir/tests/csv_cell_tests.cpp.o
+[100%] Linking CXX executable csv_cell_tests
+[100%] Built target csv_cell_tests
+Internal ctest changing into directory: /home/chianti/26fall/SE/exp4/project/build-csv-coverage
+UpdateCTestConfiguration  from :/home/chianti/26fall/SE/exp4/project/build-csv-coverage/DartConfiguration.tcl
+Parse Config file:/home/chianti/26fall/SE/exp4/project/build-csv-coverage/DartConfiguration.tcl
+UpdateCTestConfiguration  from :/home/chianti/26fall/SE/exp4/project/build-csv-coverage/DartConfiguration.tcl
+Parse Config file:/home/chianti/26fall/SE/exp4/project/build-csv-coverage/DartConfiguration.tcl
+Test project /home/chianti/26fall/SE/exp4/project/build-csv-coverage
+Constructing a list of tests
+Done constructing a list of tests
+Updating test list for fixtures
+Added 0 tests to meet fixture requirements
+Checking test dependency graph...
+Checking test dependency graph end
+test 3
+    Start 3: csv_cell
+
+3: Test command: /home/chianti/26fall/SE/exp4/project/build-csv-coverage/csv_cell_tests
+3: Working Directory: /home/chianti/26fall/SE/exp4/project/build-csv-coverage
+3: Test timeout computed to be: 1500
+3: PASS empty
+3: PASS single
+3: PASS utf8
+3: PASS comma
+3: PASS quote
+3: PASS adjacent_quotes
+3: PASS mixed
+3: PASS embedded_crlf
+3: PASS equals_only
+3: PASS plus
+3: PASS minus
+3: PASS at
+3: PASS tab
+3: PASS carriage_return
+3: PASS internal_equals
+3: PASS already_prefixed
+3: PASS formula_quotes
+3: PASS long_field
+1/1 Test #3: csv_cell .........................   Passed    0.00 sec
+
+The following tests passed:
+	csv_cell
+
+100% tests passed, 0 tests failed out of 1
+
+Total Test time (real) =   0.00 sec
+GCC 13.3.0 campus::CsvCell calls: 18
+Line coverage: 12/12 = 100.00%
+src/database.cpp:337 hits=18
+src/database.cpp:338 hits=18
+src/database.cpp:339 hits=31
+src/database.cpp:340 hits=13
+src/database.cpp:341 hits=7
+src/database.cpp:343 hits=18
+src/database.cpp:344 hits=4170
+src/database.cpp:345 hits=4152
+src/database.cpp:346 hits=7
+src/database.cpp:348 hits=4152
+src/database.cpp:350 hits=36
+src/database.cpp:351 hits=18

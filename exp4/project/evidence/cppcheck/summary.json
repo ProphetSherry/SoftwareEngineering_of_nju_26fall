@@ -1,0 +1,38 @@
+{
+  "version": "Cppcheck 2.13.0",
+  "by_severity": {
+    "information": 170,
+    "style": 27
+  },
+  "by_id": {
+    "missingIncludeSystem": 169,
+    "useStlAlgorithm": 19,
+    "constParameter": 1,
+    "knownConditionTrueFalse": 2,
+    "constParameterReference": 1,
+    "redundantAssignment": 2,
+    "constVariablePointer": 2,
+    "checkersReport": 1
+  },
+  "source_sha256": {
+    "src/cli.cpp": "57588a06a73a1ec1fcb8dd8c38e5f27625d8f6be1f4665bc84e0057ae4c53c87",
+    "src/database.cpp": "369003da71989db862a5aeac1fd5cb4db1266ad6fc598ac19ae5936d66a6f5cb",
+    "src/main.cpp": "fb16ca49a06f2dd83f0697447b13577d97acd6e5e6f8ff1677d18f7ac55a9564",
+    "src/service.cpp": "dd0b764fa162ffc9b6b147424e45902bea097cf92104baf6d372aec563a30858",
+    "src/window.cpp": "e82c8f3ba675f9f542fbbbf3021509ef255dd1cd69285ad8c5731079e7d7d901",
+    "include/campus/database.h": "32ed80485eec557c04170ed83e8cd1748de2a4a28ef616efff1180562f2c333c",
+    "include/campus/service.h": "8f21fd506e1fdd0d2a82d7df2d04ce77543df9d8466cc522f143c6dc82441d8d",
+    "include/campus/window.h": "1dd4ed3bb546590060b9b35a7f78e38a673e44187405daa5be54f107df5084a4",
+    "tests/button_tests.cpp": "32e6a4d4601ccbed521065310c0dc055d110d6996e62cf669dc9d8d87d1dc9f7",
+    "tests/core_tests.cpp": "acc2aba62662c3069c3562475a9e1dd4e1b262ef0a0141d5ff11a915aa1a7834",
+    "tests/csv_cell_tests.cpp": "c8d70a80bd10e84f21f27057d34c6f5acf520727d3bcb3d68e9e9708681d6ef2",
+    "tests/csv_fuzz.cpp": "21c437e6d77083ce1145296b763be651eec14a90c2b7a7b5bf1488c2d1f478e4",
+    "tests/fuzz_demo/counter.cpp": "bf0656e4e71076b8cbeb2c476e4d0d0d5939dbcf8897f1fd8cc3c66b52b74a33",
+    "tests/gui_tests.cpp": "a7e395b231dfc65eed0f8164372db8df33e20d3321ed6dcaf7b7ca9223569e92",
+    "tests/memory_faults.cpp": "b56c4e83e7701f4899a3bcde73be10a5f5f8d27f0615a7c8645d6c0050a446a6",
+    "tests/memory_faults_fixed.cpp": "bc033f8b1e105629b631dc5af5d2781273571f3a512c64014dad4cd748edae76",
+    "tests/repair_tests.cpp": "200e9c69f547d96e25401dfed867a5ffe88002d3e38eb082b1c0856b26874811",
+    "tests/ticket_integration.cpp": "2f74354a4f379e80fba028e12a79b7de990f3e95f1075d3a643f7393c767fdeb",
+    "tools/benchmark.cpp": "7be4e0ff5263f1c316fa7bb5c4323aa79254d6e20b3d342482621fc26563b0a6"
+  }
+}

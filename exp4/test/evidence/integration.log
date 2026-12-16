@@ -1,0 +1,37 @@
+Internal ctest changing into directory: /home/chianti/26fall/SE/exp3/build-integration
+UpdateCTestConfiguration  from :/home/chianti/26fall/SE/exp3/build-integration/DartConfiguration.tcl
+Parse Config file:/home/chianti/26fall/SE/exp3/build-integration/DartConfiguration.tcl
+UpdateCTestConfiguration  from :/home/chianti/26fall/SE/exp3/build-integration/DartConfiguration.tcl
+Parse Config file:/home/chianti/26fall/SE/exp3/build-integration/DartConfiguration.tcl
+Test project /home/chianti/26fall/SE/exp3/build-integration
+Constructing a list of tests
+Done constructing a list of tests
+Updating test list for fixtures
+Added 0 tests to meet fixture requirements
+Checking test dependency graph...
+Checking test dependency graph end
+test 3
+    Start 3: paid_ticket_flow
+
+3: Test command: /home/chianti/26fall/SE/exp3/build-integration/ticket_integration
+3: Working Directory: /home/chianti/26fall/SE/exp3/build-integration
+3: Test timeout computed to be: 1500
+3: PASS participant cannot see unapproved event
+3: PASS approved event, session and ticket visible
+3: PASS participant order visible to organizer as pending
+3: PASS underpayment rejected with unchanged registration and receipts
+3: PASS exact payment confirms registration
+3: PASS scheduler assigns seat at deadline
+3: PASS early check-in rejected
+3: PASS check-in accepted at start, duplicate rejected, payment hidden from checker
+3: PASS first check-in time survives database reopen
+3: PASS statistics count one checked seat
+3: PASS filtered CSV contains exactly the original paid and checked order
+1/1 Test #3: paid_ticket_flow .................   Passed    0.13 sec
+
+100% tests passed, 0 tests failed out of 1
+
+Label Time Summary:
+integration    =   0.13 sec*proc (1 test)
+
+Total Test time (real) =   0.13 sec

@@ -1,0 +1,28 @@
+=================================================================
+==18795==ERROR: AddressSanitizer: attempting double-free on 0x506000000020 in thread T0:
+    #0 0x78d992afc4d8 in free ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:52
+    #1 0x40128f in DoubleFree tests/memory_faults.cpp:14
+    #2 0x401390 in main tests/memory_faults.cpp:26
+    #3 0x78d99222a1c9  (/lib/x86_64-linux-gnu/libc.so.6+0x2a1c9) (BuildId: 8cebda42d140fc2b09639f8b13a5d5f2e617ef09)
+    #4 0x78d99222a28a in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x2a28a) (BuildId: 8cebda42d140fc2b09639f8b13a5d5f2e617ef09)
+    #5 0x401134 in _start (/tmp/tmp.5Fjq2e7eoF/probe+0x401134) (BuildId: ac752ce6efce177098ed890f550096a1ee6a7526)
+
+0x506000000020 is located 0 bytes inside of 64-byte region [0x506000000020,0x506000000060)
+freed by thread T0 here:
+    #0 0x78d992afc4d8 in free ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:52
+    #1 0x401283 in DoubleFree tests/memory_faults.cpp:13
+    #2 0x401390 in main tests/memory_faults.cpp:26
+    #3 0x78d99222a1c9  (/lib/x86_64-linux-gnu/libc.so.6+0x2a1c9) (BuildId: 8cebda42d140fc2b09639f8b13a5d5f2e617ef09)
+    #4 0x78d99222a28a in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x2a28a) (BuildId: 8cebda42d140fc2b09639f8b13a5d5f2e617ef09)
+    #5 0x401134 in _start (/tmp/tmp.5Fjq2e7eoF/probe+0x401134) (BuildId: ac752ce6efce177098ed890f550096a1ee6a7526)
+
+previously allocated by thread T0 here:
+    #0 0x78d992afd9c7 in malloc ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:69
+    #1 0x40126c in DoubleFree tests/memory_faults.cpp:11
+    #2 0x401390 in main tests/memory_faults.cpp:26
+    #3 0x78d99222a1c9  (/lib/x86_64-linux-gnu/libc.so.6+0x2a1c9) (BuildId: 8cebda42d140fc2b09639f8b13a5d5f2e617ef09)
+    #4 0x78d99222a28a in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x2a28a) (BuildId: 8cebda42d140fc2b09639f8b13a5d5f2e617ef09)
+    #5 0x401134 in _start (/tmp/tmp.5Fjq2e7eoF/probe+0x401134) (BuildId: ac752ce6efce177098ed890f550096a1ee6a7526)
+
+SUMMARY: AddressSanitizer: double-free ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:52 in free
+==18795==ABORTING

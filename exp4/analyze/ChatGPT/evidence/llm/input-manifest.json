@@ -1,0 +1,187 @@
+{
+  "analysis_date": "2026-12-03",
+  "executor": "current Codex session, based on GPT-6; no separate model API call",
+  "inputs": [
+    {
+      "path": "exp1/requirements.md",
+      "sha256": "db3744daa2b51469b60ba9abba55d1cbcd01fa0c97a5f212b3dd968161561960",
+      "total_lines": 291,
+      "scope": "full",
+      "ranges": [
+        [
+          1,
+          291
+        ]
+      ]
+    },
+    {
+      "path": "exp3/代码架构与使用说明.md",
+      "sha256": "c61f2b806918aec427d864779882c429890c60729874bff2249ace2f0986b35a",
+      "total_lines": 232,
+      "scope": "full",
+      "ranges": [
+        [
+          1,
+          232
+        ]
+      ]
+    },
+    {
+      "path": "exp3/CMakeLists.txt",
+      "sha256": "5b2148d8fbd9026cc3690f77ecfe75266c78ffba6f6c980e91768b6af0de9255",
+      "total_lines": 49,
+      "scope": "full",
+      "ranges": [
+        [
+          1,
+          49
+        ]
+      ]
+    },
+    {
+      "path": "exp3/include/campus/database.h",
+      "sha256": "32ed80485eec557c04170ed83e8cd1748de2a4a28ef616efff1180562f2c333c",
+      "total_lines": 68,
+      "scope": "full",
+      "ranges": [
+        [
+          1,
+          68
+        ]
+      ]
+    },
+    {
+      "path": "exp3/include/campus/service.h",
+      "sha256": "8f21fd506e1fdd0d2a82d7df2d04ce77543df9d8466cc522f143c6dc82441d8d",
+      "total_lines": 172,
+      "scope": "full",
+      "ranges": [
+        [
+          1,
+          172
+        ]
+      ]
+    },
+    {
+      "path": "exp3/include/campus/window.h",
+      "sha256": "1dd4ed3bb546590060b9b35a7f78e38a673e44187405daa5be54f107df5084a4",
+      "total_lines": 69,
+      "scope": "full",
+      "ranges": [
+        [
+          1,
+          69
+        ]
+      ]
+    },
+    {
+      "path": "exp3/src/database.cpp",
+      "sha256": "369003da71989db862a5aeac1fd5cb4db1266ad6fc598ac19ae5936d66a6f5cb",
+      "total_lines": 371,
+      "scope": "full",
+      "ranges": [
+        [
+          1,
+          371
+        ]
+      ]
+    },
+    {
+      "path": "exp3/src/service.cpp",
+      "sha256": "87d0969c48166d236ac14e245d546bdc42284665be755bf90010d2feb655c921",
+      "total_lines": 1898,
+      "scope": "full",
+      "ranges": [
+        [
+          1,
+          1898
+        ]
+      ]
+    },
+    {
+      "path": "exp3/src/main.cpp",
+      "sha256": "fb16ca49a06f2dd83f0697447b13577d97acd6e5e6f8ff1677d18f7ac55a9564",
+      "total_lines": 55,
+      "scope": "full",
+      "ranges": [
+        [
+          1,
+          55
+        ]
+      ]
+    },
+    {
+      "path": "exp3/src/cli.cpp",
+      "sha256": "57588a06a73a1ec1fcb8dd8c38e5f27625d8f6be1f4665bc84e0057ae4c53c87",
+      "total_lines": 155,
+      "scope": "full",
+      "ranges": [
+        [
+          1,
+          155
+        ]
+      ]
+    },
+    {
+      "path": "exp3/src/window.cpp",
+      "sha256": "e82c8f3ba675f9f542fbbbf3021509ef255dd1cd69285ad8c5731079e7d7d901",
+      "total_lines": 2271,
+      "scope": "selected_ranges",
+      "ranges": [
+        [
+          1,
+          330
+        ],
+        [
+          389,
+          400
+        ],
+        [
+          410,
+          700
+        ],
+        [
+          800,
+          820
+        ],
+        [
+          1938,
+          1970
+        ]
+      ]
+    },
+    {
+      "path": "exp3/tests/core_tests.cpp",
+      "sha256": "acc2aba62662c3069c3562475a9e1dd4e1b262ef0a0141d5ff11a915aa1a7834",
+      "total_lines": 1019,
+      "scope": "selected_ranges",
+      "ranges": [
+        [
+          1,
+          170
+        ],
+        [
+          273,
+          303
+        ],
+        [
+          330,
+          405
+        ]
+      ]
+    }
+  ],
+  "same_as_cppcheck_snapshot": {
+    "exp3/include/campus/database.h": true,
+    "exp3/include/campus/service.h": true,
+    "exp3/include/campus/window.h": true,
+    "exp3/src/database.cpp": true,
+    "exp3/src/service.cpp": true,
+    "exp3/src/main.cpp": true,
+    "exp3/src/cli.cpp": true,
+    "exp3/src/window.cpp": true,
+    "exp3/tests/core_tests.cpp": true
+  },
+  "prompt_sha256": "8bce291cb4207bb4dc1659524a9a516d786beec00efc2df882db547d688c0eea",
+  "probe_sha256": "6d164814f462a5489edb8ab1f10c547d98fdbb93f4536af7d0908f00ed0f4cd4"
+}

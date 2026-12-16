@@ -1,0 +1,144 @@
+-- The CXX compiler identification is GNU 13.3.0
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Found SQLite3: /home/chianti/26fall/SE/exp3/build/deps/usr/include (found version "3.45.1") 
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Success
+-- Found Threads: TRUE  
+-- Found Python3: /home/chianti/miniconda3/bin/python3 (found version "3.13.12") found components: Interpreter 
+-- Configuring done (8.8s)
+-- Generating done (0.0s)
+-- Build files have been written to: /tmp/exp4-submission-check/build
+[  6%] Building CXX object CMakeFiles/campus_core.dir/src/database.cpp.o
+[ 13%] Building CXX object CMakeFiles/campus_core.dir/src/service.cpp.o
+[ 20%] Linking CXX static library libcampus_core.a
+[ 20%] Built target campus_core
+[ 33%] Building CXX object CMakeFiles/campus_cli.dir/src/cli.cpp.o
+[ 33%] Building CXX object CMakeFiles/campus_tests.dir/tests/core_tests.cpp.o
+[ 40%] Linking CXX executable campus_cli
+[ 40%] Built target campus_cli
+[ 46%] Building CXX object CMakeFiles/repair_tests.dir/tests/repair_tests.cpp.o
+[ 53%] Linking CXX executable repair_tests
+[ 60%] Linking CXX executable campus_tests
+[ 60%] Built target repair_tests
+[ 66%] Building CXX object CMakeFiles/csv_cell_tests.dir/tests/csv_cell_tests.cpp.o
+[ 73%] Linking CXX executable csv_cell_tests
+[ 73%] Built target campus_tests
+[ 80%] Building CXX object CMakeFiles/ticket_integration.dir/tests/ticket_integration.cpp.o
+[ 80%] Built target csv_cell_tests
+[ 86%] Building CXX object CMakeFiles/campus_benchmark.dir/tools/benchmark.cpp.o
+[ 93%] Linking CXX executable ticket_integration
+[100%] Linking CXX executable campus_benchmark
+[100%] Built target ticket_integration
+[100%] Built target campus_benchmark
+Internal ctest changing into directory: /tmp/exp4-submission-check/build
+UpdateCTestConfiguration  from :/tmp/exp4-submission-check/build/DartConfiguration.tcl
+Parse Config file:/tmp/exp4-submission-check/build/DartConfiguration.tcl
+UpdateCTestConfiguration  from :/tmp/exp4-submission-check/build/DartConfiguration.tcl
+Parse Config file:/tmp/exp4-submission-check/build/DartConfiguration.tcl
+Test project /tmp/exp4-submission-check/build
+Constructing a list of tests
+Done constructing a list of tests
+Updating test list for fixtures
+Added 0 tests to meet fixture requirements
+Checking test dependency graph...
+Checking test dependency graph end
+test 1
+    Start 1: core_workflows
+
+1: Test command: /tmp/exp4-submission-check/build/campus_tests
+1: Working Directory: /tmp/exp4-submission-check/build
+1: Test timeout computed to be: 1500
+1: PASS complete_published_edit
+1: PASS complete_published_edit_protection
+1: PASS queue_and_cancellation
+1: PASS payment_and_refund
+1: PASS timeout_boundary
+1: PASS seats_checkin_absence
+1: PASS review_gates
+1: PASS edit_and_notifications
+1: PASS expiry_and_privacy
+1: PASS rollback_backup_csv
+1: PASS concurrent_last_seat
+1: PASS draft_validation
+1: PASS draft_editing
+1: PASS published_ticket_protection
+1: PASS original_ticket_queue
+1: PASS cancellation_gates_and_history
+1: PASS assignment_management
+1: PASS assignment_time_conflicts
+1: PASS assignment_time_edit_protection
+1: PASS concurrent_checker_schedule
+1: PASS complete_draft_workflow
+1: PASS draft_partial_and_rollback
+1: PASS review_withdrawal_lifecycle
+1: PASS concurrent_review_withdrawal
+1: PASS account_editing
+1: PASS account_edit_history_and_rollback
+1: 174 assertions, 26 scenarios, 0 failures
+1/4 Test #1: core_workflows ...................   Passed    5.51 sec
+test 2
+    Start 2: repaired_defects
+
+2: Test command: /home/chianti/miniconda3/bin/python3 "/tmp/exp4-submission-check/实验4_241220160_程晓田/project/tools/run-repair-tests.py" "/tmp/exp4-submission-check/build/repair_tests"
+2: Working Directory: /tmp/exp4-submission-check/build
+2: Test timeout computed to be: 1500
+2: PASS R01 checker cannot read complete version snapshots
+2: PASS R02 expiry releases capacity before admission without Tick
+2: PASS R03 five protected paths rejected; database integrity preserved
+2: PASS R04 zero-byte backup repaired, reopened and integrity checked
+2: 4/4 fixed behaviors verified
+2/4 Test #2: repaired_defects .................   Passed    0.53 sec
+test 3
+    Start 3: csv_cell
+
+3: Test command: /tmp/exp4-submission-check/build/csv_cell_tests
+3: Working Directory: /tmp/exp4-submission-check/build
+3: Test timeout computed to be: 1500
+3: PASS empty
+3: PASS single
+3: PASS utf8
+3: PASS comma
+3: PASS quote
+3: PASS adjacent_quotes
+3: PASS mixed
+3: PASS embedded_crlf
+3: PASS equals_only
+3: PASS plus
+3: PASS minus
+3: PASS at
+3: PASS tab
+3: PASS carriage_return
+3: PASS internal_equals
+3: PASS already_prefixed
+3: PASS formula_quotes
+3: PASS long_field
+3/4 Test #3: csv_cell .........................   Passed    0.00 sec
+test 4
+    Start 4: paid_ticket_flow
+
+4: Test command: /tmp/exp4-submission-check/build/ticket_integration
+4: Working Directory: /tmp/exp4-submission-check/build
+4: Test timeout computed to be: 1500
+4: PASS participant cannot see unapproved event
+4: PASS approved event, session and ticket visible
+4: PASS participant order visible to organizer as pending
+4: PASS underpayment rejected with unchanged registration and receipts
+4: PASS exact payment confirms registration
+4: PASS scheduler assigns seat at deadline
+4: PASS early check-in rejected
+4: PASS check-in accepted at start, duplicate rejected, payment hidden from checker
+4: PASS first check-in time survives database reopen
+4: PASS statistics count one checked seat
+4: PASS filtered CSV contains exactly the original paid and checked order
+4/4 Test #4: paid_ticket_flow .................   Passed    0.14 sec
+
+100% tests passed, 0 tests failed out of 4
+
+Label Time Summary:
+integration    =   0.14 sec*proc (1 test)
+
+Total Test time (real) =   6.19 sec

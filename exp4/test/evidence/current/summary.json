@@ -1,0 +1,46 @@
+{
+  "date": "2026-12-16",
+  "ctest_suites": 6,
+  "ctest_failed": 0,
+  "core_scenarios": 26,
+  "core_assertions": 174,
+  "csv_cases": 18,
+  "csv_lines_hit": 12,
+  "csv_executable_lines": 12,
+  "csv_line_coverage": 1.0,
+  "gui_button_cases": 135,
+  "gui_button_assertions": 1131,
+  "repaired_business_defects": 4,
+  "formal_before": {
+    "passed": 4,
+    "failed": 3
+  },
+  "formal_after": {
+    "passed": 7,
+    "failed": 0
+  },
+  "memory_injection_detection": {
+    "Cppcheck": 1,
+    "Codex_targeted_review": 3,
+    "ESBMC": 3,
+    "GCC_fanalyzer": 3,
+    "ASan_LSan": 3
+  },
+  "fuzz_csv": {
+    "execs_done": 2068,
+    "crashes": 0
+  },
+  "fuzz_demonstration": {
+    "execs_done": 1367,
+    "crashes": 1,
+    "fixed_replay_exit_code": 0
+  },
+  "ci_remote_status": "blocked_missing_github_credentials",
+  "ci_screenshot_present": false,
+  "extracted_archive_ctest": {
+    "gui": false,
+    "passed": 4,
+    "failed": 0,
+    "seconds": 6.19
+  }
+}

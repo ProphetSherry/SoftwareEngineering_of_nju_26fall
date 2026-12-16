@@ -1,0 +1,28 @@
+Target: 64-bit little-endian x86_64-unknown-linux with esbmclibc
+Parsing formal/checks.cpp
+Converting
+Generating GOTO Program
+GOTO program creation time: 0.129s
+GOTO program processing time: 0.001s
+Starting Bounded Model Checking
+Symex completed in: 0.001s (46 assignments)
+Caching time: 0.000s (removed 0 assertions)
+Slicing time: 0.000s (removed 29 assignments)
+Generated 1 VCC(s), 1 remaining after simplification (17 assignments)
+Slicing time: 0.000s (removed 0 assignments)
+Solving claim 'F04 transition table equals six-state requirement whitelist at file formal/checks.cpp line 42 column 3 function main' with solver Z3 v4.13.3
+Encoding remaining VCC(s) using bit-vector/floating-point arithmetic
+Encoding to solver time: 0.000s
+Solving with solver Z3 v4.13.3
+Runtime decision procedure: 0.001s
+BMC program time: 0.018s
+
+** Results:
+formal/checks.cpp, function main
+  PASSED       [main.assertion.1]  line 42  F04 transition table equals six-state requirement whitelist
+
+** 0 of 1 properties failed, 1 passed
+Solver: Z3 v4.13.3 • Decision procedure total time: 0.001s • Avg: 0.001s/property
+
+VERIFICATION SUCCESSFUL
+ESBMC version 8.8.0 64-bit x86_64 linux

@@ -1,0 +1,61 @@
+tests/memory_faults.cpp: In function 'void Leak()':
+tests/memory_faults.cpp:7:13: warning: leak of 'buffer' [CWE-401] [-Wanalyzer-malloc-leak]
+    7 |   buffer[0] = 'A';
+      |   ~~~~~~~~~~^~~~~
+  'void Leak()': events 1-5
+    |
+    |    5 |   char* buffer = static_cast<char*>(std::malloc(64));
+    |      |                                     ~~~~~~~~~~~^~~~
+    |      |                                                |
+    |      |                                                (1) allocated here
+    |    6 |   if (!buffer) return;
+    |      |   ~~                                            
+    |      |   |
+    |      |   (2) assuming 'buffer' is non-NULL
+    |      |   (3) following 'false' branch (when 'buffer' is non-NULL)...
+    |    7 |   buffer[0] = 'A';
+    |      |   ~~~~~~~~~~~~~~~                               
+    |      |             |
+    |      |             (4) ...to here
+    |      |             (5) 'buffer' leaks here; was allocated at (1)
+    |
+tests/memory_faults.cpp: In function 'void DoubleFree()':
+tests/memory_faults.cpp:14:12: warning: double-'free' of 'buffer' [CWE-415] [-Wanalyzer-double-free]
+   14 |   std::free(buffer);
+      |   ~~~~~~~~~^~~~~~~~
+  'void DoubleFree()': events 1-6
+    |
+    |   11 |   char* buffer = static_cast<char*>(std::malloc(64));
+    |      |                                     ~~~~~~~~~~~^~~~
+    |      |                                                |
+    |      |                                                (1) allocated here
+    |   12 |   if (!buffer) return;
+    |      |   ~~                                            
+    |      |   |
+    |      |   (2) assuming 'buffer' is non-NULL
+    |      |   (3) following 'false' branch (when 'buffer' is non-NULL)...
+    |   13 |   std::free(buffer);
+    |      |   ~~~~~~~~~~~~~~~~~                             
+    |      |            |
+    |      |            (4) ...to here
+    |      |            (5) first 'free' here
+    |   14 |   std::free(buffer);
+    |      |   ~~~~~~~~~~~~~~~~~                             
+    |      |            |
+    |      |            (6) second 'free' here; first 'free' was at (5)
+    |
+tests/memory_faults.cpp: In function 'void NullWrite()':
+tests/memory_faults.cpp:19:13: warning: dereference of NULL 'buffer' [CWE-476] [-Wanalyzer-null-dereference]
+   19 |   buffer[0] = 'A';
+      |   ~~~~~~~~~~^~~~~
+  'void NullWrite()': events 1-2
+    |
+    |   18 |   char* buffer = nullptr;
+    |      |         ^~~~~~
+    |      |         |
+    |      |         (1) 'buffer' is NULL
+    |   19 |   buffer[0] = 'A';
+    |      |   ~~~~~~~~~~~~~~~
+    |      |             |
+    |      |             (2) dereference of NULL 'buffer'
+    |

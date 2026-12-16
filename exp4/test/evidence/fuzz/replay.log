@@ -1,0 +1,4 @@
+seed 31: exit 0
+id:000000,sig:06,src:000000,time:428,execs:60,op:havoc,rep:1
+case-1.bin hex=3333 SIGABRT
+plain: tests/fuzz_demo/counter.cpp:12: int main(): Assertion `booked + remaining == capacity' failed.

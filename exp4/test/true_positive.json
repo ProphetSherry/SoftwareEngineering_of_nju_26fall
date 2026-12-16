@@ -1,0 +1,74 @@
+{
+  "8": {
+    "Tool": "GCC -fanalyzer",
+    "Rule": "-Wanalyzer-malloc-leak",
+    "CWE": "CWE-401",
+    "name": "Memory Leak",
+    "File": "tests/memory_faults.cpp",
+    "Line": "7",
+    "At": "buffer[0] = 'A';",
+    "Category": "植入",
+    "Reason": "分配成功后直接返回，64 字节未释放。",
+    "Evidence": "evidence/evaluation/gcc.log"
+  },
+  "9": {
+    "Tool": "ASan/LSan",
+    "Rule": "detected memory leaks",
+    "CWE": "CWE-401",
+    "name": "Memory Leak",
+    "File": "tests/memory_faults.cpp",
+    "Line": "5",
+    "At": "char* buffer = static_cast<char*>(std::malloc(64));",
+    "Category": "植入",
+    "Reason": "分配成功后直接返回，64 字节未释放。",
+    "Evidence": "evidence/evaluation/asan-1.log"
+  },
+  "10": {
+    "Tool": "GCC -fanalyzer",
+    "Rule": "-Wanalyzer-double-free",
+    "CWE": "CWE-415",
+    "name": "Double Free",
+    "File": "tests/memory_faults.cpp",
+    "Line": "14",
+    "At": "std::free(buffer);",
+    "Category": "植入",
+    "Reason": "第 13 行释放后再次释放同一指针。",
+    "Evidence": "evidence/evaluation/gcc.log"
+  },
+  "11": {
+    "Tool": "ASan/LSan",
+    "Rule": "attempting double-free",
+    "CWE": "CWE-415",
+    "name": "Double Free",
+    "File": "tests/memory_faults.cpp",
+    "Line": "14",
+    "At": "std::free(buffer);",
+    "Category": "植入",
+    "Reason": "第 13 行释放后再次释放同一指针。",
+    "Evidence": "evidence/evaluation/asan-2.log"
+  },
+  "12": {
+    "Tool": "GCC -fanalyzer",
+    "Rule": "-Wanalyzer-null-dereference",
+    "CWE": "CWE-476",
+    "name": "NULL Pointer Dereference",
+    "File": "tests/memory_faults.cpp",
+    "Line": "19",
+    "At": "buffer[0] = 'A';",
+    "Category": "植入",
+    "Reason": "第 18 行赋空后向地址 0 写入。",
+    "Evidence": "evidence/evaluation/gcc.log"
+  },
+  "13": {
+    "Tool": "ASan/LSan",
+    "Rule": "SEGV",
+    "CWE": "CWE-476",
+    "name": "NULL Pointer Dereference",
+    "File": "tests/memory_faults.cpp",
+    "Line": "19",
+    "At": "buffer[0] = 'A';",
+    "Category": "植入",
+    "Reason": "第 18 行赋空后向地址 0 写入。",
+    "Evidence": "evidence/evaluation/asan-3.log"
+  }
+}

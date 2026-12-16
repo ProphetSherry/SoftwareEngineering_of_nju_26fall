@@ -1,0 +1,9 @@
+{
+  "archive_url": "https://github.com/esbmc/esbmc/releases/download/v8.8/esbmc-linux.zip",
+  "archive_sha256": "6ca6ea531ce680924145fd3058fc3a22a8485153dea0ccd7e4a213cf59da230a",
+  "analysis_date": "2026-12-03",
+  "source_same_as_llm_review": true,
+  "verified_scope": "scalar abstraction of selected business rules",
+  "download_location": "/tmp/campus-esbmc-recovered.zip",
+  "tool_location": "/tmp/campus-esbmc-v8.8/release/bin/esbmc"
+}

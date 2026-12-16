@@ -1,0 +1,13 @@
+
+=================================================================
+==26527==ERROR: LeakSanitizer: detected memory leaks
+
+Direct leak of 64 byte(s) in 1 object(s) allocated from:
+    #0 0x70e15e6fd9c7 in malloc ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:69
+    #1 0x40120b in Leak tests/memory_faults.cpp:5
+    #2 0x401389 in main tests/memory_faults.cpp:25
+    #3 0x70e15de2a1c9  (/lib/x86_64-linux-gnu/libc.so.6+0x2a1c9) (BuildId: 36332baa6d9a6dea0fc8a69c4fabb902da2741ed)
+    #4 0x70e15de2a28a in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x2a28a) (BuildId: 36332baa6d9a6dea0fc8a69c4fabb902da2741ed)
+    #5 0x401134 in _start (/tmp/tmp.9aThot1VOG/probe+0x401134) (BuildId: d47b162df753f48f857e7a4f0917585d3b1aafec)
+
+SUMMARY: AddressSanitizer: 64 byte(s) leaked in 1 allocation(s).

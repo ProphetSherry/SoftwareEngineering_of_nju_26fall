@@ -1,0 +1,1 @@
+审查 project/tests/memory_faults.cpp 的 Leak、DoubleFree、NullWrite。逐条给出分配释放路径、前置条件、CWE、位置和可能反证；不要把 std::free(nullptr) 当成缺陷。结合独立 ASan/LSan 和 ESBMC 日志复核，仅记录有代码依据的结论。

@@ -1,0 +1,275 @@
+
+===== src/service.cpp Available =====
+1301: Service::Available(const Row& ticket) {
+1302:   const auto occupied = database_.Scalar(
+1303:       "SELECT count(*) FROM registrations WHERE ticket_id=? "
+1304:       "AND status IN ('pending','registered','checked')",
+1305:       {Value(ticket, "id")});
+1306:   const auto parent = Session(Value(ticket, "session_id"));
+1307:   const auto total = database_.Scalar(
+1308:       "SELECT count(*) FROM registrations WHERE session_id=? "
+1309:       "AND status IN ('pending','registered','checked')",
+1310:       {Value(ticket, "session_id")});
+1311:   return std::stoll(occupied) < Number(ticket, "capacity") &&
+1312:          std::stoll(total) < Number(parent, "capacity");
+1313: }
+
+===== src/service.cpp Register =====
+1315: Service::Register(const std::string& ticket_id, const std::string& request) {
+1316:   Transaction transaction(database_);
+1317:   Require("participant");
+1318:   BeginRequest(request);
+1319:   const auto ticket = Ticket(ticket_id);
+1320:   Ensure(!Blocked(ticket) && clock_() < Number(ticket, "deadline"), "报名未开放、暂停或已截止");
+1321:   const auto previous =
+1322:       database_.Query("SELECT status FROM registrations WHERE user_id=? AND event_id=?",
+1323:                       {user_id_, Value(ticket, "event_id")});
+1324:   if (!previous.empty()) {
+1325:     Ensure(false, Value(previous.front(), "status") == "cancelled"
+1326:                       ? "你已取消过此活动的报名，不能重新报名同一活动"
+1327:                       : "你已报名此活动，请到我的报名查看现有记录");
+1328:   }
+1329:   // Expire all pending occupants in this session before testing either capacity.
+1330:   for (const auto& expired : database_.Query(
+1331:            "SELECT * FROM registrations WHERE session_id=? AND status='pending' "
+1332:            "AND payment_due<=? ORDER BY id",
+1333:            {Value(ticket, "session_id"), std::to_string(clock_())})) {
+1334:     Transition(expired, "cancelled", "payment_timeout", request);
+1335:   }
+1336:   Promote(ticket_id, request);
+1337:   const bool waiting = !Available(ticket) || !database_
+1338:                                                   .Query(
+1339:                                                       "SELECT id FROM registrations "
+1340:                                                       "WHERE ticket_id=? AND status='waiting'",
+1341:                                                       {ticket_id})
+1342:                                                   .empty();
+1343:   const std::string status = waiting                        ? "waiting"
+1344:                              : Number(ticket, "price") == 0 ? "registered"
+1345:                                                             : "pending";
+1346:   const auto now = std::to_string(clock_());
+1347:   database_.Execute(
+1348:       "INSERT INTO registrations(user_id,event_id,session_id,ticket_id,status,created,"
+1349:       "confirmed,payment_due) VALUES(?,?,?,?,?,?,nullif(?,''),nullif(?,''))",
+1350:       {user_id_, Value(ticket, "event_id"), Value(ticket, "session_id"), ticket_id, status, now,
+1351:        status == "registered" ? now : "",
+1352:        status == "pending" ? std::to_string(std::min(clock_() + 1800, Number(ticket, "deadline")))
+1353:                            : ""});
+1354:   const auto id = database_.LastId();
+1355:   Log(Value(ticket, "event_id"), user_id_, "registration", id, "register", "", status, request);
+1356:   EndRequest(request, id);
+1357:   transaction.Commit();
+1358:   return id;
+1359: }
+
+===== src/service.cpp Receive =====
+1422: Service::Receive(const std::string& registration, int amount_cents,
+1423:                       const std::string& request) {
+1424:   Transaction transaction(database_);
+1425:   const auto row = Registration(registration);
+1426:   Own(Value(row, "event_id"));
+1427:   BeginRequest(request);
+1428:   const auto ticket = Ticket(Value(row, "ticket_id"));
+1429:   Ensure(Value(row, "status") == "pending" && !Blocked(ticket, true) &&
+1430:              clock_() < Number(row, "payment_due") && clock_() < Number(ticket, "deadline"),
+1431:          "收款确认失败");
+1432:   Ensure(amount_cents == Number(ticket, "price") && amount_cents > 0, "实收金额应等于票价（分）");
+1433:   database_.Execute(
+1434:       "INSERT INTO receipts(registration_id,amount,confirmed,actor) VALUES(?,?,?,?)",
+1435:       {registration, std::to_string(amount_cents), std::to_string(clock_()), user_id_});
+1436:   Transition(row, "registered", "receive", request);
+1437:   database_.Execute("UPDATE registrations SET confirmed=? WHERE id=?",
+1438:                     {std::to_string(clock_()), registration});
+1439:   EndRequest(request, registration);
+1440:   transaction.Commit();
+1441: }
+
+===== src/service.cpp CheckIn =====
+1585: Service::CheckIn(const std::string& registration, const std::string& request) {
+1586:   Transaction transaction(database_);
+1587:   Require("checker");
+1588:   BeginRequest(request);
+1589:   const auto row = Registration(registration);
+1590:   const auto ticket = Ticket(Value(row, "ticket_id"));
+1591:   Ensure(!database_
+1592:               .Query("SELECT * FROM assignments WHERE session_id=? AND checker_id=?",
+1593:                      {Value(row, "session_id"), user_id_})
+1594:               .empty(),
+1595:          "请求失败");
+1596:   Ensure(Value(row, "status") == "registered" && !Blocked(ticket, true) &&
+1597:              clock_() >= Number(ticket, "start") && clock_() < Number(ticket, "end"),
+1598:          "请求失败");
+1599:   Transition(row, "checked", "check_in", request);
+1600:   database_.Execute("UPDATE registrations SET checked_at=? WHERE id=?",
+1601:                     {std::to_string(clock_()), registration});
+1602:   EndRequest(request, registration);
+1603:   transaction.Commit();
+1604: }
+
+===== src/service.cpp Transition =====
+1361: Service::Transition(const Row& registration, const std::string& status,
+1362:                          const std::string& action, const std::string& request) {
+1363:   const auto before = Value(registration, "status");
+1364:   const std::map<std::string, std::set<std::string>> allowed{
+1365:       {"waiting", {"pending", "registered", "cancelled"}},
+1366:       {"pending", {"registered", "cancelled"}},
+1367:       {"registered", {"checked", "cancelled", "absent"}}};
+1368:   const auto found = allowed.find(before);
+1369:   Ensure(found != allowed.end() && found->second.count(status), "请求失败");
+1370:   database_.Execute("UPDATE registrations SET status=? WHERE id=?",
+1371:                     {status, Value(registration, "id")});
+1372:   Log(Value(registration, "event_id"), Value(registration, "user_id"), "registration",
+1373:       Value(registration, "id"), action, before, status, request);
+1374: }
+
+===== src/service.cpp Promote =====
+1376: Service::Promote(const std::string& ticket_id, const std::string& request) {
+1377:   const auto ticket = Ticket(ticket_id);
+1378:   if (Blocked(ticket) || clock_() >= Number(ticket, "deadline")) {
+1379:     return;
+1380:   }
+1381:   for (const auto& registration :
+1382:        database_.Query("SELECT * FROM registrations WHERE "
+1383:                        "ticket_id=? AND status='waiting' ORDER BY created,id",
+1384:                        {ticket_id})) {
+1385:     if (!Available(ticket)) {
+1386:       break;
+1387:     }
+1388:     const bool free = Number(ticket, "price") == 0;
+1389:     Transition(registration, free ? "registered" : "pending", "promote", request);
+1390:     database_.Execute(
+1391:         "UPDATE registrations SET confirmed=nullif(?,''),payment_due=nullif(?,'') WHERE id=?",
+1392:         {free ? std::to_string(clock_()) : "",
+1393:          free ? "" : std::to_string(std::min(clock_() + 1800, Number(ticket, "deadline"))),
+1394:          Value(registration, "id")});
+1395:   }
+1396: }
+
+===== src/service.cpp Visible =====
+1188: Service::Visible(const Row& event, const Row& user) {
+1189:   const auto role = Value(user, "role");
+1190:   if (role == "admin") {
+1191:     return true;
+1192:   }
+1193:   if (role == "organizer") {
+1194:     return Value(event, "owner_id") == user_id_;
+1195:   }
+1196:   if (role == "participant") {
+1197:     return Value(event, "status") == "published";
+1198:   }
+1199:   return !database_
+1200:               .Query(
+1201:                   "SELECT a.session_id FROM assignments a JOIN sessions s "
+1202:                   "ON s.id=a.session_id WHERE a.checker_id=? AND s.event_id=?",
+1203:                   {user_id_, Value(event, "id")})
+1204:               .empty();
+1205: }
+
+===== src/service.cpp Versions =====
+1270: Service::Versions(const std::string& event) {
+1271:   const auto user = Require();
+1272:   Ensure(Value(user, "role") != "checker", "检票人员不能读取完整活动历史版本");
+1273:   Ensure(Visible(Event(event), user), "无活动查看权限");
+1274:   return database_.Query("SELECT * FROM versions WHERE event_id=? ORDER BY number DESC", {event});
+1275: }
+
+===== src/service.cpp Snapshot =====
+948: Service::Snapshot(const std::string& event) {
+949:   std::ostringstream output;
+950:   const auto row = Event(event);
+951:   for (const auto& item : row) {
+952:     output << item.first << '=' << CsvCell(item.second) << '\n';
+953:   }
+954:   for (const auto& session :
+955:        database_.Query("SELECT * FROM sessions WHERE event_id=? ORDER BY id", {event})) {
+956:     output << "SESSION\n";
+957:     for (const auto& item : session) {
+958:       output << item.first << '=' << CsvCell(item.second) << '\n';
+959:     }
+960:     for (const auto& ticket : database_.Query(
+961:              "SELECT * FROM tickets WHERE session_id=? ORDER BY id", {Value(session, "id")})) {
+962:       output << "TICKET\n";
+963:       for (const auto& item : ticket) {
+964:         output << item.first << '=' << CsvCell(item.second) << '\n';
+965:       }
+966:       for (const auto& seat : database_.Query(
+967:                "SELECT label FROM seats WHERE ticket_id=? ORDER BY label", {Value(ticket, "id")})) {
+968:         output << "seat=" << CsvCell(Value(seat, "label")) << '\n';
+969:       }
+970:     }
+971:   }
+972:   return output.str();
+973: }
+
+===== src/service.cpp Tick =====
+1809: Service::Tick() {
+1810:   // Scheduler is an internal entry point. Its principal is always system, even
+1811:   // when a logged-in desktop window triggers the periodic timer.
+1812:   const auto saved_user = user_id_;
+1813:   user_id_.clear();
+1814:   try {
+1815:     Transaction transaction(database_);
+1816:     const auto request = "timer-" + RequestId();
+1817:     for (const auto& row : database_.Query("SELECT * FROM registrations WHERE status IN "
+1818:                                            "('waiting','pending','registered') ORDER BY id")) {
+1819:       const auto session = Session(Value(row, "session_id"));
+1820:       const auto status = Value(row, "status");
+1821:       if ((status == "waiting" || status == "pending") &&
+1822:           (clock_() >= Number(session, "deadline") ||
+1823:            (status == "pending" && clock_() >= Number(row, "payment_due")))) {
+1824:         Transition(row, "cancelled", "timeout_or_deadline", request);
+1825:       } else if (status == "registered" && clock_() >= Number(session, "end") &&
+1826:                  Value(session, "cancelled") == "0") {
+1827:         Transition(row, "absent", "mark_absent", request);
+1828:       }
+1829:     }
+1830:     for (const auto& review : database_.Query(
+1831:              "SELECT * FROM reviews WHERE kind='cancel' AND status='pending' AND scope<>'event'")) {
+1832:       const auto scope = Value(review, "scope");
+1833:       const auto target = Value(review, "target_id");
+1834:       const auto child = scope == "session" ? Session(target) : Ticket(target);
+1835:       if (clock_() >= Number(child, "end")) {
+1836:         database_.Execute("UPDATE reviews SET status='expired' WHERE id=?", {Value(review, "id")});
+1837:         Log(Value(review, "event_id"), "", "review", Value(review, "id"), "expire_review",
+1838:             "pending", "expired", request);
+1839:       }
+1840:     }
+1841:     for (const auto& ticket : database_.Query("SELECT id FROM tickets ORDER BY id")) {
+1842:       Promote(Value(ticket, "id"), request);
+1843:     }
+1844:     for (const auto& session : database_.Query("SELECT * FROM sessions ORDER BY id")) {
+1845:       Allocate(session, request);
+1846:     }
+1847:     transaction.Commit();
+1848:     if (path_ != ":memory:") {
+1849:       const auto backup = path_ + ".daily-" + TimeText(clock_()).substr(0, 10) + ".bak";
+1850:       bool valid_backup = false;
+1851:       if (std::filesystem::is_regular_file(backup) && std::filesystem::file_size(backup) > 0) {
+1852:         sqlite3* existing = nullptr;
+1853:         if (sqlite3_open_v2(backup.c_str(), &existing, SQLITE_OPEN_READONLY, nullptr) == SQLITE_OK) {
+1854:           sqlite3_stmt* check = nullptr;
+1855:           valid_backup = sqlite3_prepare_v2(existing, "PRAGMA integrity_check", -1, &check,
+1856:                                             nullptr) == SQLITE_OK &&
+1857:                          sqlite3_step(check) == SQLITE_ROW &&
+1858:                          std::string(reinterpret_cast<const char*>(sqlite3_column_text(check, 0))) == "ok";
+1859:           sqlite3_finalize(check);
+1860:         }
+1861:         if (existing) sqlite3_close(existing);
+1862:       }
+1863:       if (!valid_backup) {
+1864:         const auto temporary = backup + ".tmp-" + RequestId();
+1865:         try {
+1866:           database_.Backup(temporary);
+1867:           std::filesystem::rename(temporary, backup);
+1868:         } catch (...) {
+1869:           std::error_code ignored;
+1870:           std::filesystem::remove(temporary, ignored);
+1871:           throw;
+1872:         }
+1873:       }
+1874:     }
+1875:     user_id_ = saved_user;
+1876:   } catch (...) {
+1877:     user_id_ = saved_user;
+1878:     throw;
+1879:   }
+1880: }

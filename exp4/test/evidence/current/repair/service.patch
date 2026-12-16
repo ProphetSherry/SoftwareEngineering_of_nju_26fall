@@ -1,0 +1,72 @@
+--- before/src/service.cpp
++++ project/src/service.cpp
+@@ -1269,6 +1269,7 @@
+ 
+ Rows Service::Versions(const std::string& event) {
+   const auto user = Require();
++  Ensure(Value(user, "role") != "checker", "检票人员不能读取完整活动历史版本");
+   Ensure(Visible(Event(event), user), "无活动查看权限");
+   return database_.Query("SELECT * FROM versions WHERE event_id=? ORDER BY number DESC", {event});
+ }
+@@ -1324,6 +1325,13 @@
+     Ensure(false, Value(previous.front(), "status") == "cancelled"
+                       ? "你已取消过此活动的报名，不能重新报名同一活动"
+                       : "你已报名此活动，请到我的报名查看现有记录");
++  }
++  // Expire all pending occupants in this session before testing either capacity.
++  for (const auto& expired : database_.Query(
++           "SELECT * FROM registrations WHERE session_id=? AND status='pending' "
++           "AND payment_due<=? ORDER BY id",
++           {Value(ticket, "session_id"), std::to_string(clock_())})) {
++    Transition(expired, "cancelled", "payment_timeout", request);
+   }
+   Promote(ticket_id, request);
+   const bool waiting = !Available(ticket) || !database_
+@@ -1731,6 +1739,15 @@
+   Search filter;
+   filter.status = status;
+   const auto rows = Registrations(event, filter);
++  // Check identity before any output stream can truncate a live database file.
++  const auto target = std::filesystem::weakly_canonical(destination);
++  for (const auto& suffix : {"", "-wal", "-shm"}) {
++    const auto protected_path = std::filesystem::weakly_canonical(path_ + suffix);
++    Ensure(target != protected_path &&
++               !(std::filesystem::exists(target) && std::filesystem::exists(protected_path) &&
++                 std::filesystem::equivalent(target, protected_path)),
++           "导出目标不能覆盖数据库及其关联文件");
++  }
+   std::ofstream output(destination, std::ios::binary);
+   Ensure(output.good(), "无法写入导出文件");
+   output << "\xEF\xBB\xBF报名编号,姓名,场次,票种,座位号,报名状态,实收分,待退款分,已退款分,"
+@@ -1830,8 +1847,29 @@
+     transaction.Commit();
+     if (path_ != ":memory:") {
+       const auto backup = path_ + ".daily-" + TimeText(clock_()).substr(0, 10) + ".bak";
+-      if (!std::filesystem::exists(backup)) {
+-        database_.Backup(backup);
++      bool valid_backup = false;
++      if (std::filesystem::is_regular_file(backup) && std::filesystem::file_size(backup) > 0) {
++        sqlite3* existing = nullptr;
++        if (sqlite3_open_v2(backup.c_str(), &existing, SQLITE_OPEN_READONLY, nullptr) == SQLITE_OK) {
++          sqlite3_stmt* check = nullptr;
++          valid_backup = sqlite3_prepare_v2(existing, "PRAGMA integrity_check", -1, &check,
++                                            nullptr) == SQLITE_OK &&
++                         sqlite3_step(check) == SQLITE_ROW &&
++                         std::string(reinterpret_cast<const char*>(sqlite3_column_text(check, 0))) == "ok";
++          sqlite3_finalize(check);
++        }
++        if (existing) sqlite3_close(existing);
++      }
++      if (!valid_backup) {
++        const auto temporary = backup + ".tmp-" + RequestId();
++        try {
++          database_.Backup(temporary);
++          std::filesystem::rename(temporary, backup);
++        } catch (...) {
++          std::error_code ignored;
++          std::filesystem::remove(temporary, ignored);
++          throw;
++        }
+       }
+     }
+     user_id_ = saved_user;

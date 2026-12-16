@@ -1,0 +1,549 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<results version="2">
+    <cppcheck version="2.13.0"/>
+    <errors>
+        <error id="missingIncludeSystem" severity="information" msg="Include file: &lt;sqlite3.h&gt; not found. Please note: Cppcheck does not need standard library headers to get proper results." verbose="Include file: &lt;sqlite3.h&gt; not found. Please note: Cppcheck does not need standard library headers to get proper results.">
+            <location file="/home/chianti/26fall/SE/exp3/include/campus/database.h" line="4" column="0"/>
+        </error>
+        <error id="missingIncludeSystem" severity="information" msg="Include file: &lt;cstdint&gt; not found. Please note: Cppcheck does not need standard library headers to get proper results." verbose="Include file: &lt;cstdint&gt; not found. Please note: Cppcheck does not need standard library headers to get proper results.">
+            <location file="/home/chianti/26fall/SE/exp3/include/campus/database.h" line="6" column="0"/>
+        </error>
+        <error id="missingIncludeSystem" severity="information" msg="Include file: &lt;map&gt; not found. Please note: Cppcheck does not need standard library headers to get proper results." verbose="Include file: &lt;map&gt; not found. Please note: Cppcheck does not need standard library headers to get proper results.">
+            <location file="/home/chianti/26fall/SE/exp3/include/campus/database.h" line="7" column="0"/>
+        </error>
+        <error id="missingIncludeSystem" severity="information" msg="Include file: &lt;stdexcept&gt; not found. Please note: Cppcheck does not need standard library headers to get proper results." verbose="Include file: &lt;stdexcept&gt; not found. Please note: Cppcheck does not need standard library headers to get proper results.">
+            <location file="/home/chianti/26fall/SE/exp3/include/campus/database.h" line="8" column="0"/>
+        </error>
+        <error id="missingIncludeSystem" severity="information" msg="Include file: &lt;string&gt; not found. Please note: Cppcheck does not need standard library headers to get proper results." verbose="Include file: &lt;string&gt; not found. Please note: Cppcheck does not need standard library headers to get proper results.">
+            <location file="/home/chianti/26fall/SE/exp3/include/campus/database.h" line="9" column="0"/>
+        </error>
+        <error id="missingIncludeSystem" severity="information" msg="Include file: &lt;vector&gt; not found. Please note: Cppcheck does not need standard library headers to get proper results." verbose="Include file: &lt;vector&gt; not found. Please note: Cppcheck does not need standard library headers to get proper results.">
+            <location file="/home/chianti/26fall/SE/exp3/include/campus/database.h" line="10" column="0"/>
+        </error>
+        <error id="missingIncludeSystem" severity="information" msg="Include file: &lt;atomic&gt; not found. Please note: Cppcheck does not need standard library headers to get proper results." verbose="Include file: &lt;atomic&gt; not found. Please note: Cppcheck does not need standard library headers to get proper results.">
+            <location file="/home/chianti/26fall/SE/exp3/src/database.cpp" line="3" column="0"/>
+        </error>
+        <error id="missingIncludeSystem" severity="information" msg="Include file: &lt;chrono&gt; not found. Please note: Cppcheck does not need standard library headers to get proper results." verbose="Include file: &lt;chrono&gt; not found. Please note: Cppcheck does not need standard library headers to get proper results.">
+            <location file="/home/chianti/26fall/SE/exp3/src/database.cpp" line="4" column="0"/>
+        </error>
+        <error id="missingIncludeSystem" severity="information" msg="Include file: &lt;ctime&gt; not found. Please note: Cppcheck does not need standard library headers to get proper results." verbose="Include file: &lt;ctime&gt; not found. Please note: Cppcheck does not need standard library headers to get proper results.">
+            <location file="/home/chianti/26fall/SE/exp3/src/database.cpp" line="5" column="0"/>
+        </error>
+        <error id="missingIncludeSystem" severity="information" msg="Include file: &lt;iomanip&gt; not found. Please note: Cppcheck does not need standard library headers to get proper results." verbose="Include file: &lt;iomanip&gt; not found. Please note: Cppcheck does not need standard library headers to get proper results.">
+            <location file="/home/chianti/26fall/SE/exp3/src/database.cpp" line="6" column="0"/>
+        </error>
+        <error id="missingIncludeSystem" severity="information" msg="Include file: &lt;memory&gt; not found. Please note: Cppcheck does not need standard library headers to get proper results." verbose="Include file: &lt;memory&gt; not found. Please note: Cppcheck does not need standard library headers to get proper results.">
+            <location file="/home/chianti/26fall/SE/exp3/src/database.cpp" line="7" column="0"/>
+        </error>
+        <error id="missingIncludeSystem" severity="information" msg="Include file: &lt;sstream&gt; not found. Please note: Cppcheck does not need standard library headers to get proper results." verbose="Include file: &lt;sstream&gt; not found. Please note: Cppcheck does not need standard library headers to get proper results.">
+            <location file="/home/chianti/26fall/SE/exp3/src/database.cpp" line="8" column="0"/>
+        </error>
+        <error id="missingIncludeSystem" severity="information" msg="Include file: &lt;string&gt; not found. Please note: Cppcheck does not need standard library headers to get proper results." verbose="Include file: &lt;string&gt; not found. Please note: Cppcheck does not need standard library headers to get proper results.">
+            <location file="/home/chianti/26fall/SE/exp3/src/database.cpp" line="9" column="0"/>
+        </error>
+        <error id="missingIncludeSystem" severity="information" msg="Include file: &lt;utility&gt; not found. Please note: Cppcheck does not need standard library headers to get proper results." verbose="Include file: &lt;utility&gt; not found. Please note: Cppcheck does not need standard library headers to get proper results.">
+            <location file="/home/chianti/26fall/SE/exp3/src/database.cpp" line="10" column="0"/>
+        </error>
+        <error id="missingIncludeSystem" severity="information" msg="Include file: &lt;vector&gt; not found. Please note: Cppcheck does not need standard library headers to get proper results." verbose="Include file: &lt;vector&gt; not found. Please note: Cppcheck does not need standard library headers to get proper results.">
+            <location file="/home/chianti/26fall/SE/exp3/src/database.cpp" line="11" column="0"/>
+        </error>
+        <error id="missingIncludeSystem" severity="information" msg="Include file: &lt;functional&gt; not found. Please note: Cppcheck does not need standard library headers to get proper results." verbose="Include file: &lt;functional&gt; not found. Please note: Cppcheck does not need standard library headers to get proper results.">
+            <location file="/home/chianti/26fall/SE/exp3/include/campus/service.h" line="4" column="0"/>
+        </error>
+        <error id="missingIncludeSystem" severity="information" msg="Include file: &lt;string&gt; not found. Please note: Cppcheck does not need standard library headers to get proper results." verbose="Include file: &lt;string&gt; not found. Please note: Cppcheck does not need standard library headers to get proper results.">
+            <location file="/home/chianti/26fall/SE/exp3/include/campus/service.h" line="5" column="0"/>
+        </error>
+        <error id="missingIncludeSystem" severity="information" msg="Include file: &lt;vector&gt; not found. Please note: Cppcheck does not need standard library headers to get proper results." verbose="Include file: &lt;vector&gt; not found. Please note: Cppcheck does not need standard library headers to get proper results.">
+            <location file="/home/chianti/26fall/SE/exp3/include/campus/service.h" line="6" column="0"/>
+        </error>
+        <error id="missingIncludeSystem" severity="information" msg="Include file: &lt;crypt.h&gt; not found. Please note: Cppcheck does not need standard library headers to get proper results." verbose="Include file: &lt;crypt.h&gt; not found. Please note: Cppcheck does not need standard library headers to get proper results.">
+            <location file="/home/chianti/26fall/SE/exp3/src/service.cpp" line="3" column="0"/>
+        </error>
+        <error id="missingIncludeSystem" severity="information" msg="Include file: &lt;algorithm&gt; not found. Please note: Cppcheck does not need standard library headers to get proper results." verbose="Include file: &lt;algorithm&gt; not found. Please note: Cppcheck does not need standard library headers to get proper results.">
+            <location file="/home/chianti/26fall/SE/exp3/src/service.cpp" line="5" column="0"/>
+        </error>
+        <error id="missingIncludeSystem" severity="information" msg="Include file: &lt;filesystem&gt; not found. Please note: Cppcheck does not need standard library headers to get proper results." verbose="Include file: &lt;filesystem&gt; not found. Please note: Cppcheck does not need standard library headers to get proper results.">
+            <location file="/home/chianti/26fall/SE/exp3/src/service.cpp" line="6" column="0"/>
+        </error>
+        <error id="missingIncludeSystem" severity="information" msg="Include file: &lt;fstream&gt; not found. Please note: Cppcheck does not need standard library headers to get proper results." verbose="Include file: &lt;fstream&gt; not found. Please note: Cppcheck does not need standard library headers to get proper results.">
+            <location file="/home/chianti/26fall/SE/exp3/src/service.cpp" line="7" column="0"/>
+        </error>
+        <error id="missingIncludeSystem" severity="information" msg="Include file: &lt;map&gt; not found. Please note: Cppcheck does not need standard library headers to get proper results." verbose="Include file: &lt;map&gt; not found. Please note: Cppcheck does not need standard library headers to get proper results.">
+            <location file="/home/chianti/26fall/SE/exp3/src/service.cpp" line="8" column="0"/>
+        </error>
+        <error id="missingIncludeSystem" severity="information" msg="Include file: &lt;random&gt; not found. Please note: Cppcheck does not need standard library headers to get proper results." verbose="Include file: &lt;random&gt; not found. Please note: Cppcheck does not need standard library headers to get proper results.">
+            <location file="/home/chianti/26fall/SE/exp3/src/service.cpp" line="9" column="0"/>
+        </error>
+        <error id="missingIncludeSystem" severity="information" msg="Include file: &lt;set&gt; not found. Please note: Cppcheck does not need standard library headers to get proper results." verbose="Include file: &lt;set&gt; not found. Please note: Cppcheck does not need standard library headers to get proper results.">
+            <location file="/home/chianti/26fall/SE/exp3/src/service.cpp" line="10" column="0"/>
+        </error>
+        <error id="missingIncludeSystem" severity="information" msg="Include file: &lt;sstream&gt; not found. Please note: Cppcheck does not need standard library headers to get proper results." verbose="Include file: &lt;sstream&gt; not found. Please note: Cppcheck does not need standard library headers to get proper results.">
+            <location file="/home/chianti/26fall/SE/exp3/src/service.cpp" line="11" column="0"/>
+        </error>
+        <error id="missingIncludeSystem" severity="information" msg="Include file: &lt;string&gt; not found. Please note: Cppcheck does not need standard library headers to get proper results." verbose="Include file: &lt;string&gt; not found. Please note: Cppcheck does not need standard library headers to get proper results.">
+            <location file="/home/chianti/26fall/SE/exp3/src/service.cpp" line="12" column="0"/>
+        </error>
+        <error id="missingIncludeSystem" severity="information" msg="Include file: &lt;utility&gt; not found. Please note: Cppcheck does not need standard library headers to get proper results." verbose="Include file: &lt;utility&gt; not found. Please note: Cppcheck does not need standard library headers to get proper results.">
+            <location file="/home/chianti/26fall/SE/exp3/src/service.cpp" line="13" column="0"/>
+        </error>
+        <error id="missingIncludeSystem" severity="information" msg="Include file: &lt;vector&gt; not found. Please note: Cppcheck does not need standard library headers to get proper results." verbose="Include file: &lt;vector&gt; not found. Please note: Cppcheck does not need standard library headers to get proper results.">
+            <location file="/home/chianti/26fall/SE/exp3/src/service.cpp" line="14" column="0"/>
+        </error>
+        <error id="useStlAlgorithm" severity="style" msg="Consider using std::any_of, std::all_of, std::none_of algorithm instead of a raw loop." verbose="Consider using std::any_of, std::all_of, std::none_of algorithm instead of a raw loop." cwe="398" file0="/home/chianti/26fall/SE/exp3/src/service.cpp">
+            <location file="/home/chianti/26fall/SE/exp3/src/service.cpp" line="761" column="20"/>
+        </error>
+        <error id="useStlAlgorithm" severity="style" msg="Consider using std::any_of, std::all_of, std::none_of algorithm instead of a raw loop." verbose="Consider using std::any_of, std::all_of, std::none_of algorithm instead of a raw loop." cwe="398" file0="/home/chianti/26fall/SE/exp3/src/service.cpp">
+            <location file="/home/chianti/26fall/SE/exp3/src/service.cpp" line="805" column="22"/>
+        </error>
+        <error id="useStlAlgorithm" severity="style" msg="Consider using std::any_of algorithm instead of a raw loop." verbose="Consider using std::any_of algorithm instead of a raw loop." cwe="398" file0="/home/chianti/26fall/SE/exp3/src/service.cpp">
+            <location file="/home/chianti/26fall/SE/exp3/src/service.cpp" line="1282" column="3"/>
+        </error>
+        <error id="missingIncludeSystem" severity="information" msg="Include file: &lt;iostream&gt; not found. Please note: Cppcheck does not need standard library headers to get proper results." verbose="Include file: &lt;iostream&gt; not found. Please note: Cppcheck does not need standard library headers to get proper results.">
+            <location file="/home/chianti/26fall/SE/exp3/src/cli.cpp" line="1" column="0"/>
+        </error>
+        <error id="missingIncludeSystem" severity="information" msg="Include file: &lt;string&gt; not found. Please note: Cppcheck does not need standard library headers to get proper results." verbose="Include file: &lt;string&gt; not found. Please note: Cppcheck does not need standard library headers to get proper results.">
+            <location file="/home/chianti/26fall/SE/exp3/src/cli.cpp" line="2" column="0"/>
+        </error>
+        <error id="missingIncludeSystem" severity="information" msg="Include file: &lt;iomanip&gt; not found. Please note: Cppcheck does not need standard library headers to get proper results." verbose="Include file: &lt;iomanip&gt; not found. Please note: Cppcheck does not need standard library headers to get proper results.">
+            <location file="/home/chianti/26fall/SE/exp3/src/cli.cpp" line="37" column="0"/>
+        </error>
+        <error id="missingIncludeSystem" severity="information" msg="Include file: &lt;sstream&gt; not found. Please note: Cppcheck does not need standard library headers to get proper results." verbose="Include file: &lt;sstream&gt; not found. Please note: Cppcheck does not need standard library headers to get proper results.">
+            <location file="/home/chianti/26fall/SE/exp3/src/cli.cpp" line="38" column="0"/>
+        </error>
+        <error id="constParameter" severity="style" msg="Parameter &apos;argv&apos; can be declared as const array" verbose="Parameter &apos;argv&apos; can be declared as const array" cwe="398" file0="/home/chianti/26fall/SE/exp3/src/cli.cpp">
+            <location file="/home/chianti/26fall/SE/exp3/src/cli.cpp" line="40" column="26" info="Parameter &apos;argv&apos; can be declared as const array"/>
+            <symbol>argv</symbol>
+        </error>
+        <error id="missingIncludeSystem" severity="information" msg="Include file: &lt;QApplication&gt; not found. Please note: Cppcheck does not need standard library headers to get proper results." verbose="Include file: &lt;QApplication&gt; not found. Please note: Cppcheck does not need standard library headers to get proper results.">
+            <location file="/home/chianti/26fall/SE/exp3/src/main.cpp" line="1" column="0"/>
+        </error>
+        <error id="missingIncludeSystem" severity="information" msg="Include file: &lt;QDir&gt; not found. Please note: Cppcheck does not need standard library headers to get proper results." verbose="Include file: &lt;QDir&gt; not found. Please note: Cppcheck does not need standard library headers to get proper results.">
+            <location file="/home/chianti/26fall/SE/exp3/src/main.cpp" line="2" column="0"/>
+        </error>
+        <error id="missingIncludeSystem" severity="information" msg="Include file: &lt;QMessageBox&gt; not found. Please note: Cppcheck does not need standard library headers to get proper results." verbose="Include file: &lt;QMessageBox&gt; not found. Please note: Cppcheck does not need standard library headers to get proper results.">
+            <location file="/home/chianti/26fall/SE/exp3/src/main.cpp" line="3" column="0"/>
+        </error>
+        <error id="missingIncludeSystem" severity="information" msg="Include file: &lt;QStandardPaths&gt; not found. Please note: Cppcheck does not need standard library headers to get proper results." verbose="Include file: &lt;QStandardPaths&gt; not found. Please note: Cppcheck does not need standard library headers to get proper results.">
+            <location file="/home/chianti/26fall/SE/exp3/src/main.cpp" line="4" column="0"/>
+        </error>
+        <error id="missingIncludeSystem" severity="information" msg="Include file: &lt;QTimer&gt; not found. Please note: Cppcheck does not need standard library headers to get proper results." verbose="Include file: &lt;QTimer&gt; not found. Please note: Cppcheck does not need standard library headers to get proper results.">
+            <location file="/home/chianti/26fall/SE/exp3/src/main.cpp" line="5" column="0"/>
+        </error>
+        <error id="missingIncludeSystem" severity="information" msg="Include file: &lt;iostream&gt; not found. Please note: Cppcheck does not need standard library headers to get proper results." verbose="Include file: &lt;iostream&gt; not found. Please note: Cppcheck does not need standard library headers to get proper results.">
+            <location file="/home/chianti/26fall/SE/exp3/src/main.cpp" line="6" column="0"/>
+        </error>
+        <error id="missingIncludeSystem" severity="information" msg="Include file: &lt;string&gt; not found. Please note: Cppcheck does not need standard library headers to get proper results." verbose="Include file: &lt;string&gt; not found. Please note: Cppcheck does not need standard library headers to get proper results.">
+            <location file="/home/chianti/26fall/SE/exp3/src/main.cpp" line="7" column="0"/>
+        </error>
+        <error id="missingIncludeSystem" severity="information" msg="Include file: &lt;QMainWindow&gt; not found. Please note: Cppcheck does not need standard library headers to get proper results." verbose="Include file: &lt;QMainWindow&gt; not found. Please note: Cppcheck does not need standard library headers to get proper results.">
+            <location file="/home/chianti/26fall/SE/exp3/include/campus/window.h" line="4" column="0"/>
+        </error>
+        <error id="missingIncludeSystem" severity="information" msg="Include file: &lt;QMenu&gt; not found. Please note: Cppcheck does not need standard library headers to get proper results." verbose="Include file: &lt;QMenu&gt; not found. Please note: Cppcheck does not need standard library headers to get proper results.">
+            <location file="/home/chianti/26fall/SE/exp3/include/campus/window.h" line="5" column="0"/>
+        </error>
+        <error id="missingIncludeSystem" severity="information" msg="Include file: &lt;QPushButton&gt; not found. Please note: Cppcheck does not need standard library headers to get proper results." verbose="Include file: &lt;QPushButton&gt; not found. Please note: Cppcheck does not need standard library headers to get proper results.">
+            <location file="/home/chianti/26fall/SE/exp3/include/campus/window.h" line="6" column="0"/>
+        </error>
+        <error id="missingIncludeSystem" severity="information" msg="Include file: &lt;QVBoxLayout&gt; not found. Please note: Cppcheck does not need standard library headers to get proper results." verbose="Include file: &lt;QVBoxLayout&gt; not found. Please note: Cppcheck does not need standard library headers to get proper results.">
+            <location file="/home/chianti/26fall/SE/exp3/include/campus/window.h" line="7" column="0"/>
+        </error>
+        <error id="missingIncludeSystem" severity="information" msg="Include file: &lt;functional&gt; not found. Please note: Cppcheck does not need standard library headers to get proper results." verbose="Include file: &lt;functional&gt; not found. Please note: Cppcheck does not need standard library headers to get proper results.">
+            <location file="/home/chianti/26fall/SE/exp3/include/campus/window.h" line="8" column="0"/>
+        </error>
+        <error id="missingIncludeSystem" severity="information" msg="Include file: &lt;map&gt; not found. Please note: Cppcheck does not need standard library headers to get proper results." verbose="Include file: &lt;map&gt; not found. Please note: Cppcheck does not need standard library headers to get proper results.">
+            <location file="/home/chianti/26fall/SE/exp3/include/campus/window.h" line="9" column="0"/>
+        </error>
+        <error id="missingIncludeSystem" severity="information" msg="Include file: &lt;string&gt; not found. Please note: Cppcheck does not need standard library headers to get proper results." verbose="Include file: &lt;string&gt; not found. Please note: Cppcheck does not need standard library headers to get proper results.">
+            <location file="/home/chianti/26fall/SE/exp3/include/campus/window.h" line="10" column="0"/>
+        </error>
+        <error id="missingIncludeSystem" severity="information" msg="Include file: &lt;vector&gt; not found. Please note: Cppcheck does not need standard library headers to get proper results." verbose="Include file: &lt;vector&gt; not found. Please note: Cppcheck does not need standard library headers to get proper results.">
+            <location file="/home/chianti/26fall/SE/exp3/include/campus/window.h" line="11" column="0"/>
+        </error>
+        <error id="missingIncludeSystem" severity="information" msg="Include file: &lt;QApplication&gt; not found. Please note: Cppcheck does not need standard library headers to get proper results." verbose="Include file: &lt;QApplication&gt; not found. Please note: Cppcheck does not need standard library headers to get proper results.">
+            <location file="/home/chianti/26fall/SE/exp3/src/window.cpp" line="3" column="0"/>
+        </error>
+        <error id="missingIncludeSystem" severity="information" msg="Include file: &lt;QButtonGroup&gt; not found. Please note: Cppcheck does not need standard library headers to get proper results." verbose="Include file: &lt;QButtonGroup&gt; not found. Please note: Cppcheck does not need standard library headers to get proper results.">
+            <location file="/home/chianti/26fall/SE/exp3/src/window.cpp" line="4" column="0"/>
+        </error>
+        <error id="missingIncludeSystem" severity="information" msg="Include file: &lt;QCheckBox&gt; not found. Please note: Cppcheck does not need standard library headers to get proper results." verbose="Include file: &lt;QCheckBox&gt; not found. Please note: Cppcheck does not need standard library headers to get proper results.">
+            <location file="/home/chianti/26fall/SE/exp3/src/window.cpp" line="5" column="0"/>
+        </error>
+        <error id="missingIncludeSystem" severity="information" msg="Include file: &lt;QComboBox&gt; not found. Please note: Cppcheck does not need standard library headers to get proper results." verbose="Include file: &lt;QComboBox&gt; not found. Please note: Cppcheck does not need standard library headers to get proper results.">
+            <location file="/home/chianti/26fall/SE/exp3/src/window.cpp" line="6" column="0"/>
+        </error>
+        <error id="missingIncludeSystem" severity="information" msg="Include file: &lt;QDateTimeEdit&gt; not found. Please note: Cppcheck does not need standard library headers to get proper results." verbose="Include file: &lt;QDateTimeEdit&gt; not found. Please note: Cppcheck does not need standard library headers to get proper results.">
+            <location file="/home/chianti/26fall/SE/exp3/src/window.cpp" line="7" column="0"/>
+        </error>
+        <error id="missingIncludeSystem" severity="information" msg="Include file: &lt;QDialog&gt; not found. Please note: Cppcheck does not need standard library headers to get proper results." verbose="Include file: &lt;QDialog&gt; not found. Please note: Cppcheck does not need standard library headers to get proper results.">
+            <location file="/home/chianti/26fall/SE/exp3/src/window.cpp" line="8" column="0"/>
+        </error>
+        <error id="missingIncludeSystem" severity="information" msg="Include file: &lt;QDialogButtonBox&gt; not found. Please note: Cppcheck does not need standard library headers to get proper results." verbose="Include file: &lt;QDialogButtonBox&gt; not found. Please note: Cppcheck does not need standard library headers to get proper results.">
+            <location file="/home/chianti/26fall/SE/exp3/src/window.cpp" line="9" column="0"/>
+        </error>
+        <error id="missingIncludeSystem" severity="information" msg="Include file: &lt;QDir&gt; not found. Please note: Cppcheck does not need standard library headers to get proper results." verbose="Include file: &lt;QDir&gt; not found. Please note: Cppcheck does not need standard library headers to get proper results.">
+            <location file="/home/chianti/26fall/SE/exp3/src/window.cpp" line="10" column="0"/>
+        </error>
+        <error id="missingIncludeSystem" severity="information" msg="Include file: &lt;QDoubleSpinBox&gt; not found. Please note: Cppcheck does not need standard library headers to get proper results." verbose="Include file: &lt;QDoubleSpinBox&gt; not found. Please note: Cppcheck does not need standard library headers to get proper results.">
+            <location file="/home/chianti/26fall/SE/exp3/src/window.cpp" line="11" column="0"/>
+        </error>
+        <error id="missingIncludeSystem" severity="information" msg="Include file: &lt;QFile&gt; not found. Please note: Cppcheck does not need standard library headers to get proper results." verbose="Include file: &lt;QFile&gt; not found. Please note: Cppcheck does not need standard library headers to get proper results.">
+            <location file="/home/chianti/26fall/SE/exp3/src/window.cpp" line="12" column="0"/>
+        </error>
+        <error id="missingIncludeSystem" severity="information" msg="Include file: &lt;QFileDialog&gt; not found. Please note: Cppcheck does not need standard library headers to get proper results." verbose="Include file: &lt;QFileDialog&gt; not found. Please note: Cppcheck does not need standard library headers to get proper results.">
+            <location file="/home/chianti/26fall/SE/exp3/src/window.cpp" line="13" column="0"/>
+        </error>
+        <error id="missingIncludeSystem" severity="information" msg="Include file: &lt;QFormLayout&gt; not found. Please note: Cppcheck does not need standard library headers to get proper results." verbose="Include file: &lt;QFormLayout&gt; not found. Please note: Cppcheck does not need standard library headers to get proper results.">
+            <location file="/home/chianti/26fall/SE/exp3/src/window.cpp" line="14" column="0"/>
+        </error>
+        <error id="missingIncludeSystem" severity="information" msg="Include file: &lt;QFrame&gt; not found. Please note: Cppcheck does not need standard library headers to get proper results." verbose="Include file: &lt;QFrame&gt; not found. Please note: Cppcheck does not need standard library headers to get proper results.">
+            <location file="/home/chianti/26fall/SE/exp3/src/window.cpp" line="15" column="0"/>
+        </error>
+        <error id="missingIncludeSystem" severity="information" msg="Include file: &lt;QGridLayout&gt; not found. Please note: Cppcheck does not need standard library headers to get proper results." verbose="Include file: &lt;QGridLayout&gt; not found. Please note: Cppcheck does not need standard library headers to get proper results.">
+            <location file="/home/chianti/26fall/SE/exp3/src/window.cpp" line="16" column="0"/>
+        </error>
+        <error id="missingIncludeSystem" severity="information" msg="Include file: &lt;QHeaderView&gt; not found. Please note: Cppcheck does not need standard library headers to get proper results." verbose="Include file: &lt;QHeaderView&gt; not found. Please note: Cppcheck does not need standard library headers to get proper results.">
+            <location file="/home/chianti/26fall/SE/exp3/src/window.cpp" line="17" column="0"/>
+        </error>
+        <error id="missingIncludeSystem" severity="information" msg="Include file: &lt;QInputDialog&gt; not found. Please note: Cppcheck does not need standard library headers to get proper results." verbose="Include file: &lt;QInputDialog&gt; not found. Please note: Cppcheck does not need standard library headers to get proper results.">
+            <location file="/home/chianti/26fall/SE/exp3/src/window.cpp" line="18" column="0"/>
+        </error>
+        <error id="missingIncludeSystem" severity="information" msg="Include file: &lt;QInputMethodEvent&gt; not found. Please note: Cppcheck does not need standard library headers to get proper results." verbose="Include file: &lt;QInputMethodEvent&gt; not found. Please note: Cppcheck does not need standard library headers to get proper results.">
+            <location file="/home/chianti/26fall/SE/exp3/src/window.cpp" line="19" column="0"/>
+        </error>
+        <error id="missingIncludeSystem" severity="information" msg="Include file: &lt;QLabel&gt; not found. Please note: Cppcheck does not need standard library headers to get proper results." verbose="Include file: &lt;QLabel&gt; not found. Please note: Cppcheck does not need standard library headers to get proper results.">
+            <location file="/home/chianti/26fall/SE/exp3/src/window.cpp" line="20" column="0"/>
+        </error>
+        <error id="missingIncludeSystem" severity="information" msg="Include file: &lt;QLineEdit&gt; not found. Please note: Cppcheck does not need standard library headers to get proper results." verbose="Include file: &lt;QLineEdit&gt; not found. Please note: Cppcheck does not need standard library headers to get proper results.">
+            <location file="/home/chianti/26fall/SE/exp3/src/window.cpp" line="21" column="0"/>
+        </error>
+        <error id="missingIncludeSystem" severity="information" msg="Include file: &lt;QMessageBox&gt; not found. Please note: Cppcheck does not need standard library headers to get proper results." verbose="Include file: &lt;QMessageBox&gt; not found. Please note: Cppcheck does not need standard library headers to get proper results.">
+            <location file="/home/chianti/26fall/SE/exp3/src/window.cpp" line="22" column="0"/>
+        </error>
+        <error id="missingIncludeSystem" severity="information" msg="Include file: &lt;QMouseEvent&gt; not found. Please note: Cppcheck does not need standard library headers to get proper results." verbose="Include file: &lt;QMouseEvent&gt; not found. Please note: Cppcheck does not need standard library headers to get proper results.">
+            <location file="/home/chianti/26fall/SE/exp3/src/window.cpp" line="23" column="0"/>
+        </error>
+        <error id="missingIncludeSystem" severity="information" msg="Include file: &lt;QPushButton&gt; not found. Please note: Cppcheck does not need standard library headers to get proper results." verbose="Include file: &lt;QPushButton&gt; not found. Please note: Cppcheck does not need standard library headers to get proper results.">
+            <location file="/home/chianti/26fall/SE/exp3/src/window.cpp" line="24" column="0"/>
+        </error>
+        <error id="missingIncludeSystem" severity="information" msg="Include file: &lt;QRadioButton&gt; not found. Please note: Cppcheck does not need standard library headers to get proper results." verbose="Include file: &lt;QRadioButton&gt; not found. Please note: Cppcheck does not need standard library headers to get proper results.">
+            <location file="/home/chianti/26fall/SE/exp3/src/window.cpp" line="25" column="0"/>
+        </error>
+        <error id="missingIncludeSystem" severity="information" msg="Include file: &lt;QScrollArea&gt; not found. Please note: Cppcheck does not need standard library headers to get proper results." verbose="Include file: &lt;QScrollArea&gt; not found. Please note: Cppcheck does not need standard library headers to get proper results.">
+            <location file="/home/chianti/26fall/SE/exp3/src/window.cpp" line="26" column="0"/>
+        </error>
+        <error id="missingIncludeSystem" severity="information" msg="Include file: &lt;QScrollBar&gt; not found. Please note: Cppcheck does not need standard library headers to get proper results." verbose="Include file: &lt;QScrollBar&gt; not found. Please note: Cppcheck does not need standard library headers to get proper results.">
+            <location file="/home/chianti/26fall/SE/exp3/src/window.cpp" line="27" column="0"/>
+        </error>
+        <error id="missingIncludeSystem" severity="information" msg="Include file: &lt;QSignalBlocker&gt; not found. Please note: Cppcheck does not need standard library headers to get proper results." verbose="Include file: &lt;QSignalBlocker&gt; not found. Please note: Cppcheck does not need standard library headers to get proper results.">
+            <location file="/home/chianti/26fall/SE/exp3/src/window.cpp" line="28" column="0"/>
+        </error>
+        <error id="missingIncludeSystem" severity="information" msg="Include file: &lt;QSpinBox&gt; not found. Please note: Cppcheck does not need standard library headers to get proper results." verbose="Include file: &lt;QSpinBox&gt; not found. Please note: Cppcheck does not need standard library headers to get proper results.">
+            <location file="/home/chianti/26fall/SE/exp3/src/window.cpp" line="29" column="0"/>
+        </error>
+        <error id="missingIncludeSystem" severity="information" msg="Include file: &lt;QSplitter&gt; not found. Please note: Cppcheck does not need standard library headers to get proper results." verbose="Include file: &lt;QSplitter&gt; not found. Please note: Cppcheck does not need standard library headers to get proper results.">
+            <location file="/home/chianti/26fall/SE/exp3/src/window.cpp" line="30" column="0"/>
+        </error>
+        <error id="missingIncludeSystem" severity="information" msg="Include file: &lt;QStandardPaths&gt; not found. Please note: Cppcheck does not need standard library headers to get proper results." verbose="Include file: &lt;QStandardPaths&gt; not found. Please note: Cppcheck does not need standard library headers to get proper results.">
+            <location file="/home/chianti/26fall/SE/exp3/src/window.cpp" line="31" column="0"/>
+        </error>
+        <error id="missingIncludeSystem" severity="information" msg="Include file: &lt;QStatusBar&gt; not found. Please note: Cppcheck does not need standard library headers to get proper results." verbose="Include file: &lt;QStatusBar&gt; not found. Please note: Cppcheck does not need standard library headers to get proper results.">
+            <location file="/home/chianti/26fall/SE/exp3/src/window.cpp" line="32" column="0"/>
+        </error>
+        <error id="missingIncludeSystem" severity="information" msg="Include file: &lt;QTextEdit&gt; not found. Please note: Cppcheck does not need standard library headers to get proper results." verbose="Include file: &lt;QTextEdit&gt; not found. Please note: Cppcheck does not need standard library headers to get proper results.">
+            <location file="/home/chianti/26fall/SE/exp3/src/window.cpp" line="33" column="0"/>
+        </error>
+        <error id="missingIncludeSystem" severity="information" msg="Include file: &lt;QTimer&gt; not found. Please note: Cppcheck does not need standard library headers to get proper results." verbose="Include file: &lt;QTimer&gt; not found. Please note: Cppcheck does not need standard library headers to get proper results.">
+            <location file="/home/chianti/26fall/SE/exp3/src/window.cpp" line="34" column="0"/>
+        </error>
+        <error id="missingIncludeSystem" severity="information" msg="Include file: &lt;QToolButton&gt; not found. Please note: Cppcheck does not need standard library headers to get proper results." verbose="Include file: &lt;QToolButton&gt; not found. Please note: Cppcheck does not need standard library headers to get proper results.">
+            <location file="/home/chianti/26fall/SE/exp3/src/window.cpp" line="35" column="0"/>
+        </error>
+        <error id="missingIncludeSystem" severity="information" msg="Include file: &lt;algorithm&gt; not found. Please note: Cppcheck does not need standard library headers to get proper results." verbose="Include file: &lt;algorithm&gt; not found. Please note: Cppcheck does not need standard library headers to get proper results.">
+            <location file="/home/chianti/26fall/SE/exp3/src/window.cpp" line="36" column="0"/>
+        </error>
+        <error id="missingIncludeSystem" severity="information" msg="Include file: &lt;memory&gt; not found. Please note: Cppcheck does not need standard library headers to get proper results." verbose="Include file: &lt;memory&gt; not found. Please note: Cppcheck does not need standard library headers to get proper results.">
+            <location file="/home/chianti/26fall/SE/exp3/src/window.cpp" line="37" column="0"/>
+        </error>
+        <error id="missingIncludeSystem" severity="information" msg="Include file: &lt;string&gt; not found. Please note: Cppcheck does not need standard library headers to get proper results." verbose="Include file: &lt;string&gt; not found. Please note: Cppcheck does not need standard library headers to get proper results.">
+            <location file="/home/chianti/26fall/SE/exp3/src/window.cpp" line="38" column="0"/>
+        </error>
+        <error id="missingIncludeSystem" severity="information" msg="Include file: &lt;utility&gt; not found. Please note: Cppcheck does not need standard library headers to get proper results." verbose="Include file: &lt;utility&gt; not found. Please note: Cppcheck does not need standard library headers to get proper results.">
+            <location file="/home/chianti/26fall/SE/exp3/src/window.cpp" line="39" column="0"/>
+        </error>
+        <error id="missingIncludeSystem" severity="information" msg="Include file: &lt;vector&gt; not found. Please note: Cppcheck does not need standard library headers to get proper results." verbose="Include file: &lt;vector&gt; not found. Please note: Cppcheck does not need standard library headers to get proper results.">
+            <location file="/home/chianti/26fall/SE/exp3/src/window.cpp" line="40" column="0"/>
+        </error>
+        <error id="knownConditionTrueFalse" severity="style" msg="Condition &apos;page_==previous_page&apos; is always true" verbose="Condition &apos;page_==previous_page&apos; is always true" cwe="571" file0="/home/chianti/26fall/SE/exp3/src/window.cpp">
+            <location file="/home/chianti/26fall/SE/exp3/src/window.cpp" line="658" column="44" info="Condition &apos;page_==previous_page&apos; is always true"/>
+            <location file="/home/chianti/26fall/SE/exp3/src/window.cpp" line="656" column="30" info="previous_page is assigned &apos;page_&apos; here."/>
+        </error>
+        <error id="useStlAlgorithm" severity="style" msg="Consider using std::copy_if algorithm instead of a raw loop." verbose="Consider using std::copy_if algorithm instead of a raw loop." cwe="398" file0="/home/chianti/26fall/SE/exp3/src/window.cpp">
+            <location file="/home/chianti/26fall/SE/exp3/src/window.cpp" line="731" column="24"/>
+        </error>
+        <error id="useStlAlgorithm" severity="style" msg="Consider using std::any_of, std::all_of, std::none_of algorithm instead of a raw loop." verbose="Consider using std::any_of, std::all_of, std::none_of algorithm instead of a raw loop." cwe="398" file0="/home/chianti/26fall/SE/exp3/src/window.cpp">
+            <location file="/home/chianti/26fall/SE/exp3/src/window.cpp" line="766" column="23"/>
+        </error>
+        <error id="useStlAlgorithm" severity="style" msg="Consider using std::accumulate algorithm instead of a raw loop." verbose="Consider using std::accumulate algorithm instead of a raw loop." cwe="398" file0="/home/chianti/26fall/SE/exp3/src/window.cpp">
+            <location file="/home/chianti/26fall/SE/exp3/src/window.cpp" line="791" column="21"/>
+        </error>
+        <error id="useStlAlgorithm" severity="style" msg="Consider using std::any_of, std::all_of, std::none_of algorithm instead of a raw loop." verbose="Consider using std::any_of, std::all_of, std::none_of algorithm instead of a raw loop." cwe="398" file0="/home/chianti/26fall/SE/exp3/src/window.cpp">
+            <location file="/home/chianti/26fall/SE/exp3/src/window.cpp" line="798" column="21"/>
+        </error>
+        <error id="useStlAlgorithm" severity="style" msg="Consider using std::transform algorithm instead of a raw loop." verbose="Consider using std::transform algorithm instead of a raw loop." cwe="398" file0="/home/chianti/26fall/SE/exp3/src/window.cpp">
+            <location file="/home/chianti/26fall/SE/exp3/src/window.cpp" line="1095" column="14"/>
+        </error>
+        <error id="useStlAlgorithm" severity="style" msg="Consider using std::transform algorithm instead of a raw loop." verbose="Consider using std::transform algorithm instead of a raw loop." cwe="398" file0="/home/chianti/26fall/SE/exp3/src/window.cpp">
+            <location file="/home/chianti/26fall/SE/exp3/src/window.cpp" line="1394" column="14"/>
+        </error>
+        <error id="useStlAlgorithm" severity="style" msg="Consider using std::copy_if algorithm instead of a raw loop." verbose="Consider using std::copy_if algorithm instead of a raw loop." cwe="398" file0="/home/chianti/26fall/SE/exp3/src/window.cpp">
+            <location file="/home/chianti/26fall/SE/exp3/src/window.cpp" line="1520" column="18"/>
+        </error>
+        <error id="useStlAlgorithm" severity="style" msg="Consider using std::transform algorithm instead of a raw loop." verbose="Consider using std::transform algorithm instead of a raw loop." cwe="398" file0="/home/chianti/26fall/SE/exp3/src/window.cpp">
+            <location file="/home/chianti/26fall/SE/exp3/src/window.cpp" line="1566" column="16"/>
+        </error>
+        <error id="useStlAlgorithm" severity="style" msg="Consider using std::find_if algorithm instead of a raw loop." verbose="Consider using std::find_if algorithm instead of a raw loop." cwe="398" file0="/home/chianti/26fall/SE/exp3/src/window.cpp">
+            <location file="/home/chianti/26fall/SE/exp3/src/window.cpp" line="2236" column="52"/>
+        </error>
+        <error id="missingIncludeSystem" severity="information" msg="Include file: &lt;atomic&gt; not found. Please note: Cppcheck does not need standard library headers to get proper results." verbose="Include file: &lt;atomic&gt; not found. Please note: Cppcheck does not need standard library headers to get proper results.">
+            <location file="/home/chianti/26fall/SE/exp3/tests/core_tests.cpp" line="1" column="0"/>
+        </error>
+        <error id="missingIncludeSystem" severity="information" msg="Include file: &lt;filesystem&gt; not found. Please note: Cppcheck does not need standard library headers to get proper results." verbose="Include file: &lt;filesystem&gt; not found. Please note: Cppcheck does not need standard library headers to get proper results.">
+            <location file="/home/chianti/26fall/SE/exp3/tests/core_tests.cpp" line="2" column="0"/>
+        </error>
+        <error id="missingIncludeSystem" severity="information" msg="Include file: &lt;fstream&gt; not found. Please note: Cppcheck does not need standard library headers to get proper results." verbose="Include file: &lt;fstream&gt; not found. Please note: Cppcheck does not need standard library headers to get proper results.">
+            <location file="/home/chianti/26fall/SE/exp3/tests/core_tests.cpp" line="3" column="0"/>
+        </error>
+        <error id="missingIncludeSystem" severity="information" msg="Include file: &lt;functional&gt; not found. Please note: Cppcheck does not need standard library headers to get proper results." verbose="Include file: &lt;functional&gt; not found. Please note: Cppcheck does not need standard library headers to get proper results.">
+            <location file="/home/chianti/26fall/SE/exp3/tests/core_tests.cpp" line="4" column="0"/>
+        </error>
+        <error id="missingIncludeSystem" severity="information" msg="Include file: &lt;iostream&gt; not found. Please note: Cppcheck does not need standard library headers to get proper results." verbose="Include file: &lt;iostream&gt; not found. Please note: Cppcheck does not need standard library headers to get proper results.">
+            <location file="/home/chianti/26fall/SE/exp3/tests/core_tests.cpp" line="5" column="0"/>
+        </error>
+        <error id="missingIncludeSystem" severity="information" msg="Include file: &lt;stdexcept&gt; not found. Please note: Cppcheck does not need standard library headers to get proper results." verbose="Include file: &lt;stdexcept&gt; not found. Please note: Cppcheck does not need standard library headers to get proper results.">
+            <location file="/home/chianti/26fall/SE/exp3/tests/core_tests.cpp" line="6" column="0"/>
+        </error>
+        <error id="missingIncludeSystem" severity="information" msg="Include file: &lt;string&gt; not found. Please note: Cppcheck does not need standard library headers to get proper results." verbose="Include file: &lt;string&gt; not found. Please note: Cppcheck does not need standard library headers to get proper results.">
+            <location file="/home/chianti/26fall/SE/exp3/tests/core_tests.cpp" line="7" column="0"/>
+        </error>
+        <error id="missingIncludeSystem" severity="information" msg="Include file: &lt;thread&gt; not found. Please note: Cppcheck does not need standard library headers to get proper results." verbose="Include file: &lt;thread&gt; not found. Please note: Cppcheck does not need standard library headers to get proper results.">
+            <location file="/home/chianti/26fall/SE/exp3/tests/core_tests.cpp" line="8" column="0"/>
+        </error>
+        <error id="missingIncludeSystem" severity="information" msg="Include file: &lt;vector&gt; not found. Please note: Cppcheck does not need standard library headers to get proper results." verbose="Include file: &lt;vector&gt; not found. Please note: Cppcheck does not need standard library headers to get proper results.">
+            <location file="/home/chianti/26fall/SE/exp3/tests/core_tests.cpp" line="9" column="0"/>
+        </error>
+        <error id="constParameterReference" severity="style" msg="Parameter &apos;f&apos; can be declared as reference to const" verbose="Parameter &apos;f&apos; can be declared as reference to const" cwe="398" file0="/home/chianti/26fall/SE/exp3/tests/core_tests.cpp">
+            <location file="/home/chianti/26fall/SE/exp3/tests/core_tests.cpp" line="645" column="58" info="Parameter &apos;f&apos; can be declared as reference to const"/>
+            <symbol>f</symbol>
+        </error>
+        <error id="useStlAlgorithm" severity="style" msg="Consider using std::find_if algorithm instead of a raw loop." verbose="Consider using std::find_if algorithm instead of a raw loop." cwe="398" file0="/home/chianti/26fall/SE/exp3/tests/core_tests.cpp">
+            <location file="/home/chianti/26fall/SE/exp3/tests/core_tests.cpp" line="98" column="43"/>
+        </error>
+        <error id="useStlAlgorithm" severity="style" msg="Consider using std::transform algorithm instead of a raw loop." verbose="Consider using std::transform algorithm instead of a raw loop." cwe="398" file0="/home/chianti/26fall/SE/exp3/tests/core_tests.cpp">
+            <location file="/home/chianti/26fall/SE/exp3/tests/core_tests.cpp" line="606" column="13"/>
+        </error>
+        <error id="useStlAlgorithm" severity="style" msg="Consider using std::count_if algorithm instead of a raw loop." verbose="Consider using std::count_if algorithm instead of a raw loop." cwe="398" file0="/home/chianti/26fall/SE/exp3/tests/core_tests.cpp">
+            <location file="/home/chianti/26fall/SE/exp3/tests/core_tests.cpp" line="638" column="11"/>
+        </error>
+        <error id="missingIncludeSystem" severity="information" msg="Include file: &lt;algorithm&gt; not found. Please note: Cppcheck does not need standard library headers to get proper results." verbose="Include file: &lt;algorithm&gt; not found. Please note: Cppcheck does not need standard library headers to get proper results.">
+            <location file="/home/chianti/26fall/SE/exp3/tools/benchmark.cpp" line="1" column="0"/>
+        </error>
+        <error id="missingIncludeSystem" severity="information" msg="Include file: &lt;atomic&gt; not found. Please note: Cppcheck does not need standard library headers to get proper results." verbose="Include file: &lt;atomic&gt; not found. Please note: Cppcheck does not need standard library headers to get proper results.">
+            <location file="/home/chianti/26fall/SE/exp3/tools/benchmark.cpp" line="2" column="0"/>
+        </error>
+        <error id="missingIncludeSystem" severity="information" msg="Include file: &lt;chrono&gt; not found. Please note: Cppcheck does not need standard library headers to get proper results." verbose="Include file: &lt;chrono&gt; not found. Please note: Cppcheck does not need standard library headers to get proper results.">
+            <location file="/home/chianti/26fall/SE/exp3/tools/benchmark.cpp" line="3" column="0"/>
+        </error>
+        <error id="missingIncludeSystem" severity="information" msg="Include file: &lt;filesystem&gt; not found. Please note: Cppcheck does not need standard library headers to get proper results." verbose="Include file: &lt;filesystem&gt; not found. Please note: Cppcheck does not need standard library headers to get proper results.">
+            <location file="/home/chianti/26fall/SE/exp3/tools/benchmark.cpp" line="4" column="0"/>
+        </error>
+        <error id="missingIncludeSystem" severity="information" msg="Include file: &lt;iomanip&gt; not found. Please note: Cppcheck does not need standard library headers to get proper results." verbose="Include file: &lt;iomanip&gt; not found. Please note: Cppcheck does not need standard library headers to get proper results.">
+            <location file="/home/chianti/26fall/SE/exp3/tools/benchmark.cpp" line="5" column="0"/>
+        </error>
+        <error id="missingIncludeSystem" severity="information" msg="Include file: &lt;iostream&gt; not found. Please note: Cppcheck does not need standard library headers to get proper results." verbose="Include file: &lt;iostream&gt; not found. Please note: Cppcheck does not need standard library headers to get proper results.">
+            <location file="/home/chianti/26fall/SE/exp3/tools/benchmark.cpp" line="6" column="0"/>
+        </error>
+        <error id="missingIncludeSystem" severity="information" msg="Include file: &lt;mutex&gt; not found. Please note: Cppcheck does not need standard library headers to get proper results." verbose="Include file: &lt;mutex&gt; not found. Please note: Cppcheck does not need standard library headers to get proper results.">
+            <location file="/home/chianti/26fall/SE/exp3/tools/benchmark.cpp" line="7" column="0"/>
+        </error>
+        <error id="missingIncludeSystem" severity="information" msg="Include file: &lt;string&gt; not found. Please note: Cppcheck does not need standard library headers to get proper results." verbose="Include file: &lt;string&gt; not found. Please note: Cppcheck does not need standard library headers to get proper results.">
+            <location file="/home/chianti/26fall/SE/exp3/tools/benchmark.cpp" line="8" column="0"/>
+        </error>
+        <error id="missingIncludeSystem" severity="information" msg="Include file: &lt;thread&gt; not found. Please note: Cppcheck does not need standard library headers to get proper results." verbose="Include file: &lt;thread&gt; not found. Please note: Cppcheck does not need standard library headers to get proper results.">
+            <location file="/home/chianti/26fall/SE/exp3/tools/benchmark.cpp" line="9" column="0"/>
+        </error>
+        <error id="missingIncludeSystem" severity="information" msg="Include file: &lt;vector&gt; not found. Please note: Cppcheck does not need standard library headers to get proper results." verbose="Include file: &lt;vector&gt; not found. Please note: Cppcheck does not need standard library headers to get proper results.">
+            <location file="/home/chianti/26fall/SE/exp3/tools/benchmark.cpp" line="10" column="0"/>
+        </error>
+        <error id="missingIncludeSystem" severity="information" msg="Include file: &lt;QApplication&gt; not found. Please note: Cppcheck does not need standard library headers to get proper results." verbose="Include file: &lt;QApplication&gt; not found. Please note: Cppcheck does not need standard library headers to get proper results.">
+            <location file="/home/chianti/26fall/SE/exp3/tests/gui_tests.cpp" line="1" column="0"/>
+        </error>
+        <error id="missingIncludeSystem" severity="information" msg="Include file: &lt;QComboBox&gt; not found. Please note: Cppcheck does not need standard library headers to get proper results." verbose="Include file: &lt;QComboBox&gt; not found. Please note: Cppcheck does not need standard library headers to get proper results.">
+            <location file="/home/chianti/26fall/SE/exp3/tests/gui_tests.cpp" line="2" column="0"/>
+        </error>
+        <error id="missingIncludeSystem" severity="information" msg="Include file: &lt;QInputMethodEvent&gt; not found. Please note: Cppcheck does not need standard library headers to get proper results." verbose="Include file: &lt;QInputMethodEvent&gt; not found. Please note: Cppcheck does not need standard library headers to get proper results.">
+            <location file="/home/chianti/26fall/SE/exp3/tests/gui_tests.cpp" line="3" column="0"/>
+        </error>
+        <error id="missingIncludeSystem" severity="information" msg="Include file: &lt;QLineEdit&gt; not found. Please note: Cppcheck does not need standard library headers to get proper results." verbose="Include file: &lt;QLineEdit&gt; not found. Please note: Cppcheck does not need standard library headers to get proper results.">
+            <location file="/home/chianti/26fall/SE/exp3/tests/gui_tests.cpp" line="4" column="0"/>
+        </error>
+        <error id="missingIncludeSystem" severity="information" msg="Include file: &lt;QPushButton&gt; not found. Please note: Cppcheck does not need standard library headers to get proper results." verbose="Include file: &lt;QPushButton&gt; not found. Please note: Cppcheck does not need standard library headers to get proper results.">
+            <location file="/home/chianti/26fall/SE/exp3/tests/gui_tests.cpp" line="5" column="0"/>
+        </error>
+        <error id="missingIncludeSystem" severity="information" msg="Include file: &lt;QSpinBox&gt; not found. Please note: Cppcheck does not need standard library headers to get proper results." verbose="Include file: &lt;QSpinBox&gt; not found. Please note: Cppcheck does not need standard library headers to get proper results.">
+            <location file="/home/chianti/26fall/SE/exp3/tests/gui_tests.cpp" line="6" column="0"/>
+        </error>
+        <error id="missingIncludeSystem" severity="information" msg="Include file: &lt;QTextEdit&gt; not found. Please note: Cppcheck does not need standard library headers to get proper results." verbose="Include file: &lt;QTextEdit&gt; not found. Please note: Cppcheck does not need standard library headers to get proper results.">
+            <location file="/home/chianti/26fall/SE/exp3/tests/gui_tests.cpp" line="7" column="0"/>
+        </error>
+        <error id="missingIncludeSystem" severity="information" msg="Include file: &lt;QTimer&gt; not found. Please note: Cppcheck does not need standard library headers to get proper results." verbose="Include file: &lt;QTimer&gt; not found. Please note: Cppcheck does not need standard library headers to get proper results.">
+            <location file="/home/chianti/26fall/SE/exp3/tests/gui_tests.cpp" line="8" column="0"/>
+        </error>
+        <error id="missingIncludeSystem" severity="information" msg="Include file: &lt;cstdint&gt; not found. Please note: Cppcheck does not need standard library headers to get proper results." verbose="Include file: &lt;cstdint&gt; not found. Please note: Cppcheck does not need standard library headers to get proper results.">
+            <location file="/home/chianti/26fall/SE/exp3/tests/gui_tests.cpp" line="9" column="0"/>
+        </error>
+        <error id="missingIncludeSystem" severity="information" msg="Include file: &lt;filesystem&gt; not found. Please note: Cppcheck does not need standard library headers to get proper results." verbose="Include file: &lt;filesystem&gt; not found. Please note: Cppcheck does not need standard library headers to get proper results.">
+            <location file="/home/chianti/26fall/SE/exp3/tests/gui_tests.cpp" line="10" column="0"/>
+        </error>
+        <error id="missingIncludeSystem" severity="information" msg="Include file: &lt;iostream&gt; not found. Please note: Cppcheck does not need standard library headers to get proper results." verbose="Include file: &lt;iostream&gt; not found. Please note: Cppcheck does not need standard library headers to get proper results.">
+            <location file="/home/chianti/26fall/SE/exp3/tests/gui_tests.cpp" line="11" column="0"/>
+        </error>
+        <error id="missingIncludeSystem" severity="information" msg="Include file: &lt;stdexcept&gt; not found. Please note: Cppcheck does not need standard library headers to get proper results." verbose="Include file: &lt;stdexcept&gt; not found. Please note: Cppcheck does not need standard library headers to get proper results.">
+            <location file="/home/chianti/26fall/SE/exp3/tests/gui_tests.cpp" line="12" column="0"/>
+        </error>
+        <error id="missingIncludeSystem" severity="information" msg="Include file: &lt;string&gt; not found. Please note: Cppcheck does not need standard library headers to get proper results." verbose="Include file: &lt;string&gt; not found. Please note: Cppcheck does not need standard library headers to get proper results.">
+            <location file="/home/chianti/26fall/SE/exp3/tests/gui_tests.cpp" line="13" column="0"/>
+        </error>
+        <error id="missingIncludeSystem" severity="information" msg="Include file: &lt;QAction&gt; not found. Please note: Cppcheck does not need standard library headers to get proper results." verbose="Include file: &lt;QAction&gt; not found. Please note: Cppcheck does not need standard library headers to get proper results.">
+            <location file="/home/chianti/26fall/SE/exp3/tests/button_tests.cpp" line="1" column="0"/>
+        </error>
+        <error id="missingIncludeSystem" severity="information" msg="Include file: &lt;QApplication&gt; not found. Please note: Cppcheck does not need standard library headers to get proper results." verbose="Include file: &lt;QApplication&gt; not found. Please note: Cppcheck does not need standard library headers to get proper results.">
+            <location file="/home/chianti/26fall/SE/exp3/tests/button_tests.cpp" line="2" column="0"/>
+        </error>
+        <error id="missingIncludeSystem" severity="information" msg="Include file: &lt;QButtonGroup&gt; not found. Please note: Cppcheck does not need standard library headers to get proper results." verbose="Include file: &lt;QButtonGroup&gt; not found. Please note: Cppcheck does not need standard library headers to get proper results.">
+            <location file="/home/chianti/26fall/SE/exp3/tests/button_tests.cpp" line="3" column="0"/>
+        </error>
+        <error id="missingIncludeSystem" severity="information" msg="Include file: &lt;QCheckBox&gt; not found. Please note: Cppcheck does not need standard library headers to get proper results." verbose="Include file: &lt;QCheckBox&gt; not found. Please note: Cppcheck does not need standard library headers to get proper results.">
+            <location file="/home/chianti/26fall/SE/exp3/tests/button_tests.cpp" line="4" column="0"/>
+        </error>
+        <error id="missingIncludeSystem" severity="information" msg="Include file: &lt;QComboBox&gt; not found. Please note: Cppcheck does not need standard library headers to get proper results." verbose="Include file: &lt;QComboBox&gt; not found. Please note: Cppcheck does not need standard library headers to get proper results.">
+            <location file="/home/chianti/26fall/SE/exp3/tests/button_tests.cpp" line="5" column="0"/>
+        </error>
+        <error id="missingIncludeSystem" severity="information" msg="Include file: &lt;QDateTimeEdit&gt; not found. Please note: Cppcheck does not need standard library headers to get proper results." verbose="Include file: &lt;QDateTimeEdit&gt; not found. Please note: Cppcheck does not need standard library headers to get proper results.">
+            <location file="/home/chianti/26fall/SE/exp3/tests/button_tests.cpp" line="6" column="0"/>
+        </error>
+        <error id="missingIncludeSystem" severity="information" msg="Include file: &lt;QDialog&gt; not found. Please note: Cppcheck does not need standard library headers to get proper results." verbose="Include file: &lt;QDialog&gt; not found. Please note: Cppcheck does not need standard library headers to get proper results.">
+            <location file="/home/chianti/26fall/SE/exp3/tests/button_tests.cpp" line="7" column="0"/>
+        </error>
+        <error id="missingIncludeSystem" severity="information" msg="Include file: &lt;QDialogButtonBox&gt; not found. Please note: Cppcheck does not need standard library headers to get proper results." verbose="Include file: &lt;QDialogButtonBox&gt; not found. Please note: Cppcheck does not need standard library headers to get proper results.">
+            <location file="/home/chianti/26fall/SE/exp3/tests/button_tests.cpp" line="8" column="0"/>
+        </error>
+        <error id="missingIncludeSystem" severity="information" msg="Include file: &lt;QFile&gt; not found. Please note: Cppcheck does not need standard library headers to get proper results." verbose="Include file: &lt;QFile&gt; not found. Please note: Cppcheck does not need standard library headers to get proper results.">
+            <location file="/home/chianti/26fall/SE/exp3/tests/button_tests.cpp" line="9" column="0"/>
+        </error>
+        <error id="missingIncludeSystem" severity="information" msg="Include file: &lt;QFileDialog&gt; not found. Please note: Cppcheck does not need standard library headers to get proper results." verbose="Include file: &lt;QFileDialog&gt; not found. Please note: Cppcheck does not need standard library headers to get proper results.">
+            <location file="/home/chianti/26fall/SE/exp3/tests/button_tests.cpp" line="10" column="0"/>
+        </error>
+        <error id="missingIncludeSystem" severity="information" msg="Include file: &lt;QFileInfo&gt; not found. Please note: Cppcheck does not need standard library headers to get proper results." verbose="Include file: &lt;QFileInfo&gt; not found. Please note: Cppcheck does not need standard library headers to get proper results.">
+            <location file="/home/chianti/26fall/SE/exp3/tests/button_tests.cpp" line="11" column="0"/>
+        </error>
+        <error id="missingIncludeSystem" severity="information" msg="Include file: &lt;QFormLayout&gt; not found. Please note: Cppcheck does not need standard library headers to get proper results." verbose="Include file: &lt;QFormLayout&gt; not found. Please note: Cppcheck does not need standard library headers to get proper results.">
+            <location file="/home/chianti/26fall/SE/exp3/tests/button_tests.cpp" line="12" column="0"/>
+        </error>
+        <error id="missingIncludeSystem" severity="information" msg="Include file: &lt;QFrame&gt; not found. Please note: Cppcheck does not need standard library headers to get proper results." verbose="Include file: &lt;QFrame&gt; not found. Please note: Cppcheck does not need standard library headers to get proper results.">
+            <location file="/home/chianti/26fall/SE/exp3/tests/button_tests.cpp" line="13" column="0"/>
+        </error>
+        <error id="missingIncludeSystem" severity="information" msg="Include file: &lt;QInputDialog&gt; not found. Please note: Cppcheck does not need standard library headers to get proper results." verbose="Include file: &lt;QInputDialog&gt; not found. Please note: Cppcheck does not need standard library headers to get proper results.">
+            <location file="/home/chianti/26fall/SE/exp3/tests/button_tests.cpp" line="14" column="0"/>
+        </error>
+        <error id="missingIncludeSystem" severity="information" msg="Include file: &lt;QJsonArray&gt; not found. Please note: Cppcheck does not need standard library headers to get proper results." verbose="Include file: &lt;QJsonArray&gt; not found. Please note: Cppcheck does not need standard library headers to get proper results.">
+            <location file="/home/chianti/26fall/SE/exp3/tests/button_tests.cpp" line="15" column="0"/>
+        </error>
+        <error id="missingIncludeSystem" severity="information" msg="Include file: &lt;QJsonDocument&gt; not found. Please note: Cppcheck does not need standard library headers to get proper results." verbose="Include file: &lt;QJsonDocument&gt; not found. Please note: Cppcheck does not need standard library headers to get proper results.">
+            <location file="/home/chianti/26fall/SE/exp3/tests/button_tests.cpp" line="16" column="0"/>
+        </error>
+        <error id="missingIncludeSystem" severity="information" msg="Include file: &lt;QJsonObject&gt; not found. Please note: Cppcheck does not need standard library headers to get proper results." verbose="Include file: &lt;QJsonObject&gt; not found. Please note: Cppcheck does not need standard library headers to get proper results.">
+            <location file="/home/chianti/26fall/SE/exp3/tests/button_tests.cpp" line="17" column="0"/>
+        </error>
+        <error id="missingIncludeSystem" severity="information" msg="Include file: &lt;QLabel&gt; not found. Please note: Cppcheck does not need standard library headers to get proper results." verbose="Include file: &lt;QLabel&gt; not found. Please note: Cppcheck does not need standard library headers to get proper results.">
+            <location file="/home/chianti/26fall/SE/exp3/tests/button_tests.cpp" line="18" column="0"/>
+        </error>
+        <error id="missingIncludeSystem" severity="information" msg="Include file: &lt;QLineEdit&gt; not found. Please note: Cppcheck does not need standard library headers to get proper results." verbose="Include file: &lt;QLineEdit&gt; not found. Please note: Cppcheck does not need standard library headers to get proper results.">
+            <location file="/home/chianti/26fall/SE/exp3/tests/button_tests.cpp" line="19" column="0"/>
+        </error>
+        <error id="missingIncludeSystem" severity="information" msg="Include file: &lt;QMenu&gt; not found. Please note: Cppcheck does not need standard library headers to get proper results." verbose="Include file: &lt;QMenu&gt; not found. Please note: Cppcheck does not need standard library headers to get proper results.">
+            <location file="/home/chianti/26fall/SE/exp3/tests/button_tests.cpp" line="20" column="0"/>
+        </error>
+        <error id="missingIncludeSystem" severity="information" msg="Include file: &lt;QMessageBox&gt; not found. Please note: Cppcheck does not need standard library headers to get proper results." verbose="Include file: &lt;QMessageBox&gt; not found. Please note: Cppcheck does not need standard library headers to get proper results.">
+            <location file="/home/chianti/26fall/SE/exp3/tests/button_tests.cpp" line="21" column="0"/>
+        </error>
+        <error id="missingIncludeSystem" severity="information" msg="Include file: &lt;QMouseEvent&gt; not found. Please note: Cppcheck does not need standard library headers to get proper results." verbose="Include file: &lt;QMouseEvent&gt; not found. Please note: Cppcheck does not need standard library headers to get proper results.">
+            <location file="/home/chianti/26fall/SE/exp3/tests/button_tests.cpp" line="22" column="0"/>
+        </error>
+        <error id="missingIncludeSystem" severity="information" msg="Include file: &lt;QPushButton&gt; not found. Please note: Cppcheck does not need standard library headers to get proper results." verbose="Include file: &lt;QPushButton&gt; not found. Please note: Cppcheck does not need standard library headers to get proper results.">
+            <location file="/home/chianti/26fall/SE/exp3/tests/button_tests.cpp" line="23" column="0"/>
+        </error>
+        <error id="missingIncludeSystem" severity="information" msg="Include file: &lt;QRadioButton&gt; not found. Please note: Cppcheck does not need standard library headers to get proper results." verbose="Include file: &lt;QRadioButton&gt; not found. Please note: Cppcheck does not need standard library headers to get proper results.">
+            <location file="/home/chianti/26fall/SE/exp3/tests/button_tests.cpp" line="24" column="0"/>
+        </error>
+        <error id="missingIncludeSystem" severity="information" msg="Include file: &lt;QScrollArea&gt; not found. Please note: Cppcheck does not need standard library headers to get proper results." verbose="Include file: &lt;QScrollArea&gt; not found. Please note: Cppcheck does not need standard library headers to get proper results.">
+            <location file="/home/chianti/26fall/SE/exp3/tests/button_tests.cpp" line="25" column="0"/>
+        </error>
+        <error id="missingIncludeSystem" severity="information" msg="Include file: &lt;QScrollBar&gt; not found. Please note: Cppcheck does not need standard library headers to get proper results." verbose="Include file: &lt;QScrollBar&gt; not found. Please note: Cppcheck does not need standard library headers to get proper results.">
+            <location file="/home/chianti/26fall/SE/exp3/tests/button_tests.cpp" line="26" column="0"/>
+        </error>
+        <error id="missingIncludeSystem" severity="information" msg="Include file: &lt;QSpinBox&gt; not found. Please note: Cppcheck does not need standard library headers to get proper results." verbose="Include file: &lt;QSpinBox&gt; not found. Please note: Cppcheck does not need standard library headers to get proper results.">
+            <location file="/home/chianti/26fall/SE/exp3/tests/button_tests.cpp" line="27" column="0"/>
+        </error>
+        <error id="missingIncludeSystem" severity="information" msg="Include file: &lt;QTextEdit&gt; not found. Please note: Cppcheck does not need standard library headers to get proper results." verbose="Include file: &lt;QTextEdit&gt; not found. Please note: Cppcheck does not need standard library headers to get proper results.">
+            <location file="/home/chianti/26fall/SE/exp3/tests/button_tests.cpp" line="28" column="0"/>
+        </error>
+        <error id="missingIncludeSystem" severity="information" msg="Include file: &lt;QTimer&gt; not found. Please note: Cppcheck does not need standard library headers to get proper results." verbose="Include file: &lt;QTimer&gt; not found. Please note: Cppcheck does not need standard library headers to get proper results.">
+            <location file="/home/chianti/26fall/SE/exp3/tests/button_tests.cpp" line="29" column="0"/>
+        </error>
+        <error id="missingIncludeSystem" severity="information" msg="Include file: &lt;QToolButton&gt; not found. Please note: Cppcheck does not need standard library headers to get proper results." verbose="Include file: &lt;QToolButton&gt; not found. Please note: Cppcheck does not need standard library headers to get proper results.">
+            <location file="/home/chianti/26fall/SE/exp3/tests/button_tests.cpp" line="30" column="0"/>
+        </error>
+        <error id="missingIncludeSystem" severity="information" msg="Include file: &lt;filesystem&gt; not found. Please note: Cppcheck does not need standard library headers to get proper results." verbose="Include file: &lt;filesystem&gt; not found. Please note: Cppcheck does not need standard library headers to get proper results.">
+            <location file="/home/chianti/26fall/SE/exp3/tests/button_tests.cpp" line="31" column="0"/>
+        </error>
+        <error id="missingIncludeSystem" severity="information" msg="Include file: &lt;functional&gt; not found. Please note: Cppcheck does not need standard library headers to get proper results." verbose="Include file: &lt;functional&gt; not found. Please note: Cppcheck does not need standard library headers to get proper results.">
+            <location file="/home/chianti/26fall/SE/exp3/tests/button_tests.cpp" line="32" column="0"/>
+        </error>
+        <error id="missingIncludeSystem" severity="information" msg="Include file: &lt;iostream&gt; not found. Please note: Cppcheck does not need standard library headers to get proper results." verbose="Include file: &lt;iostream&gt; not found. Please note: Cppcheck does not need standard library headers to get proper results.">
+            <location file="/home/chianti/26fall/SE/exp3/tests/button_tests.cpp" line="33" column="0"/>
+        </error>
+        <error id="missingIncludeSystem" severity="information" msg="Include file: &lt;memory&gt; not found. Please note: Cppcheck does not need standard library headers to get proper results." verbose="Include file: &lt;memory&gt; not found. Please note: Cppcheck does not need standard library headers to get proper results.">
+            <location file="/home/chianti/26fall/SE/exp3/tests/button_tests.cpp" line="34" column="0"/>
+        </error>
+        <error id="missingIncludeSystem" severity="information" msg="Include file: &lt;stdexcept&gt; not found. Please note: Cppcheck does not need standard library headers to get proper results." verbose="Include file: &lt;stdexcept&gt; not found. Please note: Cppcheck does not need standard library headers to get proper results.">
+            <location file="/home/chianti/26fall/SE/exp3/tests/button_tests.cpp" line="35" column="0"/>
+        </error>
+        <error id="missingIncludeSystem" severity="information" msg="Include file: &lt;string&gt; not found. Please note: Cppcheck does not need standard library headers to get proper results." verbose="Include file: &lt;string&gt; not found. Please note: Cppcheck does not need standard library headers to get proper results.">
+            <location file="/home/chianti/26fall/SE/exp3/tests/button_tests.cpp" line="36" column="0"/>
+        </error>
+        <error id="missingIncludeSystem" severity="information" msg="Include file: &lt;vector&gt; not found. Please note: Cppcheck does not need standard library headers to get proper results." verbose="Include file: &lt;vector&gt; not found. Please note: Cppcheck does not need standard library headers to get proper results.">
+            <location file="/home/chianti/26fall/SE/exp3/tests/button_tests.cpp" line="37" column="0"/>
+        </error>
+        <error id="constVariablePointer" severity="style" msg="Variable &apos;label&apos; can be declared as pointer to const" verbose="Variable &apos;label&apos; can be declared as pointer to const" cwe="398" file0="/home/chianti/26fall/SE/exp3/tests/button_tests.cpp">
+            <location file="/home/chianti/26fall/SE/exp3/tests/button_tests.cpp" line="86" column="14" info="Variable &apos;label&apos; can be declared as pointer to const"/>
+            <symbol>label</symbol>
+        </error>
+        <error id="constVariablePointer" severity="style" msg="Variable &apos;label&apos; can be declared as pointer to const" verbose="Variable &apos;label&apos; can be declared as pointer to const" cwe="398" file0="/home/chianti/26fall/SE/exp3/tests/button_tests.cpp">
+            <location file="/home/chianti/26fall/SE/exp3/tests/button_tests.cpp" line="95" column="16" info="Variable &apos;label&apos; can be declared as pointer to const"/>
+            <symbol>label</symbol>
+        </error>
+        <error id="useStlAlgorithm" severity="style" msg="Consider using std::any_of algorithm instead of a raw loop." verbose="Consider using std::any_of algorithm instead of a raw loop." cwe="398" file0="/home/chianti/26fall/SE/exp3/tests/button_tests.cpp">
+            <location file="/home/chianti/26fall/SE/exp3/tests/button_tests.cpp" line="86" column="3"/>
+        </error>
+        <error id="useStlAlgorithm" severity="style" msg="Consider using std::any_of algorithm instead of a raw loop." verbose="Consider using std::any_of algorithm instead of a raw loop." cwe="398" file0="/home/chianti/26fall/SE/exp3/tests/button_tests.cpp">
+            <location file="/home/chianti/26fall/SE/exp3/tests/button_tests.cpp" line="96" column="35"/>
+        </error>
+        <error id="useStlAlgorithm" severity="style" msg="Consider using std::find_if algorithm instead of a raw loop." verbose="Consider using std::find_if algorithm instead of a raw loop." cwe="398" file0="/home/chianti/26fall/SE/exp3/tests/button_tests.cpp">
+            <location file="/home/chianti/26fall/SE/exp3/tests/button_tests.cpp" line="299" column="56"/>
+        </error>
+        <error id="useStlAlgorithm" severity="style" msg="Consider using std::find_if algorithm instead of a raw loop." verbose="Consider using std::find_if algorithm instead of a raw loop." cwe="398" file0="/home/chianti/26fall/SE/exp3/tests/button_tests.cpp">
+            <location file="/home/chianti/26fall/SE/exp3/tests/button_tests.cpp" line="341" column="35"/>
+        </error>
+        <error id="checkersReport" severity="information" msg="Active checkers: 162/592 (use --checkers-report=&lt;filename&gt; to see details)" verbose="Active checkers: 162/592 (use --checkers-report=&lt;filename&gt; to see details)"/>
+    </errors>
+</results>

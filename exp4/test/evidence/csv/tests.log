@@ -1,0 +1,44 @@
+Internal ctest changing into directory: /home/chianti/26fall/SE/exp3/build-csv-coverage
+UpdateCTestConfiguration  from :/home/chianti/26fall/SE/exp3/build-csv-coverage/DartConfiguration.tcl
+Parse Config file:/home/chianti/26fall/SE/exp3/build-csv-coverage/DartConfiguration.tcl
+UpdateCTestConfiguration  from :/home/chianti/26fall/SE/exp3/build-csv-coverage/DartConfiguration.tcl
+Parse Config file:/home/chianti/26fall/SE/exp3/build-csv-coverage/DartConfiguration.tcl
+Test project /home/chianti/26fall/SE/exp3/build-csv-coverage
+Constructing a list of tests
+Done constructing a list of tests
+Updating test list for fixtures
+Added 0 tests to meet fixture requirements
+Checking test dependency graph...
+Checking test dependency graph end
+test 2
+    Start 2: csv_cell
+
+2: Test command: /home/chianti/26fall/SE/exp3/build-csv-coverage/csv_cell_tests
+2: Working Directory: /home/chianti/26fall/SE/exp3/build-csv-coverage
+2: Test timeout computed to be: 1500
+2: PASS empty
+2: PASS single
+2: PASS utf8
+2: PASS comma
+2: PASS quote
+2: PASS adjacent_quotes
+2: PASS mixed
+2: PASS embedded_crlf
+2: PASS equals_only
+2: PASS plus
+2: PASS minus
+2: PASS at
+2: PASS tab
+2: PASS carriage_return
+2: PASS internal_equals
+2: PASS already_prefixed
+2: PASS formula_quotes
+2: PASS long_field
+1/1 Test #2: csv_cell .........................   Passed    0.00 sec
+
+The following tests passed:
+	csv_cell
+
+100% tests passed, 0 tests failed out of 1
+
+Total Test time (real) =   0.01 sec

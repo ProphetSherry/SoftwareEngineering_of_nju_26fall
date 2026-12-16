@@ -1,0 +1,5 @@
+LLM-01 REPRODUCED: checker Sessions=1, Versions snapshot exposes unassigned session location and full event configuration
+LLM-02 REPRODUCED: at payment_due+1 expired=pending,new=waiting; after Tick expired=cancelled,new=pending
+LLM-03 REPRODUCED: ExportCsv returned success with destination=active database; database header replaced by CSV UTF-8 BOM
+LLM-04 REPRODUCED: preexisting 0-byte daily backup remains 0 bytes after two successful Tick calls
+4/4 candidate behaviors reproduced; application source unchanged

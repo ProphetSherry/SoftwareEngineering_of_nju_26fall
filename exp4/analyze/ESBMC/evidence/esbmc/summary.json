@@ -1,0 +1,163 @@
+{
+  "tool_version": "ESBMC version 8.8.0 64-bit x86_64 linux",
+  "results": [
+    {
+      "id": "F01",
+      "name": "serialized_capacity",
+      "command": [
+        "/tmp/campus-esbmc-v8.8/release/bin/esbmc",
+        "formal/checks.cpp",
+        "-I",
+        "formal",
+        "-DCASE=1",
+        "--64",
+        "--unwind",
+        "8",
+        "--overflow-check",
+        "--multi-property",
+        "--z3"
+      ],
+      "exit_code": 0,
+      "seconds": 0.254,
+      "verdict": "SUCCESSFUL",
+      "expected_for_current_model": "SUCCESSFUL",
+      "log": "F01-serialized_capacity.log"
+    },
+    {
+      "id": "F02",
+      "name": "receipt_deadline",
+      "command": [
+        "/tmp/campus-esbmc-v8.8/release/bin/esbmc",
+        "formal/checks.cpp",
+        "-I",
+        "formal",
+        "-DCASE=2",
+        "--64",
+        "--unwind",
+        "8",
+        "--overflow-check",
+        "--multi-property",
+        "--z3"
+      ],
+      "exit_code": 0,
+      "seconds": 0.163,
+      "verdict": "SUCCESSFUL",
+      "expected_for_current_model": "SUCCESSFUL",
+      "log": "F02-receipt_deadline.log"
+    },
+    {
+      "id": "F03",
+      "name": "checkin_interval",
+      "command": [
+        "/tmp/campus-esbmc-v8.8/release/bin/esbmc",
+        "formal/checks.cpp",
+        "-I",
+        "formal",
+        "-DCASE=3",
+        "--64",
+        "--unwind",
+        "8",
+        "--overflow-check",
+        "--multi-property",
+        "--z3"
+      ],
+      "exit_code": 0,
+      "seconds": 0.185,
+      "verdict": "SUCCESSFUL",
+      "expected_for_current_model": "SUCCESSFUL",
+      "log": "F03-checkin_interval.log"
+    },
+    {
+      "id": "F04",
+      "name": "transition_whitelist",
+      "command": [
+        "/tmp/campus-esbmc-v8.8/release/bin/esbmc",
+        "formal/checks.cpp",
+        "-I",
+        "formal",
+        "-DCASE=4",
+        "--64",
+        "--unwind",
+        "8",
+        "--overflow-check",
+        "--multi-property",
+        "--z3"
+      ],
+      "exit_code": 0,
+      "seconds": 0.165,
+      "verdict": "SUCCESSFUL",
+      "expected_for_current_model": "SUCCESSFUL",
+      "log": "F04-transition_whitelist.log"
+    },
+    {
+      "id": "F05",
+      "name": "expired_capacity",
+      "command": [
+        "/tmp/campus-esbmc-v8.8/release/bin/esbmc",
+        "formal/checks.cpp",
+        "-I",
+        "formal",
+        "-DCASE=5",
+        "--64",
+        "--unwind",
+        "8",
+        "--overflow-check",
+        "--multi-property",
+        "--z3"
+      ],
+      "exit_code": 1,
+      "seconds": 0.206,
+      "verdict": "FAILED",
+      "expected_for_current_model": "FAILED",
+      "log": "F05-expired_capacity.log"
+    },
+    {
+      "id": "F06",
+      "name": "version_authorization",
+      "command": [
+        "/tmp/campus-esbmc-v8.8/release/bin/esbmc",
+        "formal/checks.cpp",
+        "-I",
+        "formal",
+        "-DCASE=6",
+        "--64",
+        "--unwind",
+        "8",
+        "--overflow-check",
+        "--multi-property",
+        "--z3"
+      ],
+      "exit_code": 1,
+      "seconds": 0.163,
+      "verdict": "FAILED",
+      "expected_for_current_model": "FAILED",
+      "log": "F06-version_authorization.log"
+    },
+    {
+      "id": "F07",
+      "name": "backup_retry",
+      "command": [
+        "/tmp/campus-esbmc-v8.8/release/bin/esbmc",
+        "formal/checks.cpp",
+        "-I",
+        "formal",
+        "-DCASE=7",
+        "--64",
+        "--unwind",
+        "8",
+        "--overflow-check",
+        "--multi-property",
+        "--z3"
+      ],
+      "exit_code": 1,
+      "seconds": 0.167,
+      "verdict": "FAILED",
+      "expected_for_current_model": "FAILED",
+      "log": "F07-backup_retry.log"
+    }
+  ],
+  "model_sha256": "4397c6c154e1a9ed9d8d3b4ff18965b26a81eacbe7ff24dafa94ad63c795cdb9",
+  "unwind": 8,
+  "solver": "Z3",
+  "scope": "bounded scalar abstraction, not full Qt/SQLite application"
+}

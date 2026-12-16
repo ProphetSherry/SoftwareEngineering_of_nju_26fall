@@ -1,0 +1,16 @@
+Cppcheck 2.13.0
+-- The CXX compiler identification is GNU 13.3.0
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Found SQLite3: /home/chianti/26fall/SE/exp3/build/deps/usr/include (found version "3.45.1") 
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Success
+-- Found Threads: TRUE  
+-- Found Python3: /home/chianti/miniconda3/bin/python3 (found version "3.13.12") found components: Interpreter 
+-- Configuring done (9.4s)
+-- Generating done (0.0s)
+-- Build files have been written to: /home/chianti/26fall/SE/exp4/project/build-cppcheck
+{"information": 170, "style": 27}

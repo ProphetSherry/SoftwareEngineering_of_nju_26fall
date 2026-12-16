@@ -1,0 +1,66 @@
+{
+  "1": {
+    "Tool": "ESBMC",
+    "Rule": "F06",
+    "CWE": "CWE-863",
+    "name": "版本快照越权",
+    "File": "../../test/baseline/src/service.cpp",
+    "Line": "1273",
+    "At": "return database_.Query(\"SELECT * FROM versions WHERE event_id=? ORDER BY number DESC\", {event});",
+    "Category": "原有",
+    "Reason": "检票员只能看到一个场次，版本快照却包含未分配场次的位置。",
+    "Evidence": "evidence/esbmc/F06-version_authorization.log",
+    "Assertion": "../../project/formal/checks.cpp:58",
+    "Verification": "../../test/evidence/evaluation/business.log"
+  },
+  "2": {
+    "Tool": "ESBMC",
+    "Rule": "F07",
+    "CWE": "CWE-754",
+    "name": "空备份阻止重试",
+    "File": "../../test/baseline/src/service.cpp",
+    "Line": "1833",
+    "At": "if (!std::filesystem::exists(backup)) {",
+    "Category": "原有",
+    "Reason": "预置零字节备份后连续执行两次 Tick，备份仍为空。",
+    "Evidence": "evidence/esbmc/F07-backup_retry.log",
+    "Assertion": "../../project/formal/checks.cpp:66",
+    "Verification": "../../test/evidence/evaluation/business.log"
+  },
+  "3": {
+    "Tool": "ESBMC",
+    "Rule": "MEM-1",
+    "CWE": "CWE-401",
+    "name": "Memory Leak",
+    "File": "../../project/tests/memory_faults.cpp",
+    "Line": "5",
+    "At": "char* buffer = static_cast<char*>(std::malloc(64));",
+    "Category": "植入",
+    "Reason": "malloc 成功且非空时，函数返回未释放 64 字节；分配失败路径提前返回不构成泄漏。",
+    "Evidence": "implanted/memory-1.log"
+  },
+  "4": {
+    "Tool": "ESBMC",
+    "Rule": "MEM-2",
+    "CWE": "CWE-415",
+    "name": "Double Free",
+    "File": "../../project/tests/memory_faults.cpp",
+    "Line": "14",
+    "At": "std::free(buffer);",
+    "Category": "植入",
+    "Reason": "分配成功后第13行释放，第14行再次释放同一非空指针；不是对 nullptr 的合法释放。",
+    "Evidence": "implanted/memory-2.log"
+  },
+  "5": {
+    "Tool": "ESBMC",
+    "Rule": "MEM-3",
+    "CWE": "CWE-476",
+    "name": "NULL Pointer Dereference",
+    "File": "../../project/tests/memory_faults.cpp",
+    "Line": "19",
+    "At": "buffer[0] = 'A';",
+    "Category": "植入",
+    "Reason": "buffer 明确赋为 nullptr，随后执行写入，缺少非空条件。",
+    "Evidence": "implanted/memory-3.log"
+  }
+}

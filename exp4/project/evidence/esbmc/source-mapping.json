@@ -1,0 +1,24 @@
+{
+  "source": "src/service.cpp",
+  "source_sha256": "dd0b764fa162ffc9b6b147424e45902bea097cf92104baf6d372aec563a30858",
+  "extracted_functions": [
+    "Available",
+    "Receive (state/time guard)",
+    "CheckIn (state/time guard)",
+    "Transition (allowed table)"
+  ],
+  "structural_checks": {
+    "versions_event_only_guard": true,
+    "versions_unfiltered_snapshot": true,
+    "visible_any_assigned_session": true,
+    "snapshot_all_sessions": true,
+    "register_promotes_before_capacity": true,
+    "availability_counts_pending": true,
+    "expiry_before_admission": true,
+    "versions_rejects_checker": true,
+    "register_has_no_tick_call": true,
+    "backup_existence_guard": true
+  },
+  "header_sha256": "d7b674dc7c69575265234930f4d832e2903b574866811b7e12ba7f35e8ba8a1b",
+  "abstraction_note": "Qt, SQL execution, files and transactions are not executed in this model; external outcomes use bounded scalars/booleans. Structural checks are drift guards, not equivalence proofs."
+}

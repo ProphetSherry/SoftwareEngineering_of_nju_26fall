@@ -1,0 +1,4360 @@
+
+===== exp1/requirements.md:1-291 =====
+1: # 校园活动票务与报名系统需求分析
+2: 
+3: 仓库地址：[https://github.com/ProphetSherry/SoftwareEngineering_of_nju_26fall]
+4: 
+5: 版本：lab1-final　日期：2026.10.23
+6: 
+7: ## REQ-001 项目范围
+8: 
+9: - 类型：约束
+10: - 来源：INT-01-L002；实验要求
+11: - 优先级：高
+12: - 状态：已确认
+13: - 需求描述：服务校园活动，支持免费及收费票种，仅记录线下付款和退款，不接入真实在线支付；本实验只做需求分析。
+14: - 前置条件：项目已选定。
+15: - 正常结果：形成需求文档。
+16: - 异常或边界情况：支付渠道不纳入范围。
+17: - 验收方法：检查范围说明及需求无在线支付实现。
+18: - 关联需求：无
+19: 
+20: ## REQ-002 角色权限
+21: 
+22: - 类型：功能需求
+23: - 来源：INT-01-L004；INT-02-L008
+24: - 优先级：高
+25: - 状态：已确认
+26: - 需求描述：参与者管理本人报名及查看本人记录；组织者仅管理本人活动、名单和统计，并确认本人活动线下收退款；管理员管理账号、审核活动并分配检票人员；检票人员只查看被分配场次的座位及对应人员并执行检票。
+27: - 前置条件：用户已登录并具有相应角色。
+28: - 正常结果：只执行授权操作。
+29: - 异常或边界情况：同一账号不得兼任角色；管理员不得代组织者修改活动、确认收款或退款；跨组织者活动及未分配场次操作被拒绝。
+30: - 验收方法：分别用四类账号执行允许和越权操作。
+31: - 关联需求：REQ-019
+32: 
+33: ## REQ-003 活动与场次票种管理
+34: 
+35: - 类型：功能需求
+36: - 来源：INT-02-L010；INT-02-L012
+37: - 优先级：高
+38: - 状态：已确认
+39: - 需求描述：组织者创建活动、场次和票种草稿，活动填写名称、类别、介绍；一个活动包含一个或多个场次，场次填写地点、报名截止/开始/结束时间及容量；每场次包含一个或多个票种，填写名称、价格及容量。草稿允许修改和删除，整体提交管理员审核，通过后自动发布。
+40: - 前置条件：组织者已登录。
+41: - 正常结果：完整合法的草稿可提交审核，发布后可接受报名；免费票价格为0，收费票记录线下付款。
+42: - 异常或边界情况：必填缺失、负价格、非正整数容量、票种容量总和超场次容量或时间不满足截止≤开始<结束时禁止提交；审核拒绝须说明原因并允许修改后重提；未发布内容不得报名。
+43: - 验收方法：创建两场次和多个票种，验证必填、价格、容量、时间校验、草稿修改删除、审核拒绝重提及通过后自动发布。
+44: - 关联需求：REQ-002；REQ-022
+45: 
+46: ## REQ-004 发布后修改审核
+47: 
+48: - 类型：功能需求
+49: - 来源：INT-01-L012；INT-02-L012；INT-03-L004；INT-03-L006；INT-03-L008；INT-03-L012
+50: - 优先级：高
+51: - 状态：已确认
+52: - 需求描述：活动、场次及票种发布后的所有修改均重新审核；审核期间保留原发布版本及已有报名，通过后新版本生效，容量不得低于已占名额。
+53: - 前置条件：活动已发布，组织者拥有活动。
+54: - 正常结果：审核期间保留原版本及报名，暂停新报名和递补，按原规则允许收款、签到、自行取消。审核通过后启用新版本；截止时间修改仅可在原截止前申请且审核通过时原截止尚未到达，通过后采用新截止，否则仍按原截止。场次时间、地点修改通过后通知受影响参与者。
+55: - 异常或边界情况：修改审核与取消审核在同一活动内互斥，先完成审核或撤回现有申请，才可提交另一类申请。审核拒绝保留原版本；原截止已到则拒绝截止修改，不得延期重新开放。已有报名后禁止修改原票种价格，新价格通过新增票种重新审核处理；排座前容量不得低于占用，已排座后禁止修改该票种座位范围或缩减容量。通过前重新校验容量及时间合法性。待确认：通知渠道、通知时限、送达标准和失败处理；截止变更对既有付款期限的影响；已开始或已结束场次的时间修改限制。未确认部分不作为已定规则验收。
+56: - 验收方法：检查审核互斥和撤回后申请；在原截止前后审核截止修改，验证仅截止前通过采用新截止；验证原价格保护、容量与座位修改拦截，以及时间地点变更后通知受影响人员。
+57: - 关联需求：REQ-003；REQ-005；REQ-009；REQ-017；REQ-022
+58: 
+59: ## REQ-005 活动取消审核
+60: 
+61: - 类型：功能需求
+62: - 来源：INT-01-L010；INT-02-L002；INT-03-L002；INT-03-L008；INT-03-L022
+63: - 优先级：高
+64: - 状态：已确认
+65: - 需求描述：组织者申请取消活动、场次或票种，由管理员审核；影响范围内暂停新报名、递补、收款确认和验票。通过时仅处理尚未结束场次：候补、待付款及已报名转已取消，已签到保留；实际已收款报名待全额线下退款。已结束场次及其报名历史状态保持不变。
+66: - 前置条件：组织者拥有对象，活动尚有未结束场次；场次和票种须在所属场次结束前申请，且同一活动内没有修改待审核申请。
+67: - 正常结果：审核拒绝按有效时间规则恢复；待审核期间付款超时仍生效，原截止前允许自行取消。取消通过后对应范围容量不再分配，并保留历史记录。场次结束时仍未获取消批准，该场次取消申请自动失效，不得事后批准取消该场次。
+68: - 异常或边界情况：已结束场次不因其他场次或整个活动取消而变更历史状态。取消审核跨越结束时间时按REQ-013处理缺席；仅对因暂停验票导致无法签到且实际已收款的报名安排全额线下退款，免费票不生成退款任务。待确认：活动级取消申请跨过部分场次结束时，是部分失效还是整项申请失效；取消待审核期间是否暂停排座及拒绝后如何补执行。
+69: - 验收方法：测试活动、场次和票种取消通过与拒绝；在一场已结束、一场未结束时取消活动，验证已结束场次历史不变；让场次取消待审核跨过结束时间，验证该申请失效、禁止事后批准。对已确认因暂停验票无法签到的案例核对实际收款退款；认定流程及活动级部分失效机制待确认后再细化验收。
+70: - 关联需求：REQ-004；REQ-011；REQ-013；REQ-014；REQ-022
+71: 
+72: ## REQ-006 组合查询
+73: 
+74: - 类型：功能需求
+75: - 来源：INT-01-L016；INT-02-L022
+76: - 优先级：中
+77: - 状态：已确认
+78: - 需求描述：按关键词、场次日期、地点、类别及本人报名状态组合查询活动，返回同时符合全部已选条件的结果。
+79: - 前置条件：存在可查询活动。
+80: - 正常结果：返回符合全部已选条件的活动。
+81: - 异常或边界情况：无匹配返回空结果；本人报名状态不得泄露其他参与者记录。
+82: - 验收方法：组合至少三个条件并比对预置数据。
+83: - 关联需求：REQ-018
+84: 
+85: ## REQ-007 免费及收费报名
+86: 
+87: - 类型：功能需求
+88: - 来源：INT-01-L006；INT-01-L008；INT-02-L012；INT-02-L014；INT-02-L016；INT-02-L018；INT-03-L014
+89: - 优先级：高
+90: - 状态：已确认
+91: - 需求描述：同一用户同一活动仅一条有效报名；两级容量均有空位且原票种无符合递补条件候补时，免费票直接已报名、收费票待付款，两者占位；有符合条件候补时新报名进入队尾，候补不占位。
+92: - 前置条件：对象已发布、未取消、无影响范围内取消待审核或修改待审核；服务器时间严格早于场次报名截止。
+93: - 正常结果：生成关联用户、活动、场次及票种的报名记录；直接进入已报名或待付款时，同时占用场次和票种名额；进入候补时仅加入队列，不占用名额。收费直接报名的付款期限为创建成功后30分钟且不晚于场次截止；收费候补递补后才开始计时。
+94: - 异常或边界情况：同活动跨场次有效报名重复、同活动取消后重新报名、重复请求及截止后报名均拒绝，仅返回失败结果。
+95: - 验收方法：分别验证免费和收费直接报名及满额候补；核对直接报名两级占用各增加1、候补占用不变，验证有效报名唯一、重复请求和截止边界。
+96: - 关联需求：REQ-008；REQ-017
+97: 
+98: ## REQ-008 候补与自动递补
+99: 
+100: - 类型：功能需求
+101: - 来源：INT-01-L006；INT-01-L012；INT-02-L002；INT-02-L004；INT-02-L012；INT-03-L014
+102: - 优先级：高
+103: - 状态：已确认
+104: - 需求描述：满额进入候补，按申请时间、同时间按系统序号排序；仅递补原申请票种，须票种和场次均有空位，服务器时间严格早于场次截止；免费票转已报名，收费票转待付款，从递补成功起计30分钟且不晚于报名截止。
+105: - 前置条件：存在候补及相应票种可用名额。
+106: - 正常结果：空位优先按顺序递补原票种符合条件的候补；同时到达的新报名进入候补队尾，不得抢占该名额。取消候补不改变占用。
+107: - 异常或边界情况：修改或取消待审核期间暂停递补；截止后停止递补，剩余候补转已取消；不得跨票种递补。
+108: - 验收方法：排入含同时间申请的三名候补，释放名额并同时发起新报名，验证原队列优先、新用户排尾、原票种限制、付款期限起点及审核暂停和截止处理。
+109: - 关联需求：REQ-007；REQ-009
+110: 
+111: ## REQ-009 线下收款及付款超时
+112: 
+113: - 类型：功能需求
+114: - 来源：INT-02-L004；INT-02-L014；INT-02-L016；INT-03-L018
+115: - 优先级：高
+116: - 状态：已确认
+117: - 需求描述：组织者在付款期限前确认线下收款，将待付款转已报名；实际期限为创建或递补成功时间加30分钟与场次报名截止的较早者，达到期限即取消并释放名额。
+118: - 前置条件：待付款且对象无取消待审核或已取消；确认时服务器时间严格早于付款期限。
+119: - 正常结果：组织者确认实际线下收款成功后，资金记录、报名状态及关键日志整体保存，收款确认不再增加占用；与超时竞争时重新检查状态和时间，仅合法操作生效。重复确认不得再次生效。
+120: - 异常或边界情况：截止或超时后禁止确认报名，异常实收款仅登记待全额退款，不恢复报名或座位。待确认：截止时间修改后既有待付款记录是否重新计算期限，以及缩短截止时的处理；不将任何一种调整策略视为已确认规则。
+121: - 验收方法：验证30分钟前、恰好30分钟、报名截止先到、截止与超时并发收款等边界，检查一次状态变化、名额释放及异常退款记录。
+122: - 关联需求：REQ-004；REQ-008；REQ-014；REQ-017
+123: 
+124: ## REQ-010 取消报名
+125: 
+126: - 类型：功能需求
+127: - 来源：INT-01-L010；INT-02-L002；INT-02-L004；INT-02-L018
+128: - 优先级：高
+129: - 状态：已确认
+130: - 需求描述：服务器时间严格早于场次截止时，参与者可取消本人待付款、已报名或候补；仅取消占位报名才释放名额，允许时递补；实际已收款者待全额线下退款，保留历史。
+131: - 前置条件：本人记录且未到截止时间。
+132: - 正常结果：取消占位报名释放名额，允许时递补；取消候补不改变占用；已付款者待线下全额退款，保留历史。
+133: - 异常或边界情况：到达截止或已签到时禁止自行取消；取消审核期间允许按原截止取消但不递补；取消后禁止同一用户再次报名同一活动，包括改场次或票档。
+134: - 验收方法：分别取消待付款、已报名和候补，核对名额及退款；测试截止、已签到、审核暂停和取消后跨场次重新报名拒绝。
+135: - 关联需求：REQ-008；REQ-014
+136: 
+137: ## REQ-011 报名状态转换
+138: 
+139: - 类型：功能需求
+140: - 来源：INT-01-L014；INT-02-L018；INT-03-L002；INT-03-L022
+141: - 优先级：高
+142: - 状态：已确认
+143: - 需求描述：报名有候补、待付款、已报名、已取消、已签到、缺席六种状态。允许候补→待付款/已报名（递补）或已取消，待付款→已报名（按时收款）或已取消，已报名→已签到/已取消/缺席（分别满足签到、取消、结束条件）。
+144: - 前置条件：操作满足截止、权限和付款等相关规则。
+145: - 正常结果：截止时剩余候补及待付款转已取消；已取消、缺席不能直接恢复；已签到保留，不因活动取消改状态；取消后不能重新报名同一活动。
+146: - 异常或边界情况：未列出转换均禁止，包括候补或待付款直接签到、缺席恢复已报名及已签到转缺席。已结束场次不因后续活动取消改变历史状态，缺席不转已取消；收退款状态独立变化不恢复报名。
+147: - 验收方法：依次执行允许及禁止转换，检查状态、容量和合法操作日志；失败转换仅返回失败且不记录失败日志。
+148: - 关联需求：REQ-005；REQ-009；REQ-012
+149: 
+150: ## REQ-012 签到与重复验票
+151: 
+152: - 类型：功能需求
+153: - 来源：INT-01-L014；INT-02-L006；INT-02-L008；INT-02-L016
+154: - 优先级：高
+155: - 状态：已确认
+156: - 需求描述：检票人员核验被分配场次的已报名记录，成功后转已签到并保存首次签到时间；重复验票直接拒绝，仅返回失败结果，不返回原因、不新增签到。
+157: - 前置条件：检票人员获授权，对象未取消且无取消待审核，报名已确认，服务器时间满足场次开始≤当前时间<场次结束。
+158: - 正常结果：合法首次验票将已报名转已签到，保存首次签到时间，容量占用不变；重复检票不新增签到。
+159: - 异常或边界情况：未分配场次、非法报名状态、开始前、达到结束时及取消待审核期间验票均拒绝。
+160: - 验收方法：首次及重复检票、跨场次检票、各非法状态及开始结束边界测试，验证仅一条首次签到且重复失败不改变数据。
+161: - 关联需求：REQ-002；REQ-011
+162: 
+163: ## REQ-013 缺席处理
+164: 
+165: - 类型：功能需求
+166: - 来源：INT-01-L010；INT-02-L006；INT-03-L002；INT-03-L022
+167: - 优先级：中
+168: - 状态：已确认
+169: - 需求描述：各场次结束时，将未签到的已报名记录标记缺席，保留历史记录。
+170: - 前置条件：场次已结束且未取消。
+171: - 正常结果：已签到及已取消不转缺席；各场次结束时未签到的已报名转缺席，保留历史并在统计中单列。
+172: - 异常或边界情况：已签到和已取消不转缺席。取消待审核跨过结束时间，仍将未签到的已报名转缺席，该场次取消申请自动失效；若因取消审核暂停验票导致无法签到，保留原因供授权查询，实际已收款报名待全额线下退款，退款不改变缺席状态。原因认定的具体操作及证据待确认。
+173: - 验收方法：对两场次分别执行结束处理，核对仅对应未签到已报名转缺席；增加场次取消审核未完成案例，验证申请失效且历史保留。对经确认因暂停验票导致无法签到的实际收款案例，检查原因及待退款记录；原因认定人员、流程和证据待确认后补充验收。
+174: - 关联需求：REQ-005；REQ-011；REQ-014；REQ-016
+175: 
+176: ## REQ-014 退款记录
+177: 
+178: - 类型：功能需求
+179: - 来源：INT-01-L010；INT-02-L002；INT-02-L004；INT-02-L014；INT-02-L016；INT-03-L010；INT-03-L018；INT-03-L022
+180: - 优先级：中
+181: - 状态：已确认
+182: - 需求描述：在尚未结束场次取消获批、已付款者主动取消、超时或截止后异常实收款，以及取消审核暂停验票导致无法签到且跨过结束时，对实际收款关联原记录标记待全额线下退款。组织者在线下退款完成后确认，资金状态与报名状态分别保存。
+183: - 前置条件：存在实际收款记录及符合规则的退款事由。
+184: - 正常结果：组织者确认实际全额退款完成后，相关系统记录整体保存；重复确认不得再次生效。取消范围内未结束场次的已签到报名仍退款但保留已签到；退款不恢复报名或名额。
+185: - 异常或边界情况：免费票排序时间不代表实际收款，不生成退款任务；系统回滚不撤回实际资金，异常实收款保留并转待退款。取消审核跨过结束时，特殊退款仅适用于因暂停验票导致无法签到且实际已收款的报名，退款不改变缺席状态；原因认定人员、流程和证据待确认，不推定所有缺席者均满足退款条件。
+186: - 验收方法：分别验证对象取消、主动取消、超时或截止异常收款、暂停验票跨过结束等退款情形；核对原收款关联、全额金额、组织者权限及重复确认只生效一次；免费票取消无退款任务。
+187: - 关联需求：REQ-005；REQ-009；REQ-010；REQ-013；REQ-017；REQ-022
+188: 
+189: ## REQ-015 数据关联和唯一性
+190: 
+191: - 类型：功能需求
+192: - 来源：INT-01-L014；INT-02-L010；INT-02-L020；INT-03-L016
+193: - 优先级：高
+194: - 状态：已确认
+195: - 需求描述：保存用户、角色、活动、场次、票种、座位、报名、线下收退款及操作日志；场次关联活动，票种关联场次，报名关联参与者及对应活动、场次、票种，收退款关联报名及原收款，日志关联操作者及业务对象。有效报名在用户与活动组合上唯一。
+196: - 前置条件：关联对象存在。
+197: - 正常结果：关联记录可追溯，无孤立报名；座位关联场次及票种，同一场次内座位编号唯一，每条报名最多一个座位，同一座位最多关联一条报名。
+198: - 异常或边界情况：禁止场次票种不匹配、同用户同活动跨场次重复有效报名、跨票种分配座位或重复占用同一座位。
+199: - 验收方法：检查活动、场次、票种、报名和资金关联；构造重复有效报名、不匹配票种及同场次重复座位，验证全部拦截；检查每条报名和座位对应数量。
+200: - 关联需求：REQ-007；REQ-020
+201: 
+202: ## REQ-016 名单导出和容量统计
+203: 
+204: - 类型：功能需求
+205: - 来源：INT-01-L016；INT-02-L002；INT-02-L020；INT-02-L022
+206: - 优先级：中
+207: - 状态：已确认
+208: - 需求描述：组织者按本人活动导出CSV，字段含报名编号、姓名、场次、票档、座位号、报名状态、收退款状态和首次签到时间，支持场次、票档、报名状态筛选；统计容量、占用、剩余、候补、签到和缺席。
+209: - 前置条件：组织者获授权。
+210: - 正常结果：正常开放对象占用为待付款+已报名+已签到，剩余为容量减占用；候补不占位，缺席单列；已取消或结束对象保留历史容量和人数，可分配剩余显示0并注明原因。
+211: - 异常或边界情况：不得跨组织者导出；未分配座位前或未签到的字段无对应值。待确认：导出期间发生报名、取消或签到时采用实时数据还是固定时点快照，以及名单和统计是否必须对应同一时点；不预设已确认的并发口径。
+212: - 验收方法：在报名、取消、递补、排座及签到后核对CSV字段和筛选，验证人数口径及取消、结束后的剩余展示。
+213: - 关联需求：REQ-017
+214: 
+215: ## REQ-017 并发与一致性
+216: 
+217: - 类型：非功能需求
+218: - 来源：INT-01-L012；INT-01-L018；INT-02-L016；INT-02-L020；INT-03-L014；INT-03-L018；INT-03-L020
+219: - 优先级：高
+220: - 状态：已确认
+221: - 需求描述：关键操作涉及的资金记录、报名状态、容量变化和操作日志必须整体成功或整体回滚；多人抢最后名额仅一人占位，其余候补，有符合条件的原票种候补时优先递补。旧页面重新校验当前状态，重复请求返回失败。
+222: - 前置条件：存在并发请求或操作故障。
+223: - 正常结果：无超卖、无重复有效报名或重复生效的收退款确认，无系统记录半完成状态，相关容量、资金和日志一致。
+224: - 异常或边界情况：网络超时先查询原操作：已成功不再执行，处理中等待，明确失败且未产生变更时允许重新提交；重复请求本身仍拒绝。系统回滚仅针对系统记录，不能撤销实际线下资金，须核对并按规则退款；失败请求不新增业务操作日志。待确认：操作结果查询的标识、权限、记录载体和保留时限，及其与不保存的失败业务日志的区分。
+225: - 验收方法：并发争抢最后名额及候补与新报名竞争，验证容量和顺序；在收款、退款、容量或日志写入阶段模拟中断，逐项检查全部提交或全部回滚，重复确认不重复生效；模拟响应丢失后查询及重试，已成功不重做，处理中等待，明确失败后可重新提交。
+226: - 关联需求：REQ-007；REQ-008；REQ-009；REQ-014；REQ-015；REQ-020
+227: 
+228: ## REQ-018 查询性能
+229: 
+230: - 类型：非功能需求
+231: - 来源：INT-01-L018
+232: - 优先级：中
+233: - 状态：已确认
+234: - 需求描述：记录硬件及网络环境，在1万条报名数据、20并发用户下100次查询至少95次在1秒内成功返回。
+235: - 前置条件：记录硬件、网络环境、1万条报名数据及20并发用户测试安排。
+236: - 正常结果：达到95次及以上。
+237: - 异常或边界情况：失败和超时计不达标，不剔除。
+238: - 验收方法：记录100次耗时和结果并统计。
+239: - 关联需求：REQ-006
+240: 
+241: ## REQ-019 身份验证与访问安全
+242: 
+243: - 类型：非功能需求
+244: - 来源：INT-01-L018
+245: - 优先级：高
+246: - 状态：已确认
+247: - 需求描述：每个受限接口校验身份、角色及业务对象权限，所有越权测试均拒绝。
+248: - 前置条件：已准备四类角色及未登录账号。
+249: - 正常结果：授权请求成功，越权无数据访问及修改。
+250: - 异常或边界情况：不能通过修改活动ID或报名ID访问他人数据。
+251: - 验收方法：测试未登录、跨用户、跨组织者和未分配场次访问。
+252: - 关联需求：REQ-002
+253: 
+254: ## REQ-020 关键日志记录与查询
+255: 
+256: - 类型：功能需求
+257: - 来源：INT-01-L016；INT-02-L024；INT-03-L008；INT-03-L018；INT-03-L022
+258: - 优先级：高
+259: - 状态：已确认
+260: - 需求描述：记录活动/场次/票种创建、审核、发布、修改、取消，以及报名、递补、超时与截止取消、排座、收退款、签到和缺席处理等关键业务操作的操作者、时间、对象、前后状态、结果及请求编号；组织者查本人活动，管理员按时间、操作者、类型及活动组合查询全部，参与者只查本人记录。
+261: - 前置条件：发生关键操作或发起授权查询。
+262: - 正常结果：已确认范围内的关键业务结果和日志整体保存成功，否则系统记录整体回滚；授权人员可按规定条件追溯业务操作。
+263: - 异常或边界情况：管理员审核拒绝是已完成审核业务，须记录结果及原因；重复或校验失败的请求不保存操作日志及其编号、失败结果和原因。待确认：操作结果查询所需信息是否另行保存及如何与业务日志区分；日志修改删除限制、保存期限和恢复后的完整性检查方式；审核申请撤回及取消申请失效是否纳入必须记录的操作。不得将这些未确认细节作为已定规则。
+264: - 验收方法：执行关键业务和审核拒绝后按组合条件查日志；执行重复、越权及状态冲突请求，验证仅返回失败且不新增操作日志。
+265: - 关联需求：REQ-002；REQ-017；REQ-019；REQ-021
+266: 
+267: ## REQ-021 备份与恢复
+268: 
+269: - 类型：非功能需求
+270: - 来源：INT-01-L018
+271: - 优先级：中
+272: - 状态：已确认
+273: - 需求描述：每日备份，恢复测试数据丢失不超过24小时，恢复用时不超过30分钟。
+274: - 前置条件：具备备份数据并记录故障时点。
+275: - 正常结果：恢复关联数据及状态且符合时限。
+276: - 异常或边界情况：恢复后检查报名唯一性、容量、资金和日志关联。
+277: - 验收方法：模拟故障并计时恢复，比较故障与备份时点及关联一致性。
+278: - 关联需求：REQ-015；REQ-017
+279: 
+280: ## REQ-022 座位配置与自动分配
+281: 
+282: - 类型：功能需求
+283: - 来源：INT-02-L010；INT-02-L014；INT-03-L010；INT-03-L012；INT-03-L016
+284: - 优先级：高
+285: - 状态：已确认
+286: - 需求描述：所有场次均有座位，组织者配置各票种互不重叠的座位范围，座位数等于票种容量；参与者仅选票种不能选座。报名截止后，为已报名记录在原申请票种内自动分配座位：收费票按实际收款确认时间，免费直接报名按报名成功时间，免费候补按递补成功时间排序，同时间按报名编号排序，再按座位编号顺序分配。
+287: - 前置条件：对应场次及票档配置合法，已到报名截止且报名为已报名。
+288: - 正常结果：收费票按实际收款确认时间排序，免费直接报名按报名成功时间、免费候补按递补成功时间排序，同时间按报名编号排序后按本票档座位编号依次分配；免费排序时间不代表实际收款。
+289: - 异常或边界情况：座位范围重叠或座位数不等容量禁止发布；截止待付款取消不排座；已排座后禁止修改该票种座位范围或缩减容量。任务重复执行或中断重试不得重复分配或改变已成功分配座位。取消待审核时是否暂停排座仍待确认。
+290: - 验收方法：配置两个票档及同时间确认的收费、免费报名，验证排序和票档范围、座位唯一性；重复执行及中断重试，验证已有座位不变且无重复；截止待付款不排座，排座后非法修改被拒绝。
+291: - 关联需求：REQ-003；REQ-004；REQ-005；REQ-009；REQ-014；REQ-015
+
+===== exp3/代码架构与使用说明.md:1-232 =====
+1: # 校园活动票务与报名系统：代码架构与使用说明
+2: 
+3: 更新日期：2026-11-18。本文按远程仓库已提交的文件整理，所有命令从仓库根目录执行。程序位于 `exp3/`，原需求分析文件位于仓库根目录。
+4: 
+5: ## 1. 程序与运行环境
+6: 
+7: 本系统采用 C++17、Qt Widgets 和 SQLite，提供图形界面及辅助命令行入口。数据存放在本机数据库中，不需要数据库服务器。图形界面由 C++ 手工编写，没有 GUI 设计工具生成的源码。
+8: 
+9: 已验证环境为 Ubuntu/Linux、GCC、Qt 5.15.13 和 SQLite。WSL 下交互运行需有 WSLg 或其他图形显示环境。CMake 支持查找 Qt 5/6，但本项目未完成 Qt 6 或 Windows 原生环境验证；`crypt_r`、Bash 脚本等依赖 Linux 环境。
+10: 
+11: 四类角色分别负责报名、活动与收退款管理、审核与账号管理、检票。系统只登记线下实际收退款，不提供在线支付或 HTTP 服务。
+12: 
+13: ## 2. 下载、编译与启动
+14: 
+15: 新环境先克隆仓库并安装依赖：
+16: 
+17: ```bash
+18: git clone https://github.com/ProphetSherry/SoftwareEngineering_of_nju_26fall.git
+19: cd SoftwareEngineering_of_nju_26fall
+20: sudo apt-get update
+21: sudo apt-get install build-essential cmake qtbase5-dev libsqlite3-dev libcrypt-dev
+22: bash exp3/tools/build.sh
+23: bash exp3/tools/run.sh
+24: ```
+25: 
+26: 已有本地副本时，直接进入仓库根目录执行最后两条命令。构建脚本会配置 CMake、编译全部目标并执行 CTest；默认并行任务数为 4，可用 `CAMPUS_BUILD_JOBS=2 bash exp3/tools/build.sh` 调整。
+27: 
+28: 启动脚本不带参数时使用 `exp3/build/demo.db`。数据库不存在时自动建立演示数据；可执行文件不存在时会先构建。已有可执行文件时不会自动检查源码是否更新，修改源码后应先运行构建脚本。
+29: 
+30: `build/`、第三方依赖、运行数据库及备份不在远程源码中。开发机器若存在 `build/deps/usr`，环境脚本会加载该处依赖；新克隆的仓库应按上面的命令安装系统依赖。
+31: 
+32: ### 演示账号
+33: 
+34: | 账号 | 角色 |
+35: | --- | --- |
+36: | `student`、`student2` | 参与者 |
+37: | `organizer` | 组织者 |
+38: | `admin` | 管理员 |
+39: | `checker` | 检票人员 |
+40: 
+41: 上表为源码自动初始化的演示账号，密码均为 `Campus2026!`。角色由数据库账号决定，登录页不能自行切换权限。
+42: 
+43: 当前开发机器使用的数据库另有 `checker2`（姓名“检票员2”），因此现有库中共有 `checker` 和 `checker2` 两个检票账号。`checker2` 是后续添加的账号，不在自动初始化脚本中，其密码以创建时设置为准。运行数据库不随 Git 上传，新克隆后生成的演示库默认只有 `checker`；需要第二个检票账号时，由管理员在“账号管理”创建，再在“检票分配”中授权。系统允许同一场次分配多名检票员，每个账号只能查看和核验获授权场次。
+44: 
+45: 演示库包含音乐会、免费讲座和不同状态的报名。时间相对于建库时刻生成：音乐会约两小时后截止、三小时后开始。付款期限通常为占位后 30 分钟。旧库再次启动不会重置时间或恢复已取消记录，因此演示报名可能已经超时，场次可能已经结束。
+46: 
+47: 重新体验时，选择一个不存在的数据库文件：
+48: 
+49: ```bash
+50: bash exp3/tools/run.sh --db exp3/build/demo-fresh.db --demo
+51: # 后续打开同一文件时去掉 --demo
+52: bash exp3/tools/run.sh --db exp3/build/demo-fresh.db
+53: ```
+54: 
+55: `--demo` 只可用于没有账号的空数据库。
+56: 
+57: ## 3. 源码组织与架构
+58: 
+59: ```text
+60: exp3/
+61: ├── CMakeLists.txt                 构建与测试配置
+62: ├── .clang-format / CPPLINT.cfg    C++ 风格配置
+63: ├── .gitignore                    构建及数据文件忽略规则
+64: ├── include/campus/               Database、Service、Window 声明
+65: ├── src/
+66: │   ├── database.cpp              SQLite 封装、事务、建表、备份及完整性检查
+67: │   ├── service.cpp               权限、审核、报名、候补、资金、检票与定时任务
+68: │   ├── window.cpp                Qt 页面、表单与操作处理
+69: │   ├── main.cpp                  图形程序入口
+70: │   └── cli.cpp                   命令行入口
+71: ├── tests/                        业务、中文表单与逐按钮测试
+72: ├── tools/                        构建、启动、代码量统计及专项验证工具
+73: ├── evidence/                     已上传的测试日志、JSON 结果和历史截图
+74: ├── 代码架构与使用说明.md
+75: └── 实验三交付说明.md
+76: ```
+77: 
+78: 调用关系为 `Window/CLI → Service → Database → SQLite`。界面不直接写数据库；业务入口重新检查登录角色、账号启用状态、活动归属或场次授权。
+79: 
+80: UML 领域对象主要映射为关系表，通过 `Row/Rows` 传递记录，没有逐个建立同名实体类。`SessionInput` 等结构表达输入，`Search` 表达查询条件。编号采用数据库整数，金额为整数分，时间为 Unix 秒。
+81: 
+82: 关键写操作在事务中完成校验、数据变更、成功请求记录和日志提交；异常时回滚。数据库启用外键、WAL 和忙等待，SQLite 写事务串行化后重新校验业务状态。`Service` 支持注入时钟，用于测试时间边界。
+83: 
+84: ## 4. 图形界面操作
+85: 
+86: 界面为竖屏卡片布局，底部导航切换页面，中间内容可滚动；部分操作位于右上角“⋯”菜单。操作后列表通常重载，其他窗口或后台任务产生的变更可通过重新进入页面读取。
+87: 
+88: ### 4.1 组织者：创建、发布及修改活动
+89: 
+90: 1. 登录 `organizer`，进入“我的活动”，点击“新建活动”。
+91: 2. 填写名称、类别、简介，配置场次名称、地点、报名截止、开始、结束、容量，以及票种价格、容量和座位编号。
+92: 3. 可新增多个场次和票种；保存草稿允许继续完善配置，提交审核时要求配置完整。
+93: 4. 点击“保存并提交发布审核”，由管理员审核通过后发布。待审核申请可查看和撤回。
+94: 5. 已发布活动点击“编辑活动”，修改内容形成候选版本；管理员批准前原发布内容保持不变。拒绝或撤回保留原版本。
+95: 
+96: 时间须满足 `报名截止 ≤ 开始 < 结束`。发布后的修改还受报名历史、票价、已分配座位、截止时间和检票排班冲突限制。原已发布场次或票种需通过取消申请处理，不能在编辑表单中直接删除。
+97: 
+98: ### 4.2 参与者：查询、报名与取消
+99: 
+100: 1. 登录参与者账号，在“发现活动”按关键词、类别、地点、日期筛选。
+101: 2. 打开活动详情，选择场次和票种并确认报名。
+102: 3. 有位免费票进入“已报名”，有位收费票进入“待付款”，满额则进入“候补”。
+103: 4. 在“我的报名”查看状态、付款期限及座位。付款在线下完成，由组织者确认。
+104: 5. 截止前可取消本人有效报名；已付款取消会产生待全额退款任务，系统不会自动转账。
+105: 
+106: 同一用户在同一活动保留唯一报名历史；取消后不能再次报名该活动。候补在原票种内递补，不会跨票种自动换票。
+107: 
+108: ### 4.3 组织者：报名管理与收退款
+109: 
+110: 底部导航显示“报名管理”，内部部分名称仍为“报名与收退款”，指同一工作台。
+111: 
+112: 1. 选择“活动”，默认查询全部本人活动。
+113: 2. 选择活动后启用“场次”，只列出该活动场次，显示开始时间及编号。
+114: 3. 可同时选择报名状态，活动、场次、状态条件同时生效；无匹配时显示“暂无记录”。
+115: 4. 切换活动会清空场次选择；“全部活动”下禁用场次。收退款成功后保留筛选条件，退出登录后清空。
+116: 5. 核对具体报名后操作：正常实收确认金额须等于票价且仍在付款期限内；超时或取消后实际收到的钱通过“异常实收”登记，单位为分，产生待全额退款，不恢复报名。
+117: 6. 在线下全额退款完成后，选择对应原收款任务并确认退款完成。
+118: 
+119: 重复确认收款、退款及跨组织者处理会被拒绝。
+120: 
+121: ### 4.4 管理员：账号、审核与检票分配
+122: 
+123: 账号管理支持创建账号、修改姓名和允许修改的角色、启用或停用。已有业务历史或检票分配时会限制角色修改；管理员不能在此停用自己或更改自己的角色。当前没有密码重置入口。
+124: 
+125: 活动审核可查看原内容与候选内容，批准、拒绝或查看历史；拒绝必须填写原因。审核提交时再次检查当前时间和业务数据，失败整体回滚。
+126: 
+127: 检票分配先选择活动、场次，再选择检票人员。“新增分配”只提供已发布、未取消、未结束且有可用票种的场次；候选人员须启用且没有重叠排班。“撤销已有分配”可管理历史授权，包括已结束场次和已停用检票员。修改账号或其他窗口改变授权后可刷新列表。
+128: 
+129: 同一检票员的场次按 `[开始, 结束)` 判断时间冲突，跨活动也检查；前一场结束时后一场开始允许分配。
+130: 
+131: ### 4.5 检票人员：核验并签到
+132: 
+133: 登录已获场次授权的检票账号，在“分配场次与检票”核对姓名、场次、座位和状态，选择“已报名”记录点击“核验并签到”。
+134: 
+135: 签到必须满足 `场次开始 ≤ 当前时间 < 场次结束`，并且检票授权、活动及报名状态有效。取消待审范围也会暂停检票；重复签到拒绝，不改写首次签到时间。
+136: 
+137: “请求失败”是本地业务门禁的统一提示，不能据此判断为网络故障。按钮按“已报名”显示，未提前检查时间，所以按钮可见仍可能因未开始或已结束被拒绝。不要通过修改系统时间体验签到；可创建即将开始的测试场次，或运行注入时钟的自动测试。
+138: 
+139: ### 4.6 取消、统计、导出、通知与日志
+140: 
+141: 组织者可申请取消活动、场次或票种，管理员批准后处理受影响报名和退款。取消待审期间，相关范围的报名、收款或签到受门禁限制。通知是站内记录，不包含邮件或短信发送。
+142: 
+143: “统计与导出”可按活动查看容量、占用、剩余、候补、签到和缺席；CSV 导出可筛选场次、票种、状态。CSV 含 UTF-8 BOM，金额单位为分。日志按角色限制查询范围，检票角色不开放日志查询。
+144: 
+145: 后台处理付款过期、候补递补、截止清理、排座、缺席和每日备份；GUI 定时调用，CLI 可手动执行 `tick`。
+146: 
+147: ## 5. 命令行、数据与备份
+148: 
+149: ```bash
+150: source exp3/tools/environment.sh
+151: ./exp3/build/campus_cli exp3/build/demo.db shell
+152: ```
+153: 
+154: 交互示例，编号须按实际查询结果填写：
+155: 
+156: ```text
+157: login student Campus2026!
+158: events
+159: sessions 1
+160: tickets 1
+161: mine
+162: logout
+163: login organizer Campus2026!
+164: stats 1
+165: help
+166: quit
+167: ```
+168: 
+169: CLI 的 `help` 列出报名、取消、实收、退款、签到、审核、查询、导出及备份命令。带空格参数使用英文双引号；金额参数单位为分。CLI 不包含 GUI 的全部草稿编辑功能，交互命令失败后会输出原因并继续等待输入。
+170: 
+171: 初始化独立空库：
+172: 
+173: ```bash
+174: source exp3/tools/environment.sh
+175: ./exp3/build/campus_cli exp3/build/my-campus.db init myadmin 'ChooseYourPassword123!'
+176: bash exp3/tools/run.sh --db exp3/build/my-campus.db
+177: ```
+178: 
+179: 也可通过新库登录页“首次使用 · 初始化管理员”创建首个账号。
+180: 
+181: 默认启动脚本使用 `exp3/build/demo.db`；直接运行 GUI 且不指定 `--db` 时使用 Qt 应用数据目录，二者位置不同。需要固定数据时总是传入 `--db`。
+182: 
+183: 管理员可通过“备份与检查”检查完整性并保存备份。运行期间 SQLite 可能存在 WAL/SHM 文件，应使用程序备份功能。恢复时关闭原程序，复制备份到新工作文件并用 `--db` 打开，登录后检查完整性。程序没有覆盖式恢复按钮；恢复后的定时任务按当前时间继续处理过期数据。
+184: 
+185: ## 6. 测试与代码风格复现
+186: 
+187: 已提交日志记录 2026-11-18 开发回归：三项 CTest 均通过；核心业务 26 个场景、174 项断言；逐按钮 135 个用例、1131 项检查，另有中文表单与完整草稿测试。可核对 [测试汇总](evidence/all-tests.log)、[完整输出](evidence/ctest-details.log) 和 [逐按钮数据](evidence/button-tests.json)。这些是已保存的执行结果，不表示每次克隆后已自动验证。
+188: 
+189: ```bash
+190: source exp3/tools/environment.sh
+191: ctest --test-dir exp3/build --output-on-failure
+192: ./exp3/build/campus_tests
+193: QT_QPA_PLATFORM=offscreen ./exp3/build/campus_button_tests exp3/evidence/button-tests.json
+194: python3 exp3/tools/count_source_lines.py
+195: ```
+196: 
+197: 用例覆盖候补顺序、取消、正常及异常实收、退款、座位、签到、审核门禁、发布后完整修改、角色权限、报名筛选、并发抢位和故障回滚。自动界面测试触发 Qt 控件信号并检查数据库，不等同于所有真实鼠标、屏幕缩放或原生窗口测试。
+198: 
+199: 代码风格采用 Google 基础格式，行宽 100；cpplint 配置允许部分项目约定。可按记录版本安装检查工具：
+200: 
+201: ```bash
+202: python3 -m pip install --user cpplint==2.0.2 clang-format==23.1.5
+203: python3 -m cpplint --recursive exp3/include exp3/src exp3/tests exp3/tools
+204: clang-format --dry-run --Werror exp3/include/campus/*.h exp3/src/*.cpp exp3/tests/*.cpp exp3/tools/*.cpp
+205: ```
+206: 
+207: 若环境不支持用户级 pip 安装，可在 Python 虚拟环境安装。用户级安装后若找不到 clang-format，可先执行 `export PATH="$HOME/.local/bin:$PATH"`。既有检查结果见 [风格检查状态](evidence/style-check-current.json)。
+208: 
+209: 专项工具包括 `campus_benchmark`、真实输入法脚本和可选 sanitizer 构建。`evidence/` 中修复前、早期、sanitizer、输入法、性能和截图属于历史材料，不作为新增筛选功能的本轮专项验证结论；测试不依赖旧截图。`tools/make_test_report.py` 是开发用汇总工具，依赖多份历史证据，正常构建与使用不需要运行它，当前仓库不附独立生成的测试记录文档。
+210: 
+211: ### 自动生成全部页面截图
+212: 
+213: 在仓库根目录运行：
+214: 
+215: ```bash
+216: ./exp3/tools/capture-pages.sh
+217: # 也可指定输出目录：
+218: ./exp3/tools/capture-pages.sh /tmp/campus-page-screenshots
+219: ```
+220: 
+221: 脚本会重新构建当前代码，在独立临时数据库中初始化演示数据，以 Qt `offscreen` 渲染截图，不读取或修改日常使用的 `build/demo.db`。数据库在结束时清理，截图与运行日志保留。需已按前面的步骤完成 CMake 配置。
+222: 
+223: 默认输出为 `exp3/evidence/页面测试截图/时间戳/`。打开其下 `全部页面/index.html` 可按角色浏览；`截图清单.tsv` 记录角色、页面、分屏序号、滚动位置和文件名，`capture.log` 保存执行日志。截图为实际窗口的 393×852 PNG，长页面逐屏滚动并保留重叠，不拉伸原窗口。
+224: 
+225: 覆盖全部路由页面：登录、参与者发现/详情/票种/报名/通知/记录、组织者活动/新建/草稿编辑/发布后编辑/报名管理/统计/申请/记录、管理员审核/账号/编辑账号/分配/记录/备份以及检票员工作台；额外保存中文搜索、无匹配、待审核申请和撤销分配状态。生成截图不等于通过全部功能测试，不涵盖操作系统原生文件选择器、输入法候选窗口和所有确认/错误弹窗；功能回归仍使用 CTest。
+226: 
+227: ## 7. 已知边界与常见问题
+228: 
+229: 当前是本地桌面原型；未实现 HTTP 服务、远程认证、在线支付、外部通知、密码重置、审计防篡改和数据库版本迁移。特殊退款认定流程未完成。统计与导出没有跨接口统一快照保证；系统不保证长期运行或所有平台均无缺陷。
+230: 
+231: 
+232: 实验要求对应、UML 映射及大模型辅助记录见 [实验三交付说明](实验三交付说明.md)。
+
+===== exp3/CMakeLists.txt:1-49 =====
+1: cmake_minimum_required(VERSION 3.16)
+2: project(CampusTickets VERSION 1.0 LANGUAGES CXX)
+3: set(CMAKE_CXX_STANDARD 17)
+4: set(CMAKE_CXX_STANDARD_REQUIRED ON)
+5: set(CMAKE_CXX_EXTENSIONS OFF)
+6: option(BUILD_GUI "Build the Qt desktop application" ON)
+7: option(ENABLE_SANITIZERS "Enable address and undefined behavior sanitizers" OFF)
+8: find_package(SQLite3 REQUIRED)
+9: add_library(campus_core src/database.cpp src/service.cpp)
+10: target_include_directories(campus_core PUBLIC include)
+11: target_link_libraries(campus_core PUBLIC SQLite::SQLite3 crypt)
+12: add_compile_options(-Wall -Wextra -Wpedantic -Werror)
+13: target_compile_options(campus_core PRIVATE -Wall -Wextra -Wpedantic -Werror)
+14: if(ENABLE_SANITIZERS)
+15:   target_compile_options(campus_core PUBLIC -fsanitize=address,undefined -fno-omit-frame-pointer)
+16:   target_link_options(campus_core PUBLIC -fsanitize=address,undefined)
+17: endif()
+18: add_executable(campus_cli src/cli.cpp)
+19: target_link_libraries(campus_cli PRIVATE campus_core)
+20: if(BUILD_GUI)
+21:   find_package(QT NAMES Qt6 Qt5 REQUIRED COMPONENTS Widgets)
+22:   find_package(Qt${QT_VERSION_MAJOR} REQUIRED COMPONENTS Widgets)
+23:   add_executable(campus_gui src/main.cpp src/window.cpp)
+24:   target_link_libraries(campus_gui PRIVATE campus_core Qt${QT_VERSION_MAJOR}::Widgets)
+25: endif()
+26: include(CTest)
+27: find_package(Threads REQUIRED)
+28: if(BUILD_TESTING)
+29:   add_executable(campus_tests tests/core_tests.cpp)
+30:   target_link_libraries(campus_tests PRIVATE campus_core Threads::Threads)
+31:   add_test(NAME core_workflows COMMAND campus_tests)
+32: endif()
+33: add_executable(campus_benchmark tools/benchmark.cpp)
+34: target_link_libraries(campus_benchmark PRIVATE campus_core Threads::Threads)
+35: if(BUILD_GUI AND BUILD_TESTING)
+36:   add_executable(campus_gui_tests tests/gui_tests.cpp src/window.cpp)
+37:   target_link_libraries(campus_gui_tests PRIVATE campus_core Qt${QT_VERSION_MAJOR}::Widgets)
+38:   add_test(NAME organizer_chinese_input COMMAND campus_gui_tests)
+39:   set_tests_properties(organizer_chinese_input PROPERTIES
+40:     ENVIRONMENT "QT_QPA_PLATFORM=offscreen" TIMEOUT 20)
+41: endif()
+42: if(BUILD_GUI AND BUILD_TESTING)
+43:   add_executable(campus_button_tests tests/button_tests.cpp src/window.cpp)
+44:   target_link_libraries(campus_button_tests PRIVATE campus_core Qt${QT_VERSION_MAJOR}::Widgets)
+45:   add_test(NAME all_ui_buttons COMMAND campus_button_tests
+46:     "${CMAKE_CURRENT_SOURCE_DIR}/evidence/button-tests.json")
+47:   set_tests_properties(all_ui_buttons PROPERTIES
+48:     ENVIRONMENT "QT_QPA_PLATFORM=offscreen" TIMEOUT 180)
+49: endif()
+
+===== exp3/include/campus/database.h:1-68 =====
+1: #ifndef EXP3_INCLUDE_CAMPUS_DATABASE_H_
+2: #define EXP3_INCLUDE_CAMPUS_DATABASE_H_
+3: 
+4: #include <sqlite3.h>
+5: 
+6: #include <cstdint>
+7: #include <map>
+8: #include <stdexcept>
+9: #include <string>
+10: #include <vector>
+11: 
+12: namespace campus {
+13: 
+14: using Row = std::map<std::string, std::string>;
+15: using Rows = std::vector<Row>;
+16: using Params = std::vector<std::string>;
+17: 
+18: class Error : public std::runtime_error {
+19:  public:
+20:   using std::runtime_error::runtime_error;
+21: };
+22: 
+23: // A connection belongs to one service instance; concurrent workers use separate
+24: // connections. BEGIN IMMEDIATE serializes all mutating domain operations.
+25: class Database {
+26:  public:
+27:   explicit Database(const std::string& path);
+28:   ~Database();
+29:   Database(const Database&) = delete;
+30:   Database& operator=(const Database&) = delete;
+31:   void Execute(const std::string& sql, const Params& parameters = {});
+32:   Rows Query(const std::string& sql, const Params& parameters = {});
+33:   Row One(const std::string& sql, const Params& parameters = {});
+34:   std::string Scalar(const std::string& sql, const Params& parameters = {});
+35:   std::string LastId() const;
+36:   void Backup(const std::string& destination);
+37:   void CheckIntegrity();
+38: 
+39:  private:
+40:   sqlite3* handle_ = nullptr;
+41:   void Initialize();
+42: };
+43: 
+44: class Transaction {
+45:  public:
+46:   explicit Transaction(Database& database);
+47:   ~Transaction();
+48:   Transaction(const Transaction&) = delete;
+49:   Transaction& operator=(const Transaction&) = delete;
+50:   void Commit();
+51: 
+52:  private:
+53:   Database& database_;
+54:   bool committed_ = false;
+55: };
+56: 
+57: std::string Value(const Row& row, const std::string& key);
+58: std::int64_t Number(const Row& row, const std::string& key);
+59: std::int64_t Now();
+60: std::string TimeText(std::int64_t timestamp);
+61: std::int64_t ParseTime(const std::string& text);
+62: std::string RequestId();
+63: std::string CsvCell(const std::string& text);
+64: std::string RoleText(const std::string& role);
+65: std::string StatusText(const std::string& status);
+66: 
+67: }  // namespace campus
+68: #endif  // EXP3_INCLUDE_CAMPUS_DATABASE_H_
+
+===== exp3/include/campus/service.h:1-172 =====
+1: #ifndef EXP3_INCLUDE_CAMPUS_SERVICE_H_
+2: #define EXP3_INCLUDE_CAMPUS_SERVICE_H_
+3: 
+4: #include <functional>
+5: #include <string>
+6: #include <vector>
+7: 
+8: #include "campus/database.h"
+9: 
+10: namespace campus {
+11: 
+12: struct SessionInput {
+13:   std::string name;
+14:   std::string location;
+15:   std::int64_t deadline = 0;
+16:   std::int64_t start = 0;
+17:   std::int64_t end = 0;
+18:   int capacity = 1;
+19: };
+20: 
+21: struct DraftTicket {
+22:   std::string id;
+23:   std::string name;
+24:   int price_cents = 0;
+25:   int capacity = 1;
+26:   Params seats;
+27:   bool price_locked = false;
+28:   bool seats_locked = false;
+29:   bool cancelled = false;
+30: };
+31: 
+32: struct DraftSession {
+33:   std::string id;
+34:   SessionInput details;
+35:   std::vector<DraftTicket> tickets;
+36:   bool deadline_locked = false;
+37:   bool cancelled = false;
+38: };
+39: 
+40: struct Search {
+41:   std::string keyword;
+42:   std::string category;
+43:   std::string location;
+44:   std::string date;
+45:   std::string status;
+46:   std::string session = "";
+47: };
+48: 
+49: // The UI never receives a database connection. Every service entry point checks
+50: // the current account again, including account suspension and object ownership.
+51: class Service {
+52:  public:
+53:   explicit Service(const std::string& path, std::function<std::int64_t()> clock = Now);
+54:   void Bootstrap(const std::string& username, const std::string& password);
+55:   Row Login(const std::string& username, const std::string& password);
+56:   void Logout();
+57:   Row CurrentUser();
+58:   std::string CreateUser(const std::string& username, const std::string& name,
+59:                          const std::string& role, const std::string& password,
+60:                          const std::string& request);
+61:   void EditUser(const std::string& user, const std::string& name, const std::string& role,
+62:                 bool enabled, const std::string& request);
+63:   void SetEnabled(const std::string& user, bool enabled, const std::string& request);
+64:   Rows Users(const std::string& keyword = "");
+65:   std::string CreateEvent(const std::string& name, const std::string& category,
+66:                           const std::string& description, const std::string& request);
+67:   std::vector<DraftSession> EventConfiguration(const std::string& event);
+68:   std::string ProposeCompleteEdit(const std::string& event, const std::string& name,
+69:                                   const std::string& category, const std::string& description,
+70:                                   const std::vector<DraftSession>& sessions,
+71:                                   const std::string& request);
+72:   std::vector<DraftSession> DraftSessions(const std::string& event);
+73:   std::string SaveDraft(const std::string& event, const std::string& name,
+74:                         const std::string& category, const std::string& description,
+75:                         const std::vector<DraftSession>& sessions, bool submit,
+76:                         const std::string& request);
+77:   void EditDraft(const std::string& event, const std::string& name, const std::string& category,
+78:                  const std::string& description, const std::string& request);
+79:   void DeleteDraft(const std::string& event, const std::string& request);
+80:   std::string AddSession(const std::string& event, const SessionInput& input,
+81:                          const std::string& request);
+82:   std::string AddTicket(const std::string& session, const std::string& name, int price_cents,
+83:                         int capacity, const Params& seats, const std::string& request);
+84:   void EditSessionDraft(const std::string& session, const SessionInput& input,
+85:                         const std::string& request);
+86:   void EditTicketDraft(const std::string& ticket, const std::string& name, int price_cents,
+87:                        const Params& seats, const std::string& request);
+88:   void DeleteDraftChild(const std::string& scope, const std::string& target,
+89:                         const std::string& request);
+90:   std::string ReviewDetails(const std::string& review);
+91:   std::string Submit(const std::string& event, const std::string& request);
+92:   std::string ProposeEdit(const std::string& event, const std::string& name,
+93:                           const std::string& category, const std::string& description,
+94:                           const std::string& request);
+95:   void ProposeSession(const std::string& review, const std::string& session,
+96:                       const SessionInput& input, const std::string& request);
+97:   void ProposeTicket(const std::string& review, const std::string& session,
+98:                      const std::string& ticket, const std::string& name, int price_cents,
+99:                      const Params& seats, const std::string& request);
+100:   std::string RequestCancellation(const std::string& event, const std::string& scope,
+101:                                   const std::string& target, const std::string& request);
+102:   void Withdraw(const std::string& review, const std::string& request);
+103:   void Decide(const std::string& review, bool approved, const std::string& reason,
+104:               const std::string& request);
+105:   Rows Reviews();
+106:   Rows Events(const Search& search = {});
+107:   Rows Sessions(const std::string& event);
+108:   Rows Tickets(const std::string& session);
+109:   Rows Versions(const std::string& event);
+110:   std::string Register(const std::string& ticket, const std::string& request);
+111:   void Cancel(const std::string& registration, const std::string& request);
+112:   void Receive(const std::string& registration, int amount_cents, const std::string& request);
+113:   void AbnormalReceipt(const std::string& registration, int amount_cents,
+114:                        const std::string& request);
+115:   void CompleteRefund(const std::string& refund, const std::string& request);
+116:   Rows AssignmentSessions();
+117:   Rows AssignmentCheckers(const std::string& session, bool assigned);
+118:   void Assign(const std::string& session, const std::string& checker, bool remove,
+119:               const std::string& request);
+120:   void CheckIn(const std::string& registration, const std::string& request);
+121:   Rows Registrations(const std::string& event = "", const Search& filter = {});
+122:   Rows Refunds(const std::string& event);
+123:   Rows Statistics(const std::string& event);
+124:   Rows Logs(const std::string& event = "", const std::string& action = "",
+125:             const std::string& actor = "", std::int64_t since = 0);
+126:   Rows Notifications();
+127:   std::string OperationResult(const std::string& request);
+128:   void ExportCsv(const std::string& event, const std::string& destination,
+129:                  const std::string& session = "", const std::string& ticket = "",
+130:                  const std::string& status = "");
+131:   void Tick();
+132:   void Backup(const std::string& destination);
+133:   void CheckIntegrity();
+134:   void SeedDemo();
+135: 
+136:  private:
+137:   Database database_;
+138:   std::string path_;
+139:   std::function<std::int64_t()> clock_;
+140:   std::string user_id_;
+141:   Row Require(const std::string& role = "");
+142:   Row Own(const std::string& event);
+143:   Row Event(const std::string& event);
+144:   Row Session(const std::string& session);
+145:   Row Ticket(const std::string& ticket);
+146:   Row Registration(const std::string& registration);
+147:   bool Visible(const Row& event, const Row& user);
+148:   bool Blocked(const Row& ticket, bool cancellation_only = false);
+149:   bool Available(const Row& ticket);
+150:   bool CheckerConflict(const std::string& checker, const Row& session);
+151:   void ValidateAssignmentSchedule(const std::string& event);
+152:   void Validate(const std::string& event);
+153:   void BeginRequest(const std::string& request);
+154:   void EndRequest(const std::string& request, const std::string& result);
+155:   void Log(const std::string& event, const std::string& user, const std::string& type,
+156:            const std::string& object, const std::string& action, const std::string& before,
+157:            const std::string& after, const std::string& request,
+158:            const std::string& result = "success");
+159:   void Transition(const Row& registration, const std::string& status, const std::string& action,
+160:                   const std::string& request);
+161:   void Promote(const std::string& ticket, const std::string& request);
+162:   void Refund(const std::string& registration, const std::string& reason);
+163:   void Allocate(const Row& session, const std::string& request);
+164:   void ApplyEventEdit(const std::string& review, const std::string& event,
+165:                       const std::string& request);
+166:   std::string Snapshot(const std::string& event);
+167:   std::string NewReview(const std::string& event, const std::string& kind, const std::string& scope,
+168:                         const std::string& target);
+169: };
+170: 
+171: }  // namespace campus
+172: #endif  // EXP3_INCLUDE_CAMPUS_SERVICE_H_
+
+===== exp3/include/campus/window.h:1-69 =====
+1: #ifndef EXP3_INCLUDE_CAMPUS_WINDOW_H_
+2: #define EXP3_INCLUDE_CAMPUS_WINDOW_H_
+3: 
+4: #include <QMainWindow>
+5: #include <QMenu>
+6: #include <QPushButton>
+7: #include <QVBoxLayout>
+8: #include <functional>
+9: #include <map>
+10: #include <string>
+11: #include <vector>
+12: 
+13: #include "campus/service.h"
+14: 
+15: namespace campus {
+16: class Window : public QMainWindow {
+17:  public:
+18:   explicit Window(const std::string& database);
+19:   void SmokeScreenshot(const QString& directory);
+20: 
+21:  private:
+22:   Service service_;
+23:   QVBoxLayout* body_ = nullptr;
+24:   QWidget* records_ = nullptr;
+25:   int selected_row_ = -1;
+26:   QMenu* more_menu_ = nullptr;
+27:   QVBoxLayout* root_layout_ = nullptr;
+28:   std::vector<QPushButton*> tabs_;
+29:   std::map<QString, std::function<void()>> actions_by_name_;
+30:   Row detail_event_;
+31:   Row draft_event_;
+32:   Row editing_user_;
+33:   std::string detail_session_;
+34:   std::string registration_event_;
+35:   std::string registration_session_;
+36:   std::string registration_status_;
+37:   void DetailsPage();
+38:   void TicketPage();
+39:   void CardAction(QVBoxLayout* layout, const QString& label, int row, const QString& action,
+40:                   bool secondary = false);
+41:   QString page_;
+42:   Row user_;
+43:   Rows displayed_;
+44:   void LoginPage();
+45:   void Shell();
+46:   void ShowPage(const QString& page);
+47:   void EventsPage();
+48:   void RegistrationsPage();
+49:   void ReviewsPage();
+50:   void UsersPage();
+51:   void EditUserPage();
+52:   void AssignmentPage();
+53:   void StatisticsPage();
+54:   void LogsPage();
+55:   void NotificationsPage();
+56:   void SetRecords(const Rows& rows, const std::vector<std::pair<std::string, QString>>& columns);
+57:   Row Selected();
+58:   void Button(const QString& text, const std::function<void()>& action);
+59:   void Run(const std::function<void()>& action, bool refresh = true);
+60:   void EventDetails(const Row& event);
+61:   void CreateEventPage();
+62:   void EditEventDialog(const Row& event);
+63:   void AddSessionDialog(const Row& event);
+64:   void AddTicketDialog(const Row& event);
+65:   QString Ask(const QString& title, const QString& label, const QString& initial = "");
+66:   QString Choose(const QString& title, const Rows& rows, const std::string& label = "name");
+67: };
+68: }  // namespace campus
+69: #endif  // EXP3_INCLUDE_CAMPUS_WINDOW_H_
+
+===== exp3/src/database.cpp:1-371 =====
+1: #include "campus/database.h"
+2: 
+3: #include <atomic>
+4: #include <chrono>
+5: #include <ctime>
+6: #include <iomanip>
+7: #include <memory>
+8: #include <sstream>
+9: #include <string>
+10: #include <utility>
+11: #include <vector>
+12: 
+13: namespace campus {
+14: namespace {
+15: using Statement = std::unique_ptr<sqlite3_stmt, decltype(&sqlite3_finalize)>;
+16: 
+17: Statement Prepare(sqlite3* handle, const std::string& sql, const Params& parameters) {
+18:   sqlite3_stmt* raw = nullptr;
+19:   if (sqlite3_prepare_v2(handle, sql.c_str(), -1, &raw, nullptr) != SQLITE_OK) {
+20:     throw Error(sqlite3_errmsg(handle));
+21:   }
+22:   Statement statement(raw, sqlite3_finalize);
+23:   if (sqlite3_bind_parameter_count(raw) != static_cast<int>(parameters.size())) {
+24:     throw Error("SQL parameter count mismatch");
+25:   }
+26:   for (std::size_t i = 0; i < parameters.size(); ++i) {
+27:     if (sqlite3_bind_text(raw, static_cast<int>(i + 1), parameters[i].c_str(), -1,
+28:                           SQLITE_TRANSIENT) != SQLITE_OK) {
+29:       throw Error(sqlite3_errmsg(handle));
+30:     }
+31:   }
+32:   return statement;
+33: }
+34: }  // namespace
+35: 
+36: Database::Database(const std::string& path) {
+37:   if (sqlite3_open_v2(path.c_str(), &handle_,
+38:                       SQLITE_OPEN_READWRITE | SQLITE_OPEN_CREATE | SQLITE_OPEN_FULLMUTEX,
+39:                       nullptr) != SQLITE_OK) {
+40:     const std::string message = handle_ ? sqlite3_errmsg(handle_) : "Open failed";
+41:     if (handle_) {
+42:       sqlite3_close(handle_);
+43:     }
+44:     throw Error(message);
+45:   }
+46:   try {
+47:     sqlite3_busy_timeout(handle_, 10000);
+48:     Execute("PRAGMA foreign_keys=ON");
+49:     Execute("PRAGMA journal_mode=WAL");
+50:     Initialize();
+51:   } catch (...) {
+52:     sqlite3_close(handle_);
+53:     throw;
+54:   }
+55: }
+56: 
+57: Database::~Database() { sqlite3_close(handle_); }
+58: 
+59: void Database::Execute(const std::string& sql, const Params& parameters) {
+60:   auto statement = Prepare(handle_, sql, parameters);
+61:   int result;
+62:   do {
+63:     result = sqlite3_step(statement.get());
+64:   } while (result == SQLITE_ROW);
+65:   if (result != SQLITE_DONE) {
+66:     throw Error(sqlite3_errmsg(handle_));
+67:   }
+68: }
+69: 
+70: Rows Database::Query(const std::string& sql, const Params& parameters) {
+71:   auto statement = Prepare(handle_, sql, parameters);
+72:   Rows rows;
+73:   int result;
+74:   while ((result = sqlite3_step(statement.get())) == SQLITE_ROW) {
+75:     Row row;
+76:     for (int i = 0; i < sqlite3_column_count(statement.get()); ++i) {
+77:       const auto* text = sqlite3_column_text(statement.get(), i);
+78:       row[sqlite3_column_name(statement.get(), i)] =
+79:           text ? reinterpret_cast<const char*>(text) : "";
+80:     }
+81:     rows.push_back(std::move(row));
+82:   }
+83:   if (result != SQLITE_DONE) {
+84:     throw Error(sqlite3_errmsg(handle_));
+85:   }
+86:   return rows;
+87: }
+88: 
+89: Row Database::One(const std::string& sql, const Params& parameters) {
+90:   auto rows = Query(sql, parameters);
+91:   if (rows.size() != 1) {
+92:     throw Error("记录不存在或不唯一");
+93:   }
+94:   return rows.front();
+95: }
+96: 
+97: std::string Database::Scalar(const std::string& sql, const Params& parameters) {
+98:   auto rows = Query(sql, parameters);
+99:   if (rows.empty() || rows.front().empty()) {
+100:     return "";
+101:   }
+102:   return rows.front().begin()->second;
+103: }
+104: 
+105: std::string Database::LastId() const { return std::to_string(sqlite3_last_insert_rowid(handle_)); }
+106: 
+107: void Database::Initialize() {
+108:   const std::vector<std::string> statements = {
+109:       R"(CREATE TABLE IF NOT EXISTS users(
+110:         id INTEGER PRIMARY KEY, username TEXT NOT NULL UNIQUE,
+111:         name TEXT NOT NULL, role TEXT NOT NULL CHECK(role IN
+112:           ('participant','organizer','admin','checker')),
+113:         salt TEXT NOT NULL, password_hash TEXT NOT NULL,
+114:         enabled INTEGER NOT NULL DEFAULT 1 CHECK(enabled IN (0,1))))",
+115:       R"(CREATE TABLE IF NOT EXISTS events(
+116:         id INTEGER PRIMARY KEY, owner_id INTEGER NOT NULL REFERENCES users(id),
+117:         name TEXT NOT NULL, category TEXT NOT NULL, description TEXT NOT NULL,
+118:         status TEXT NOT NULL DEFAULT 'draft', version INTEGER NOT NULL DEFAULT 0))",
+119:       R"(CREATE TABLE IF NOT EXISTS sessions(
+120:         id INTEGER PRIMARY KEY, event_id INTEGER NOT NULL REFERENCES events(id)
+121:         ON DELETE CASCADE, name TEXT NOT NULL, location TEXT NOT NULL,
+122:         deadline INTEGER NOT NULL, start INTEGER NOT NULL, end INTEGER NOT NULL,
+123:         capacity INTEGER NOT NULL CHECK(capacity>0),
+124:         cancelled INTEGER NOT NULL DEFAULT 0))",
+125:       R"(CREATE TABLE IF NOT EXISTS tickets(
+126:         id INTEGER PRIMARY KEY, session_id INTEGER NOT NULL REFERENCES sessions(id)
+127:         ON DELETE CASCADE, name TEXT NOT NULL, price INTEGER NOT NULL CHECK(price>=0),
+128:         capacity INTEGER NOT NULL CHECK(capacity>0),
+129:         cancelled INTEGER NOT NULL DEFAULT 0))",
+130:       R"(CREATE TABLE IF NOT EXISTS seats(
+131:         id INTEGER PRIMARY KEY, session_id INTEGER NOT NULL REFERENCES sessions(id),
+132:         ticket_id INTEGER NOT NULL REFERENCES tickets(id) ON DELETE CASCADE,
+133:         label TEXT NOT NULL, UNIQUE(session_id,label)))",
+134:       R"(CREATE TABLE IF NOT EXISTS registrations(
+135:         id INTEGER PRIMARY KEY, user_id INTEGER NOT NULL REFERENCES users(id),
+136:         event_id INTEGER NOT NULL REFERENCES events(id),
+137:         session_id INTEGER NOT NULL REFERENCES sessions(id),
+138:         ticket_id INTEGER NOT NULL REFERENCES tickets(id),
+139:         status TEXT NOT NULL CHECK(status IN
+140:           ('waiting','pending','registered','cancelled','checked','absent')),
+141:         created INTEGER NOT NULL, confirmed INTEGER, payment_due INTEGER,
+142:         checked_at INTEGER, seat_id INTEGER UNIQUE REFERENCES seats(id),
+143:         UNIQUE(user_id,event_id)))",
+144:       R"(CREATE TABLE IF NOT EXISTS reviews(
+145:         id INTEGER PRIMARY KEY, event_id INTEGER NOT NULL REFERENCES events(id),
+146:         kind TEXT NOT NULL, scope TEXT NOT NULL, target_id INTEGER NOT NULL,
+147:         status TEXT NOT NULL DEFAULT 'pending', reason TEXT NOT NULL DEFAULT '',
+148:         applicant INTEGER NOT NULL REFERENCES users(id), reviewer INTEGER
+149:         REFERENCES users(id), created INTEGER NOT NULL))",
+150:       R"(CREATE UNIQUE INDEX IF NOT EXISTS one_pending_review ON reviews(event_id)
+151:         WHERE status='pending')",
+152:       R"(CREATE TABLE IF NOT EXISTS proposals(
+153:         review_id INTEGER PRIMARY KEY REFERENCES reviews(id),
+154:         name TEXT NOT NULL, category TEXT NOT NULL, description TEXT NOT NULL))",
+155:       R"(CREATE TABLE IF NOT EXISTS session_proposals(
+156:         review_id INTEGER NOT NULL REFERENCES reviews(id),
+157:         session_id INTEGER NOT NULL REFERENCES sessions(id),
+158:         location TEXT NOT NULL, deadline INTEGER NOT NULL, start INTEGER NOT NULL,
+159:         end INTEGER NOT NULL, capacity INTEGER NOT NULL,
+160:         PRIMARY KEY(review_id,session_id)))",
+161:       R"(CREATE TABLE IF NOT EXISTS ticket_proposals(
+162:         id INTEGER PRIMARY KEY, review_id INTEGER NOT NULL REFERENCES reviews(id),
+163:         ticket_id INTEGER REFERENCES tickets(id), session_id INTEGER NOT NULL REFERENCES sessions(id),
+164:         name TEXT NOT NULL, price INTEGER NOT NULL CHECK(price>=0),
+165:         labels TEXT NOT NULL, UNIQUE(review_id,ticket_id)))",
+166:       R"(CREATE TABLE IF NOT EXISTS session_name_proposals(
+167:         review_id INTEGER NOT NULL REFERENCES reviews(id),
+168:         session_id INTEGER NOT NULL REFERENCES sessions(id), name TEXT NOT NULL,
+169:         PRIMARY KEY(review_id,session_id)))",
+170:       R"(CREATE TABLE IF NOT EXISTS new_session_proposals(
+171:         id INTEGER PRIMARY KEY, review_id INTEGER NOT NULL REFERENCES reviews(id),
+172:         name TEXT NOT NULL, location TEXT NOT NULL, deadline INTEGER NOT NULL,
+173:         start INTEGER NOT NULL, end INTEGER NOT NULL, capacity INTEGER NOT NULL))",
+174:       R"(CREATE TABLE IF NOT EXISTS new_session_tickets(
+175:         id INTEGER PRIMARY KEY, proposal_id INTEGER NOT NULL REFERENCES new_session_proposals(id),
+176:         name TEXT NOT NULL, price INTEGER NOT NULL, capacity INTEGER NOT NULL, labels TEXT NOT NULL))",
+177:       R"(CREATE TABLE IF NOT EXISTS versions(
+178:         id INTEGER PRIMARY KEY, event_id INTEGER NOT NULL REFERENCES events(id),
+179:         number INTEGER NOT NULL, snapshot TEXT NOT NULL, effective INTEGER NOT NULL,
+180:         UNIQUE(event_id,number)))",
+181:       R"(CREATE TABLE IF NOT EXISTS receipts(
+182:         id INTEGER PRIMARY KEY, registration_id INTEGER NOT NULL
+183:         REFERENCES registrations(id), amount INTEGER NOT NULL CHECK(amount>0),
+184:         confirmed INTEGER NOT NULL, actor INTEGER NOT NULL REFERENCES users(id),
+185:         abnormal INTEGER NOT NULL DEFAULT 0))",
+186:       R"(CREATE TABLE IF NOT EXISTS refunds(
+187:         id INTEGER PRIMARY KEY, receipt_id INTEGER NOT NULL UNIQUE
+188:         REFERENCES receipts(id), reason TEXT NOT NULL,
+189:         status TEXT NOT NULL DEFAULT 'pending', completed INTEGER,
+190:         actor INTEGER REFERENCES users(id)))",
+191:       R"(CREATE TABLE IF NOT EXISTS assignments(
+192:         session_id INTEGER NOT NULL REFERENCES sessions(id),
+193:         checker_id INTEGER NOT NULL REFERENCES users(id),
+194:         PRIMARY KEY(session_id,checker_id)))",
+195:       R"(CREATE TABLE IF NOT EXISTS logs(
+196:         id INTEGER PRIMARY KEY, actor TEXT NOT NULL, event_id INTEGER,
+197:         user_id INTEGER, object_type TEXT NOT NULL, object_id TEXT NOT NULL,
+198:         action TEXT NOT NULL, before_state TEXT NOT NULL, after_state TEXT NOT NULL,
+199:         result TEXT NOT NULL, request_id TEXT NOT NULL, time INTEGER NOT NULL))",
+200:       R"(CREATE TABLE IF NOT EXISTS requests(
+201:         id TEXT PRIMARY KEY, actor TEXT NOT NULL, result TEXT NOT NULL,
+202:         time INTEGER NOT NULL))",
+203:       R"(CREATE TABLE IF NOT EXISTS notifications(
+204:         id INTEGER PRIMARY KEY, user_id INTEGER NOT NULL REFERENCES users(id),
+205:         event_id INTEGER NOT NULL REFERENCES events(id), message TEXT NOT NULL,
+206:         time INTEGER NOT NULL))",
+207:       "CREATE UNIQUE INDEX IF NOT EXISTS one_normal_receipt ON receipts(registration_id) WHERE "
+208:       "abnormal=0",
+209:       "CREATE INDEX IF NOT EXISTS queue ON registrations(ticket_id,status,created,id)",
+210:       "CREATE INDEX IF NOT EXISTS event_reg ON registrations(event_id,status)",
+211:       "CREATE INDEX IF NOT EXISTS session_reg ON registrations(session_id,status)",
+212:       "CREATE INDEX IF NOT EXISTS log_event ON logs(event_id,time)",
+213:   };
+214:   Transaction transaction(*this);
+215:   for (const auto& statement : statements) {
+216:     Execute(statement);
+217:   }
+218:   transaction.Commit();
+219: }
+220: 
+221: void Database::Backup(const std::string& destination) {
+222:   sqlite3* output = nullptr;
+223:   if (sqlite3_open(destination.c_str(), &output) != SQLITE_OK) {
+224:     if (output) {
+225:       sqlite3_close(output);
+226:     }
+227:     throw Error("无法创建备份");
+228:   }
+229:   sqlite3_backup* backup = sqlite3_backup_init(output, "main", handle_, "main");
+230:   int result = SQLITE_ERROR;
+231:   if (backup) {
+232:     result = sqlite3_backup_step(backup, -1);
+233:     sqlite3_backup_finish(backup);
+234:   }
+235:   sqlite3_close(output);
+236:   if (result != SQLITE_DONE) {
+237:     throw Error("备份失败");
+238:   }
+239: }
+240: 
+241: void Database::CheckIntegrity() {
+242:   if (Scalar("PRAGMA integrity_check") != "ok" || !Query("PRAGMA foreign_key_check").empty()) {
+243:     throw Error("数据库完整性检查失败");
+244:   }
+245:   if (!Query(R"(SELECT r.id FROM registrations r
+246:       JOIN tickets t ON t.id=r.ticket_id JOIN sessions s ON s.id=t.session_id
+247:       LEFT JOIN seats z ON z.id=r.seat_id
+248:       WHERE r.session_id<>s.id OR r.event_id<>s.event_id OR
+249:       (r.seat_id IS NOT NULL AND z.ticket_id<>r.ticket_id))")
+250:            .empty()) {
+251:     throw Error("报名层级或座位关联异常");
+252:   }
+253:   if (!Query(R"(SELECT s.id FROM sessions s JOIN events e ON e.id=s.event_id
+254:        WHERE e.status<>'draft' AND s.capacity <
+255:        (SELECT coalesce(sum(t.capacity),0) FROM tickets t WHERE t.session_id=s.id))")
+256:            .empty()) {
+257:     throw Error("票种容量之和超过场次容量");
+258:   }
+259:   if (!Query(R"(SELECT t.id FROM tickets t JOIN sessions s ON s.id=t.session_id
+260:        JOIN events e ON e.id=s.event_id WHERE e.status<>'draft' AND t.capacity <>
+261:        (SELECT count(*) FROM seats z WHERE z.ticket_id=t.id))")
+262:            .empty()) {
+263:     throw Error("票种容量与座位数不一致");
+264:   }
+265:   for (const auto& table : {"sessions", "tickets"}) {
+266:     const std::string foreign = std::string(table) == "sessions" ? "session_id" : "ticket_id";
+267:     if (!Query("SELECT x.id FROM " + std::string(table) +
+268:                " x WHERE x.capacity<(SELECT count(*) FROM registrations r WHERE r." + foreign +
+269:                "=x.id AND r.status IN ('pending','registered','checked'))")
+270:              .empty()) {
+271:       throw Error("占用超过容量");
+272:     }
+273:   }
+274: }
+275: 
+276: Transaction::Transaction(Database& database) : database_(database) {
+277:   database_.Execute("BEGIN IMMEDIATE");
+278: }
+279: 
+280: Transaction::~Transaction() {
+281:   if (!committed_) {
+282:     try {
+283:       database_.Execute("ROLLBACK");
+284:     } catch (...) { /* Never throw in cleanup. */
+285:     }
+286:   }
+287: }
+288: 
+289: void Transaction::Commit() {
+290:   database_.Execute("COMMIT");
+291:   committed_ = true;
+292: }
+293: 
+294: std::string Value(const Row& row, const std::string& key) {
+295:   const auto found = row.find(key);
+296:   return found == row.end() ? "" : found->second;
+297: }
+298: 
+299: std::int64_t Number(const Row& row, const std::string& key) { return std::stoll(Value(row, key)); }
+300: 
+301: std::int64_t Now() {
+302:   return std::chrono::duration_cast<std::chrono::seconds>(
+303:              std::chrono::system_clock::now().time_since_epoch())
+304:       .count();
+305: }
+306: 
+307: std::string TimeText(std::int64_t timestamp) {
+308:   const auto value = static_cast<std::time_t>(timestamp);
+309:   std::tm local{};
+310:   localtime_r(&value, &local);
+311:   std::ostringstream output;
+312:   output << std::put_time(&local, "%Y-%m-%d %H:%M");
+313:   return output.str();
+314: }
+315: 
+316: std::int64_t ParseTime(const std::string& text) {
+317:   std::tm local{};
+318:   local.tm_isdst = -1;
+319:   std::istringstream input(text);
+320:   input >> std::get_time(&local, "%Y-%m-%d %H:%M");
+321:   if (input.fail()) {
+322:     throw Error("日期格式应为 YYYY-MM-DD HH:MM");
+323:   }
+324:   const auto timestamp = std::mktime(&local);
+325:   if (timestamp == -1 || TimeText(timestamp) != text) {
+326:     throw Error("日期不存在");
+327:   }
+328:   return timestamp;
+329: }
+330: 
+331: std::string RequestId() {
+332:   static std::atomic<std::uint64_t> sequence{0};
+333:   return std::to_string(std::chrono::steady_clock::now().time_since_epoch().count()) + "-" +
+334:          std::to_string(++sequence);
+335: }
+336: 
+337: std::string CsvCell(const std::string& text) {
+338:   std::string safe = text;
+339:   if (!safe.empty() && (safe.front() == '=' || safe.front() == '+' || safe.front() == '-' ||
+340:                         safe.front() == '@' || safe.front() == '\t' || safe.front() == '\r')) {
+341:     safe.insert(safe.begin(), '\'');
+342:   }
+343:   std::string result = "\"";
+344:   for (char character : safe) {
+345:     if (character == '"') {
+346:       result += '"';
+347:     }
+348:     result += character;
+349:   }
+350:   return result + "\"";
+351: }
+352: 
+353: std::string RoleText(const std::string& role) {
+354:   const Row labels{{"participant", "参与者"},
+355:                    {"organizer", "组织者"},
+356:                    {"admin", "管理员"},
+357:                    {"checker", "检票人员"}};
+358:   return Value(labels, role);
+359: }
+360: 
+361: std::string StatusText(const std::string& status) {
+362:   const Row labels{{"waiting", "候补"},     {"pending", "待处理/待付款"}, {"registered", "已报名"},
+363:                    {"cancelled", "已取消"}, {"checked", "已签到"},        {"absent", "缺席"},
+364:                    {"draft", "草稿"},       {"published", "已发布"},      {"approved", "已通过"},
+365:                    {"rejected", "已拒绝"},  {"withdrawn", "已撤回"},      {"expired", "已失效"},
+366:                    {"completed", "已退款"}};
+367:   const auto label = Value(labels, status);
+368:   return label.empty() ? status : label;
+369: }
+370: 
+371: }  // namespace campus
+
+===== exp3/src/service.cpp:1-1898 =====
+1: #include "campus/service.h"
+2: 
+3: #include <crypt.h>
+4: 
+5: #include <algorithm>
+6: #include <filesystem>
+7: #include <fstream>
+8: #include <map>
+9: #include <random>
+10: #include <set>
+11: #include <sstream>
+12: #include <string>
+13: #include <utility>
+14: #include <vector>
+15: 
+16: namespace campus {
+17: namespace {
+18: void Ensure(bool condition, const std::string& message) {
+19:   if (!condition) {
+20:     throw Error(message);
+21:   }
+22: }
+23: 
+24: std::string Salt() {
+25:   std::random_device random;
+26:   constexpr char alphabet[] = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789./";
+27:   std::string salt = "$6$rounds=10000$";
+28:   for (int i = 0; i < 16; ++i) {
+29:     salt += alphabet[random() % 64];
+30:   }
+31:   return salt + "$";
+32: }
+33: 
+34: std::string Hash(const std::string& password, const std::string& salt) {
+35:   crypt_data state{};
+36:   const char* result = crypt_r(password.c_str(), salt.c_str(), &state);
+37:   Ensure(result && result[0] != '*', "密码散列失败");
+38:   return result;
+39: }
+40: 
+41: bool Equal(const std::string& left, const std::string& right) {
+42:   if (left.size() != right.size()) {
+43:     return false;
+44:   }
+45:   unsigned char difference = 0;
+46:   for (std::size_t i = 0; i < left.size(); ++i) {
+47:     difference |= left[i] ^ right[i];
+48:   }
+49:   return difference == 0;
+50: }
+51: 
+52: void ValidateSession(const SessionInput& input) {
+53:   Ensure(!input.name.empty() && !input.location.empty(), "场次名称和地点必填");
+54:   Ensure(input.capacity > 0, "容量必须为正整数");
+55:   Ensure(input.deadline <= input.start && input.start < input.end, "时间必须满足截止≤开始<结束");
+56: }
+57: 
+58: const char* kRegistrationSelect = R"(
+59:  SELECT r.*,u.name AS participant,e.name AS event_name,s.name AS session_name,
+60:  s.location,s.start,s.end,s.deadline,t.name AS ticket_name,t.price,
+61:  coalesce(z.label,'') AS seat,
+62:  coalesce((SELECT sum(amount) FROM receipts p WHERE p.registration_id=r.id),0)
+63:  AS received,
+64:  coalesce((SELECT sum(p.amount) FROM refunds f JOIN receipts p ON p.id=f.receipt_id
+65:  WHERE p.registration_id=r.id AND f.status='pending'),0) AS refund_pending,
+66:  coalesce((SELECT sum(p.amount) FROM refunds f JOIN receipts p ON p.id=f.receipt_id
+67:  WHERE p.registration_id=r.id AND f.status='completed'),0) AS refunded
+68:  FROM registrations r JOIN users u ON u.id=r.user_id
+69:  JOIN events e ON e.id=r.event_id JOIN sessions s ON s.id=r.session_id
+70:  JOIN tickets t ON t.id=r.ticket_id LEFT JOIN seats z ON z.id=r.seat_id
+71:  WHERE 1=1 )";  // NOLINT(whitespace/indent_namespace)
+72: }  // namespace
+73: 
+74: Service::Service(const std::string& path, std::function<std::int64_t()> clock)
+75:     : database_(path), path_(path), clock_(std::move(clock)) {}
+76: 
+77: void Service::Bootstrap(const std::string& username, const std::string& password) {
+78:   Transaction transaction(database_);
+79:   Ensure(database_.Scalar("SELECT count(*) FROM users") == "0", "系统已经初始化");
+80:   Ensure(!username.empty() && password.size() >= 8, "账号必填，密码至少8位");
+81:   const auto salt = Salt();
+82:   database_.Execute(
+83:       "INSERT INTO users(username,name,role,salt,password_hash) "
+84:       "VALUES(?,?,'admin',?,?)",
+85:       {username, "系统管理员", salt, Hash(password, salt)});
+86:   transaction.Commit();
+87: }
+88: 
+89: Row Service::Login(const std::string& username, const std::string& password) {
+90:   Logout();
+91:   const auto rows = database_.Query("SELECT * FROM users WHERE username=?", {username});
+92:   Ensure(
+93:       rows.size() == 1 && Value(rows.front(), "enabled") == "1" &&
+94:           Equal(Hash(password, Value(rows.front(), "salt")), Value(rows.front(), "password_hash")),
+95:       "账号或密码错误，或账号已停用");
+96:   user_id_ = Value(rows.front(), "id");
+97:   return CurrentUser();
+98: }
+99: 
+100: void Service::Logout() { user_id_.clear(); }
+101: 
+102: Row Service::Require(const std::string& role) {
+103:   Ensure(!user_id_.empty(), "请先登录");
+104:   auto user =
+105:       database_.One("SELECT id,username,name,role,enabled FROM users WHERE id=?", {user_id_});
+106:   Ensure(Value(user, "enabled") == "1", "账号已停用");
+107:   Ensure(role.empty() || Value(user, "role") == role, "无操作权限");
+108:   return user;
+109: }
+110: 
+111: Row Service::CurrentUser() { return Require(); }
+112: 
+113: Row Service::Event(const std::string& event) {
+114:   return database_.One("SELECT * FROM events WHERE id=?", {event});
+115: }
+116: 
+117: Row Service::Own(const std::string& event) {
+118:   Require("organizer");
+119:   auto row = Event(event);
+120:   Ensure(Value(row, "owner_id") == user_id_, "无活动权限");
+121:   return row;
+122: }
+123: 
+124: Row Service::Session(const std::string& session) {
+125:   return database_.One("SELECT * FROM sessions WHERE id=?", {session});
+126: }
+127: 
+128: Row Service::Ticket(const std::string& ticket) {
+129:   return database_.One(R"(SELECT t.*,s.event_id,s.deadline,s.start,s.end,
+130:       s.cancelled AS session_cancelled FROM tickets t JOIN sessions s
+131:       ON s.id=t.session_id WHERE t.id=?)",
+132:                        {ticket});
+133: }
+134: 
+135: Row Service::Registration(const std::string& registration) {
+136:   return database_.One("SELECT * FROM registrations WHERE id=?", {registration});
+137: }
+138: 
+139: void Service::BeginRequest(const std::string& request) {
+140:   Ensure(!request.empty() && request.size() <= 200, "请求编号无效");
+141:   Ensure(database_.Query("SELECT id FROM requests WHERE id=?", {request}).empty(), "请求失败");
+142: }
+143: 
+144: void Service::EndRequest(const std::string& request, const std::string& result) {
+145:   database_.Execute(
+146:       "INSERT INTO requests VALUES(?,?,?,?)",
+147:       {request, user_id_.empty() ? "system" : user_id_, result, std::to_string(clock_())});
+148: }
+149: 
+150: void Service::Log(const std::string& event, const std::string& user, const std::string& type,
+151:                   const std::string& object, const std::string& action, const std::string& before,
+152:                   const std::string& after, const std::string& request, const std::string& result) {
+153:   database_.Execute(R"(INSERT INTO logs(actor,event_id,user_id,object_type,object_id,
+154:       action,before_state,after_state,result,request_id,time)
+155:       VALUES(?,nullif(?,''),nullif(?,''),?,?,?,?,?,?,?,?))",
+156:                     {user_id_.empty() ? "system" : user_id_, event, user, type, object, action,
+157:                      before, after, result, request, std::to_string(clock_())});
+158: }
+159: 
+160: std::string Service::CreateUser(const std::string& username, const std::string& name,
+161:                                 const std::string& role, const std::string& password,
+162:                                 const std::string& request) {
+163:   Transaction transaction(database_);
+164:   Require("admin");
+165:   BeginRequest(request);
+166:   Ensure(!username.empty() && !name.empty() && password.size() >= 8, "账号姓名必填，密码至少8位");
+167:   Ensure(role == "participant" || role == "organizer" || role == "checker" || role == "admin",
+168:          "角色无效");
+169:   Ensure(database_.Query("SELECT id FROM users WHERE username=?", {username}).empty(),
+170:          "此登录账号已存在，请使用其他账号名称");
+171:   const auto salt = Salt();
+172:   database_.Execute("INSERT INTO users(username,name,role,salt,password_hash) VALUES(?,?,?,?,?)",
+173:                     {username, name, role, salt, Hash(password, salt)});
+174:   const auto id = database_.LastId();
+175:   Log("", id, "user", id, "create_user", "", role, request);
+176:   EndRequest(request, id);
+177:   transaction.Commit();
+178:   return id;
+179: }
+180: 
+181: void Service::EditUser(const std::string& user, const std::string& name, const std::string& role,
+182:                        bool enabled, const std::string& request) {
+183:   Transaction transaction(database_);
+184:   Require("admin");
+185:   BeginRequest(request);
+186:   const auto target =
+187:       database_.One("SELECT id,username,name,role,enabled FROM users WHERE id=?", {user});
+188:   Ensure(!name.empty(), "姓名不能为空");
+189:   Ensure(role == "participant" || role == "organizer" || role == "checker" || role == "admin",
+190:          "角色无效");
+191:   if (user == user_id_) {
+192:     Ensure(role == Value(target, "role") && enabled,
+193:            "不能修改当前管理员的角色或停用自己，请使用其他管理员账号操作");
+194:   }
+195:   if (role != Value(target, "role")) {
+196:     Ensure(database_.Query("SELECT session_id FROM assignments WHERE checker_id=?", {user}).empty(),
+197:            "该账号仍有检票分配，请先到检票分配页撤销全部授权，再修改角色");
+198:     Ensure(database_.Query("SELECT id FROM events WHERE owner_id=?", {user}).empty(),
+199:            "该账号拥有活动，不能直接变更角色；可以修改姓名或停用账号");
+200:     Ensure(database_.Query("SELECT id FROM registrations WHERE user_id=?", {user}).empty(),
+201:            "该账号已有报名记录，不能直接变更角色；可以修改姓名或停用账号");
+202:     Ensure(database_.Query("SELECT id FROM reviews WHERE applicant=? OR reviewer=?", {user, user})
+203:                .empty(),
+204:            "该账号已有审核业务记录，不能直接变更角色；可以修改姓名或停用账号");
+205:     Ensure(database_.Query("SELECT id FROM receipts WHERE actor=?", {user}).empty() &&
+206:                database_.Query("SELECT id FROM refunds WHERE actor=?", {user}).empty(),
+207:            "该账号已有资金确认记录，不能直接变更角色；可以修改姓名或停用账号");
+208:   }
+209:   database_.Execute("UPDATE users SET name=?,role=?,enabled=? WHERE id=?",
+210:                     {name, role, enabled ? "1" : "0", user});
+211:   const auto before = "name=" + CsvCell(Value(target, "name")) + ";role=" + Value(target, "role") +
+212:                       ";enabled=" + Value(target, "enabled");
+213:   const auto after =
+214:       "name=" + CsvCell(name) + ";role=" + role + ";enabled=" + (enabled ? "1" : "0");
+215:   Log("", user, "user", user, "edit_user", before, after, request);
+216:   EndRequest(request, user);
+217:   transaction.Commit();
+218: }
+219: 
+220: void Service::SetEnabled(const std::string& user, bool enabled, const std::string& request) {
+221:   Transaction transaction(database_);
+222:   Require("admin");
+223:   BeginRequest(request);
+224:   const auto target = database_.One("SELECT * FROM users WHERE id=?", {user});
+225:   Ensure(user != user_id_, "不能停用当前管理员");
+226:   database_.Execute("UPDATE users SET enabled=? WHERE id=?", {enabled ? "1" : "0", user});
+227:   Log("", user, "user", user, "set_enabled", Value(target, "enabled"), enabled ? "1" : "0",
+228:       request);
+229:   EndRequest(request, user);
+230:   transaction.Commit();
+231: }
+232: 
+233: Rows Service::Users(const std::string& keyword) {
+234:   Require("admin");
+235:   return database_.Query(
+236:       "SELECT id,username,name,role,enabled FROM users "
+237:       "WHERE instr(username,?)>0 OR instr(name,?)>0 ORDER BY id",
+238:       {keyword, keyword});
+239: }
+240: 
+241: std::string Service::CreateEvent(const std::string& name, const std::string& category,
+242:                                  const std::string& description, const std::string& request) {
+243:   Transaction transaction(database_);
+244:   Require("organizer");
+245:   BeginRequest(request);
+246:   Ensure(!name.empty(), "活动名称必填");
+247:   database_.Execute("INSERT INTO events(owner_id,name,category,description) VALUES(?,?,?,?)",
+248:                     {user_id_, name, category, description});
+249:   const auto id = database_.LastId();
+250:   Log(id, "", "event", id, "create_event", "", "draft", request);
+251:   EndRequest(request, id);
+252:   transaction.Commit();
+253:   return id;
+254: }
+255: 
+256: std::vector<DraftSession> Service::EventConfiguration(const std::string& event) {
+257:   const auto state = Value(Own(event), "status");
+258:   Ensure(state == "draft" || state == "published", "活动已取消，不能编辑");
+259:   std::vector<DraftSession> output;
+260:   for (const auto& row :
+261:        database_.Query("SELECT * FROM sessions WHERE event_id=? ORDER BY id", {event})) {
+262:     DraftSession session;
+263:     session.id = Value(row, "id");
+264:     session.cancelled = Value(row, "cancelled") == "1";
+265:     session.deadline_locked =
+266:         clock_() >= Number(row, "deadline") ||
+267:         !database_
+268:              .Query("SELECT id FROM registrations WHERE session_id=? AND status='pending'",
+269:                     {session.id})
+270:              .empty();
+271:     session.details = {Value(row, "name"),      Value(row, "location"),
+272:                        Number(row, "deadline"), Number(row, "start"),
+273:                        Number(row, "end"),      static_cast<int>(Number(row, "capacity"))};
+274:     for (const auto& ticket :
+275:          database_.Query("SELECT * FROM tickets WHERE session_id=? ORDER BY id", {session.id})) {
+276:       DraftTicket input;
+277:       input.id = Value(ticket, "id");
+278:       input.name = Value(ticket, "name");
+279:       input.cancelled = Value(ticket, "cancelled") == "1";
+280:       input.price_locked =
+281:           !database_.Query("SELECT id FROM registrations WHERE ticket_id=?", {input.id}).empty();
+282:       input.seats_locked =
+283:           !database_
+284:                .Query("SELECT id FROM registrations WHERE ticket_id=? AND seat_id IS NOT NULL",
+285:                       {input.id})
+286:                .empty();
+287:       input.price_cents = static_cast<int>(Number(ticket, "price"));
+288:       input.capacity = static_cast<int>(Number(ticket, "capacity"));
+289:       for (const auto& seat : database_.Query(
+290:                "SELECT label FROM seats WHERE ticket_id=? ORDER BY label", {input.id})) {
+291:         input.seats.push_back(Value(seat, "label"));
+292:       }
+293:       session.tickets.push_back(input);
+294:     }
+295:     output.push_back(session);
+296:   }
+297:   return output;
+298: }
+299: 
+300: std::vector<DraftSession> Service::DraftSessions(const std::string& event) {
+301:   Ensure(Value(Own(event), "status") == "draft", "只能读取本人草稿配置");
+302:   return EventConfiguration(event);
+303: }
+304: 
+305: std::string Service::SaveDraft(const std::string& event, const std::string& name,
+306:                                const std::string& category, const std::string& description,
+307:                                const std::vector<DraftSession>& sessions, bool submit,
+308:                                const std::string& request) {
+309:   Transaction transaction(database_);
+310:   Require("organizer");
+311:   BeginRequest(request);
+312:   Ensure(!name.empty(), "活动名称必填");
+313:   std::string id = event;
+314:   if (id.empty()) {
+315:     database_.Execute("INSERT INTO events(owner_id,name,category,description) VALUES(?,?,?,?)",
+316:                       {user_id_, name, category, description});
+317:     id = database_.LastId();
+318:   } else {
+319:     Ensure(Value(Own(id), "status") == "draft", "只能编辑草稿，已发布活动请提交修改审核");
+320:     Ensure(database_.Query("SELECT id FROM reviews WHERE event_id=? AND status='pending'", {id})
+321:                .empty(),
+322:            "审核期间不能编辑，请先撤回申请");
+323:     Ensure(database_.Query("SELECT id FROM registrations WHERE event_id=?", {id}).empty(),
+324:            "草稿存在报名记录，不能覆盖");
+325:     Ensure(database_
+326:                .Query("SELECT a.session_id FROM assignments a JOIN sessions s ON s.id=a.session_id "
+327:                       "WHERE s.event_id=?",
+328:                       {id})
+329:                .empty(),
+330:            "草稿存在检票分配，不能覆盖");
+331:     database_.Execute("UPDATE events SET name=?,category=?,description=? WHERE id=?",
+332:                       {name, category, description, id});
+333:   }
+334:   std::set<std::string> keep_sessions;
+335:   std::set<std::string> keep_tickets;
+336:   for (const auto& session : sessions) {
+337:     Ensure(session.details.capacity > 0, "场次容量必须为正整数");
+338:     if (!session.id.empty()) {
+339:       Ensure(
+340:           Value(Session(session.id), "event_id") == id && keep_sessions.insert(session.id).second,
+341:           "场次不属于草稿或重复出现");
+342:     }
+343:     std::set<std::string> seat_labels;
+344:     for (const auto& ticket : session.tickets) {
+345:       Ensure(ticket.price_cents >= 0 && ticket.capacity > 0, "票价不能为负，票种容量必须为正整数");
+346:       for (const auto& seat : ticket.seats) {
+347:         Ensure(!seat.empty() && seat_labels.insert(seat).second,
+348:                "同一场次的座位编号为空或重复，请调整票种座位范围");
+349:       }
+350:       if (!ticket.id.empty()) {
+351:         Ensure(!session.id.empty() && Value(Ticket(ticket.id), "session_id") == session.id &&
+352:                    keep_tickets.insert(ticket.id).second,
+353:                "票种不属于原场次或重复出现");
+354:       }
+355:     }
+356:   }
+357:   // Clear seat ranges first so swapping two draft ticket ranges remains atomic.
+358:   database_.Execute(
+359:       "DELETE FROM seats WHERE session_id IN(SELECT id FROM sessions WHERE event_id=?)", {id});
+360:   for (const auto& row : database_.Query(
+361:            "SELECT t.id FROM tickets t JOIN sessions s ON s.id=t.session_id WHERE s.event_id=?",
+362:            {id})) {
+363:     if (!keep_tickets.count(Value(row, "id"))) {
+364:       database_.Execute("DELETE FROM tickets WHERE id=?", {Value(row, "id")});
+365:       Log(id, "", "ticket", Value(row, "id"), "delete_draft_child", "draft", "deleted", request);
+366:     }
+367:   }
+368:   for (const auto& row : database_.Query("SELECT id FROM sessions WHERE event_id=?", {id})) {
+369:     if (!keep_sessions.count(Value(row, "id"))) {
+370:       database_.Execute("DELETE FROM sessions WHERE id=?", {Value(row, "id")});
+371:       Log(id, "", "session", Value(row, "id"), "delete_draft_child", "draft", "deleted", request);
+372:     }
+373:   }
+374:   for (const auto& session : sessions) {
+375:     const auto& value = session.details;
+376:     std::string session_id = session.id;
+377:     const Params fields{value.name,
+378:                         value.location,
+379:                         std::to_string(value.deadline),
+380:                         std::to_string(value.start),
+381:                         std::to_string(value.end),
+382:                         std::to_string(value.capacity)};
+383:     if (session_id.empty()) {
+384:       auto parameters = fields;
+385:       parameters.push_back(id);
+386:       database_.Execute(
+387:           "INSERT INTO sessions(name,location,deadline,start,end,capacity,event_id) "
+388:           "VALUES(?,?,?,?,?,?,?)",
+389:           parameters);
+390:       session_id = database_.LastId();
+391:     } else {
+392:       auto parameters = fields;
+393:       parameters.push_back(session_id);
+394:       database_.Execute(
+395:           "UPDATE sessions SET name=?,location=?,deadline=?,start=?,end=?,capacity=? WHERE id=?",
+396:           parameters);
+397:     }
+398:     Log(id, "", "session", session_id, session.id.empty() ? "create_session" : "edit_session",
+399:         session.id.empty() ? "" : "draft", "draft", request);
+400:     for (const auto& ticket : session.tickets) {
+401:       std::string ticket_id = ticket.id;
+402:       const Params values{ticket.name, std::to_string(ticket.price_cents),
+403:                           std::to_string(ticket.capacity)};
+404:       if (ticket_id.empty()) {
+405:         auto parameters = values;
+406:         parameters.push_back(session_id);
+407:         database_.Execute("INSERT INTO tickets(name,price,capacity,session_id) VALUES(?,?,?,?)",
+408:                           parameters);
+409:         ticket_id = database_.LastId();
+410:       } else {
+411:         auto parameters = values;
+412:         parameters.push_back(ticket_id);
+413:         database_.Execute("UPDATE tickets SET name=?,price=?,capacity=? WHERE id=?", parameters);
+414:       }
+415:       for (const auto& seat : ticket.seats) {
+416:         Ensure(!seat.empty(), "座位编号不能为空");
+417:         database_.Execute("INSERT INTO seats(session_id,ticket_id,label) VALUES(?,?,?)",
+418:                           {session_id, ticket_id, seat});
+419:       }
+420:       Log(id, "", "ticket", ticket_id, ticket.id.empty() ? "create_ticket" : "edit_ticket",
+421:           ticket.id.empty() ? "" : "draft", "draft", request);
+422:     }
+423:   }
+424:   Log(id, "", "event", id, event.empty() ? "create_event" : "edit_draft",
+425:       event.empty() ? "" : "draft", "draft", request);
+426:   if (submit) {
+427:     Validate(id);
+428:     for (const auto& session : sessions) {
+429:       Ensure(clock_() < session.details.deadline, "报名截止时间已到，请修改后再提交");
+430:     }
+431:     const auto review = NewReview(id, "publish", "event", id);
+432:     Log(id, "", "review", review, "submit_review", "", "pending", request);
+433:   }
+434:   EndRequest(request, id);
+435:   transaction.Commit();
+436:   return id;
+437: }
+438: 
+439: void Service::EditDraft(const std::string& event, const std::string& name,
+440:                         const std::string& category, const std::string& description,
+441:                         const std::string& request) {
+442:   Transaction transaction(database_);
+443:   const auto row = Own(event);
+444:   BeginRequest(request);
+445:   Ensure(Value(row, "status") == "draft", "仅可直接编辑草稿");
+446:   Ensure(database_.Query("SELECT id FROM reviews WHERE event_id=? AND status='pending'", {event})
+447:              .empty(),
+448:          "审核期间不能编辑");
+449:   Ensure(!name.empty(), "活动名称必填");
+450:   database_.Execute("UPDATE events SET name=?,category=?,description=? WHERE id=?",
+451:                     {name, category, description, event});
+452:   Log(event, "", "event", event, "edit_draft", Value(row, "name"), name, request);
+453:   EndRequest(request, event);
+454:   transaction.Commit();
+455: }
+456: 
+457: void Service::DeleteDraft(const std::string& event, const std::string& request) {
+458:   Transaction transaction(database_);
+459:   const auto row = Own(event);
+460:   BeginRequest(request);
+461:   Ensure(Value(row, "status") == "draft", "仅草稿可删除");
+462:   Ensure(database_.Query("SELECT id FROM reviews WHERE event_id=?", {event}).empty(),
+463:          "有审核历史的草稿保留以供追溯");
+464:   database_.Execute(
+465:       "DELETE FROM seats WHERE session_id IN "
+466:       "(SELECT id FROM sessions WHERE event_id=?)",
+467:       {event});
+468:   database_.Execute("DELETE FROM events WHERE id=?", {event});
+469:   Log(event, "", "event", event, "delete_draft", "draft", "deleted", request);
+470:   EndRequest(request, event);
+471:   transaction.Commit();
+472: }
+473: 
+474: std::string Service::AddSession(const std::string& event, const SessionInput& input,
+475:                                 const std::string& request) {
+476:   Transaction transaction(database_);
+477:   const auto row = Own(event);
+478:   BeginRequest(request);
+479:   Ensure(Value(row, "status") == "draft", "只能给草稿添加场次");
+480:   Ensure(database_.Query("SELECT id FROM reviews WHERE event_id=? AND status='pending'", {event})
+481:              .empty(),
+482:          "审核期间不能编辑");
+483:   ValidateSession(input);
+484:   database_.Execute(
+485:       "INSERT INTO sessions(event_id,name,location,deadline,start,end,capacity) "
+486:       "VALUES(?,?,?,?,?,?,?)",
+487:       {event, input.name, input.location, std::to_string(input.deadline),
+488:        std::to_string(input.start), std::to_string(input.end), std::to_string(input.capacity)});
+489:   const auto id = database_.LastId();
+490:   Log(event, "", "session", id, "create_session", "", input.name, request);
+491:   EndRequest(request, id);
+492:   transaction.Commit();
+493:   return id;
+494: }
+495: 
+496: std::string Service::AddTicket(const std::string& session, const std::string& name, int price_cents,
+497:                                int capacity, const Params& seats, const std::string& request) {
+498:   Transaction transaction(database_);
+499:   const auto parent = Session(session);
+500:   const auto event = Value(parent, "event_id");
+501:   Ensure(Value(Own(event), "status") == "draft", "只能给草稿添加票种");
+502:   BeginRequest(request);
+503:   Ensure(database_.Query("SELECT id FROM reviews WHERE event_id=? AND status='pending'", {event})
+504:              .empty(),
+505:          "审核期间不能编辑");
+506:   Ensure(!name.empty() && price_cents >= 0 && capacity > 0, "票种名称、价格或容量无效");
+507:   Ensure(seats.size() == static_cast<std::size_t>(capacity), "座位数必须等于容量");
+508:   database_.Execute("INSERT INTO tickets(session_id,name,price,capacity) VALUES(?,?,?,?)",
+509:                     {session, name, std::to_string(price_cents), std::to_string(capacity)});
+510:   const auto id = database_.LastId();
+511:   for (const auto& seat : seats) {
+512:     Ensure(!seat.empty(), "座位编号不能为空");
+513:     Ensure(database_.Query("SELECT id FROM seats WHERE session_id=? AND label=?", {session, seat})
+514:                .empty(),
+515:            "同一场次的座位编号重复，请调整票种座位范围");
+516:     database_.Execute("INSERT INTO seats(session_id,ticket_id,label) VALUES(?,?,?)",
+517:                       {session, id, seat});
+518:   }
+519:   Log(event, "", "ticket", id, "create_ticket", "", name, request);
+520:   EndRequest(request, id);
+521:   transaction.Commit();
+522:   return id;
+523: }
+524: 
+525: void Service::EditSessionDraft(const std::string& session, const SessionInput& input,
+526:                                const std::string& request) {
+527:   Transaction transaction(database_);
+528:   const auto original = Session(session);
+529:   const auto event = Value(original, "event_id");
+530:   Ensure(Value(Own(event), "status") == "draft", "只能直接编辑草稿场次");
+531:   BeginRequest(request);
+532:   Ensure(database_.Query("SELECT id FROM reviews WHERE event_id=? AND status='pending'", {event})
+533:              .empty(),
+534:          "审核期间不能编辑");
+535:   ValidateSession(input);
+536:   database_.Execute(
+537:       "UPDATE sessions SET name=?,location=?,deadline=?,start=?,end=?,capacity=? WHERE id=?",
+538:       {input.name, input.location, std::to_string(input.deadline), std::to_string(input.start),
+539:        std::to_string(input.end), std::to_string(input.capacity), session});
+540:   Log(event, "", "session", session, "edit_session", Value(original, "name"), input.name, request);
+541:   EndRequest(request, session);
+542:   transaction.Commit();
+543: }
+544: 
+545: void Service::EditTicketDraft(const std::string& ticket, const std::string& name, int price_cents,
+546:                               const Params& seats, const std::string& request) {
+547:   Transaction transaction(database_);
+548:   const auto original = Ticket(ticket);
+549:   const auto event = Value(original, "event_id");
+550:   Ensure(Value(Own(event), "status") == "draft", "只能直接编辑草稿票种");
+551:   BeginRequest(request);
+552:   Ensure(database_.Query("SELECT id FROM reviews WHERE event_id=? AND status='pending'", {event})
+553:              .empty(),
+554:          "审核期间不能编辑");
+555:   Ensure(!name.empty() && price_cents >= 0 && !seats.empty(), "票种信息无效");
+556:   database_.Execute("DELETE FROM seats WHERE ticket_id=?", {ticket});
+557:   database_.Execute("UPDATE tickets SET name=?,price=?,capacity=? WHERE id=?",
+558:                     {name, std::to_string(price_cents), std::to_string(seats.size()), ticket});
+559:   for (const auto& seat : seats) {
+560:     Ensure(!seat.empty(), "座位编号必填");
+561:     Ensure(database_
+562:                .Query("SELECT id FROM seats WHERE session_id=? AND label=?",
+563:                       {Value(original, "session_id"), seat})
+564:                .empty(),
+565:            "同一场次的座位编号重复，请调整票种座位范围");
+566:     database_.Execute("INSERT INTO seats(session_id,ticket_id,label) VALUES(?,?,?)",
+567:                       {Value(original, "session_id"), ticket, seat});
+568:   }
+569:   Log(event, "", "ticket", ticket, "edit_ticket", Value(original, "name"), name, request);
+570:   EndRequest(request, ticket);
+571:   transaction.Commit();
+572: }
+573: 
+574: void Service::DeleteDraftChild(const std::string& scope, const std::string& target,
+575:                                const std::string& request) {
+576:   Transaction transaction(database_);
+577:   Ensure(scope == "session" || scope == "ticket", "对象类型无效");
+578:   const auto original = scope == "session" ? Session(target) : Ticket(target);
+579:   const auto event = Value(original, "event_id");
+580:   Ensure(Value(Own(event), "status") == "draft", "只能删除草稿对象");
+581:   BeginRequest(request);
+582:   Ensure(database_.Query("SELECT id FROM reviews WHERE event_id=? AND status='pending'", {event})
+583:              .empty(),
+584:          "审核期间不能编辑");
+585:   if (scope == "session") {
+586:     database_.Execute("DELETE FROM seats WHERE session_id=?", {target});
+587:     database_.Execute("DELETE FROM sessions WHERE id=?", {target});
+588:   } else {
+589:     database_.Execute("DELETE FROM tickets WHERE id=?", {target});
+590:   }
+591:   Log(event, "", scope, target, "delete_draft_child", Value(original, "name"), "deleted", request);
+592:   EndRequest(request, target);
+593:   transaction.Commit();
+594: }
+595: 
+596: std::string Service::ReviewDetails(const std::string& review) {
+597:   const auto visible = Reviews();
+598:   Ensure(std::any_of(visible.begin(), visible.end(),
+599:                      [&](const Row& row) { return Value(row, "id") == review; }),
+600:          "无审核查看权限");
+601:   const auto row = database_.One("SELECT * FROM reviews WHERE id=?", {review});
+602:   std::ostringstream output;
+603:   output << "申请类型: " << Value(row, "kind") << " / " << Value(row, "scope") << " / 目标 "
+604:          << Value(row, "target_id") << "\n\n当前内容（原发布内容）\n"
+605:          << Snapshot(Value(row, "event_id")) << "\n候选活动内容\n";
+606:   for (const auto& proposal :
+607:        database_.Query("SELECT * FROM proposals WHERE review_id=?", {review})) {
+608:     for (const auto& field : proposal) {
+609:       output << field.first << " = " << field.second << '\n';
+610:     }
+611:   }
+612:   output << "\n候选场次内容（时间为Unix秒）\n";
+613:   for (const auto& proposal :
+614:        database_.Query("SELECT * FROM session_proposals WHERE review_id=?", {review})) {
+615:     for (const auto& field : proposal) {
+616:       output << field.first << " = " << field.second << '\n';
+617:     }
+618:   }
+619:   output << "\n候选票种内容（价格单位为分）\n";
+620:   for (const auto& proposal :
+621:        database_.Query("SELECT * FROM ticket_proposals WHERE review_id=?", {review})) {
+622:     for (const auto& field : proposal) {
+623:       output << field.first << " = " << field.second << '\n';
+624:     }
+625:   }
+626:   output << "\n候选场次名称与新增场次\n";
+627:   for (const auto& change :
+628:        database_.Query("SELECT * FROM session_name_proposals WHERE review_id=?", {review})) {
+629:     for (const auto& field : change) {
+630:       output << field.first << " = " << field.second << '\n';
+631:     }
+632:   }
+633:   for (const auto& change : database_.Query(
+634:            "SELECT * FROM new_session_proposals WHERE review_id=? ORDER BY id", {review})) {
+635:     output << "NEW SESSION\n";
+636:     for (const auto& field : change) {
+637:       output << field.first << " = " << field.second << '\n';
+638:     }
+639:     for (const auto& ticket :
+640:          database_.Query("SELECT * FROM new_session_tickets WHERE proposal_id=? ORDER BY id",
+641:                          {Value(change, "id")})) {
+642:       output << "NEW TICKET\n";
+643:       for (const auto& field : ticket) {
+644:         output << field.first << " = " << field.second << '\n';
+645:       }
+646:     }
+647:   }
+648:   return output.str();
+649: }
+650: 
+651: void Service::Validate(const std::string& event) {
+652:   const auto row = Event(event);
+653:   Ensure(!Value(row, "name").empty() && !Value(row, "category").empty() &&
+654:              !Value(row, "description").empty(),
+655:          "活动必填信息不完整");
+656:   const auto sessions = database_.Query("SELECT * FROM sessions WHERE event_id=?", {event});
+657:   Ensure(!sessions.empty(), "至少需要一个场次");
+658:   for (const auto& session : sessions) {
+659:     const auto id = Value(session, "id");
+660:     Ensure(!Value(session, "name").empty() && !Value(session, "location").empty(),
+661:            "场次名称和地点必填");
+662:     Ensure(Number(session, "deadline") <= Number(session, "start") &&
+663:                Number(session, "start") < Number(session, "end"),
+664:            "场次时间不合法");
+665:     auto tickets = database_.Query("SELECT * FROM tickets WHERE session_id=?", {id});
+666:     Ensure(!tickets.empty(), "每场次至少一个票种");
+667:     std::int64_t total = 0;
+668:     for (const auto& ticket : tickets) {
+669:       Ensure(!Value(ticket, "name").empty(), "票种名称必填");
+670:       total += Number(ticket, "capacity");
+671:       Ensure(database_.Scalar("SELECT count(*) FROM seats WHERE ticket_id=?",
+672:                               {Value(ticket, "id")}) == Value(ticket, "capacity"),
+673:              "座位数量不符");
+674:     }
+675:     Ensure(total <= Number(session, "capacity"), "票种容量总和超过场次容量");
+676:   }
+677:   database_.CheckIntegrity();
+678: }
+679: 
+680: std::string Service::NewReview(const std::string& event, const std::string& kind,
+681:                                const std::string& scope, const std::string& target) {
+682:   const auto pending =
+683:       database_.Query("SELECT id,kind FROM reviews WHERE event_id=? AND status='pending'", {event});
+684:   if (!pending.empty()) {
+685:     const Row kinds{{"publish", "发布"}, {"edit", "修改"}, {"cancel", "取消"}};
+686:     throw Error("此活动已有待审核的" + Value(kinds, Value(pending.front(), "kind")) +
+687:                 "申请（编号 " + Value(pending.front(), "id") +
+688:                 "），请到“我的申请”撤回后重新提交，或等待管理员审核");
+689:   }
+690:   database_.Execute(
+691:       "INSERT INTO reviews(event_id,kind,scope,target_id,applicant,created) "
+692:       "VALUES(?,?,?,?,?,?)",
+693:       {event, kind, scope, target, user_id_, std::to_string(clock_())});
+694:   return database_.LastId();
+695: }
+696: 
+697: std::string Service::Submit(const std::string& event, const std::string& request) {
+698:   Transaction transaction(database_);
+699:   Ensure(Value(Own(event), "status") == "draft", "只能提交草稿");
+700:   BeginRequest(request);
+701:   Validate(event);
+702:   for (const auto& session : database_.Query("SELECT * FROM sessions WHERE event_id=?", {event})) {
+703:     Ensure(clock_() < Number(session, "deadline"), "提交时必须尚未截止");
+704:   }
+705:   const auto id = NewReview(event, "publish", "event", event);
+706:   Log(event, "", "review", id, "submit_review", "", "pending", request);
+707:   EndRequest(request, id);
+708:   transaction.Commit();
+709:   return id;
+710: }
+711: 
+712: std::string Service::ProposeEdit(const std::string& event, const std::string& name,
+713:                                  const std::string& category, const std::string& description,
+714:                                  const std::string& request) {
+715:   Transaction transaction(database_);
+716:   Ensure(Value(Own(event), "status") == "published", "只能申请修改已发布活动");
+717:   BeginRequest(request);
+718:   Ensure(!name.empty() && !category.empty() && !description.empty(), "必填信息不完整");
+719:   const auto id = NewReview(event, "edit", "event", event);
+720:   database_.Execute("INSERT INTO proposals VALUES(?,?,?,?)", {id, name, category, description});
+721:   Log(event, "", "review", id, "propose_edit", "", "pending", request);
+722:   EndRequest(request, id);
+723:   transaction.Commit();
+724:   return id;
+725: }
+726: 
+727: std::string Service::ProposeCompleteEdit(const std::string& event, const std::string& name,
+728:                                          const std::string& category,
+729:                                          const std::string& description,
+730:                                          const std::vector<DraftSession>& sessions,
+731:                                          const std::string& request) {
+732:   Transaction transaction(database_);
+733:   Ensure(Value(Own(event), "status") == "published", "只能修改已发布活动");
+734:   BeginRequest(request);
+735:   Ensure(!name.empty() && !category.empty() && !description.empty(), "活动基本信息必填");
+736:   const auto review = NewReview(event, "edit", "event", event);
+737:   database_.Execute("INSERT INTO proposals VALUES(?,?,?,?)", {review, name, category, description});
+738:   const auto originals = EventConfiguration(event);
+739:   std::set<std::string> included;
+740:   for (const auto& session : sessions) {
+741:     ValidateSession(session.details);
+742:     Ensure(!session.tickets.empty(), "每个场次至少一个票种");
+743:     std::int64_t total = 0;
+744:     std::set<std::string> labels;
+745:     for (const auto& ticket : session.tickets) {
+746:       Ensure(!ticket.name.empty() && ticket.price_cents >= 0 && ticket.capacity > 0,
+747:              "票种名称、价格或容量无效");
+748:       Ensure(ticket.seats.size() == static_cast<std::size_t>(ticket.capacity),
+749:              "票种座位数量必须等于容量");
+750:       total += ticket.capacity;
+751:       for (const auto& seat : ticket.seats) {
+752:         Ensure(!seat.empty() && seat.find('\n') == std::string::npos && labels.insert(seat).second,
+753:                "同一场次座位编号为空或重复，请调整票种座位范围");
+754:       }
+755:     }
+756:     Ensure(total <= session.details.capacity, "票种容量总和超过场次容量");
+757:     const DraftSession* original = nullptr;
+758:     if (!session.id.empty()) {
+759:       for (const auto& item : originals) {
+760:         if (item.id == session.id) {
+761:           original = &item;
+762:         }
+763:       }
+764:       Ensure(original && included.insert(session.id).second, "场次不属于此活动或重复出现");
+765:       const auto& before = original->details;
+766:       const auto& after = session.details;
+767:       const bool changed = before.name != after.name || before.location != after.location ||
+768:                            before.deadline != after.deadline || before.start != after.start ||
+769:                            before.end != after.end || before.capacity != after.capacity;
+770:       if (changed) {
+771:         Ensure(!original->cancelled, "已取消场次不能修改");
+772:         if (before.deadline != after.deadline) {
+773:           Ensure(!original->deadline_locked, "原截止已到或存在待付款报名，不能修改截止时间");
+774:         }
+775:         database_.Execute("INSERT INTO session_proposals VALUES(?,?,?,?,?,?,?)",
+776:                           {review, session.id, after.location, std::to_string(after.deadline),
+777:                            std::to_string(after.start), std::to_string(after.end),
+778:                            std::to_string(after.capacity)});
+779:         database_.Execute("INSERT INTO session_name_proposals VALUES(?,?,?)",
+780:                           {review, session.id, after.name});
+781:       }
+782:     }
+783:     std::string new_session;
+784:     if (!original) {
+785:       Ensure(clock_() < session.details.deadline, "新增场次必须尚未截止");
+786:       const auto& input = session.details;
+787:       database_.Execute(
+788:           "INSERT INTO new_session_proposals(review_id,name,location,deadline,start,end,capacity) "
+789:           "VALUES(?,?,?,?,?,?,?)",
+790:           {review, input.name, input.location, std::to_string(input.deadline),
+791:            std::to_string(input.start), std::to_string(input.end), std::to_string(input.capacity)});
+792:       new_session = database_.LastId();
+793:     }
+794:     std::set<std::string> included_tickets;
+795:     for (const auto& ticket : session.tickets) {
+796:       std::string seat_text;
+797:       for (const auto& seat : ticket.seats) {
+798:         seat_text += seat + "\n";
+799:       }
+800:       const DraftTicket* previous = nullptr;
+801:       if (!ticket.id.empty()) {
+802:         Ensure(original, "新增场次不能引用原场次票种");
+803:         for (const auto& item : original->tickets) {
+804:           if (item.id == ticket.id) {
+805:             previous = &item;
+806:           }
+807:         }
+808:         Ensure(previous && included_tickets.insert(ticket.id).second, "票种不属于原场次或重复出现");
+809:       }
+810:       if (!original) {
+811:         database_.Execute(
+812:             "INSERT INTO new_session_tickets(proposal_id,name,price,capacity,labels) "
+813:             "VALUES(?,?,?,?,?)",
+814:             {new_session, ticket.name, std::to_string(ticket.price_cents),
+815:              std::to_string(ticket.capacity), seat_text});
+816:         continue;
+817:       }
+818:       if (previous && previous->name == ticket.name &&
+819:           previous->price_cents == ticket.price_cents && previous->capacity == ticket.capacity &&
+820:           std::set<std::string>(previous->seats.begin(), previous->seats.end()) ==
+821:               std::set<std::string>(ticket.seats.begin(), ticket.seats.end())) {
+822:         continue;
+823:       }
+824:       Ensure(!original->cancelled && (!previous || !previous->cancelled),
+825:              "已取消场次或票种不能修改");
+826:       database_.Execute(
+827:           "INSERT INTO ticket_proposals(review_id,ticket_id,session_id,name,price,labels) "
+828:           "VALUES(?,nullif(?,''),?,?,?,?)",
+829:           {review, ticket.id, session.id, ticket.name, std::to_string(ticket.price_cents),
+830:            seat_text});
+831:     }
+832:     if (original) {
+833:       Ensure(included_tickets.size() == original->tickets.size(),
+834:              "不能直接删除已发布票种，请另行提交取消申请");
+835:     }
+836:   }
+837:   Ensure(included.size() == originals.size(), "不能直接删除已发布场次，请另行提交取消申请");
+838:   // Validate the entire candidate against current registrations and assignments
+839:   // without making any candidate content visible before administrator approval.
+840:   database_.Execute("SAVEPOINT validate_edit_candidate");
+841:   ApplyEventEdit(review, event, request);
+842:   database_.Execute("ROLLBACK TO validate_edit_candidate");
+843:   database_.Execute("RELEASE validate_edit_candidate");
+844:   Log(event, "", "review", review, "propose_complete_edit", "", "pending", request);
+845:   EndRequest(request, review);
+846:   transaction.Commit();
+847:   return review;
+848: }
+849: 
+850: void Service::ProposeSession(const std::string& review, const std::string& session,
+851:                              const SessionInput& input, const std::string& request) {
+852:   Transaction transaction(database_);
+853:   const auto row = database_.One("SELECT * FROM reviews WHERE id=?", {review});
+854:   Own(Value(row, "event_id"));
+855:   BeginRequest(request);
+856:   Ensure(Value(row, "status") == "pending" && Value(row, "kind") == "edit", "申请状态无效");
+857:   const auto current = Session(session);
+858:   Ensure(Value(current, "event_id") == Value(row, "event_id"), "场次不属于活动");
+859:   ValidateSession(input);
+860:   if (Number(current, "deadline") != input.deadline) {
+861:     Ensure(clock_() < Number(current, "deadline"), "原截止已到，不能修改截止");
+862:     Ensure(database_
+863:                .Query("SELECT id FROM registrations WHERE session_id=? AND status='pending'",
+864:                       {session})
+865:                .empty(),
+866:            "既有付款期限调整规则待确认，暂不支持此时修改截止");
+867:   }
+868:   database_.Execute(
+869:       "INSERT OR REPLACE INTO session_proposals VALUES(?,?,?,?,?,?,?)",
+870:       {review, session, input.location, std::to_string(input.deadline), std::to_string(input.start),
+871:        std::to_string(input.end), std::to_string(input.capacity)});
+872:   Log(Value(row, "event_id"), "", "review", review, "propose_session", "", session, request);
+873:   EndRequest(request, review);
+874:   transaction.Commit();
+875: }
+876: 
+877: void Service::ProposeTicket(const std::string& review, const std::string& session,
+878:                             const std::string& ticket, const std::string& name, int price_cents,
+879:                             const Params& seats, const std::string& request) {
+880:   Transaction transaction(database_);
+881:   const auto row = database_.One("SELECT * FROM reviews WHERE id=?", {review});
+882:   Own(Value(row, "event_id"));
+883:   BeginRequest(request);
+884:   Ensure(Value(row, "status") == "pending" && Value(row, "kind") == "edit", "必须是待审修改申请");
+885:   Ensure(Value(Session(session), "event_id") == Value(row, "event_id"), "场次不属于此活动");
+886:   Ensure(!name.empty() && price_cents >= 0 && !seats.empty(), "票种信息不完整");
+887:   if (!ticket.empty()) {
+888:     Ensure(Value(Ticket(ticket), "session_id") == session, "票种不属于场次");
+889:   }
+890:   std::string labels;
+891:   std::set<std::string> unique;
+892:   for (const auto& seat : seats) {
+893:     Ensure(!seat.empty() && seat.find('\n') == std::string::npos && unique.insert(seat).second,
+894:            "座位编号为空、重复或含换行");
+895:     labels += seat + "\n";
+896:   }
+897:   if (!ticket.empty()) {
+898:     database_.Execute("DELETE FROM ticket_proposals WHERE review_id=? AND ticket_id=?",
+899:                       {review, ticket});
+900:   }
+901:   database_.Execute(
+902:       "INSERT INTO ticket_proposals(review_id,ticket_id,session_id,name,price,labels) "
+903:       "VALUES(?,nullif(?,''),?,?,?,?)",
+904:       {review, ticket, session, name, std::to_string(price_cents), labels});
+905:   Log(Value(row, "event_id"), "", "review", review, "propose_ticket", ticket, name, request);
+906:   EndRequest(request, review);
+907:   transaction.Commit();
+908: }
+909: 
+910: std::string Service::RequestCancellation(const std::string& event, const std::string& scope,
+911:                                          const std::string& target, const std::string& request) {
+912:   Transaction transaction(database_);
+913:   Ensure(Value(Own(event), "status") == "published", "活动尚未发布或已取消");
+914:   BeginRequest(request);
+915:   Ensure(scope == "event" || scope == "session" || scope == "ticket", "取消范围无效");
+916:   if (scope == "event") {
+917:     Ensure(target == event, "活动编号不匹配");
+918:     Ensure(!database_
+919:                 .Query("SELECT id FROM sessions WHERE event_id=? AND end>? AND cancelled=0",
+920:                        {event, std::to_string(clock_())})
+921:                 .empty(),
+922:            "没有未结束场次");
+923:   } else {
+924:     const auto child = scope == "session" ? Session(target) : Ticket(target);
+925:     Ensure(Value(child, "event_id") == event && clock_() < Number(child, "end"),
+926:            "对象不属于活动或已结束");
+927:     Ensure(Value(child, "cancelled") == "0", "对象已取消");
+928:   }
+929:   const auto id = NewReview(event, "cancel", scope, target);
+930:   Log(event, "", "review", id, "request_cancel", "", "pending", request);
+931:   EndRequest(request, id);
+932:   transaction.Commit();
+933:   return id;
+934: }
+935: 
+936: void Service::Withdraw(const std::string& review, const std::string& request) {
+937:   Transaction transaction(database_);
+938:   const auto row = database_.One("SELECT * FROM reviews WHERE id=?", {review});
+939:   Own(Value(row, "event_id"));
+940:   BeginRequest(request);
+941:   Ensure(Value(row, "status") == "pending", "申请已处理或已撤回，不能重复撤回");
+942:   database_.Execute("UPDATE reviews SET status='withdrawn' WHERE id=?", {review});
+943:   Log(Value(row, "event_id"), "", "review", review, "withdraw", "pending", "withdrawn", request);
+944:   EndRequest(request, review);
+945:   transaction.Commit();
+946: }
+947: 
+948: std::string Service::Snapshot(const std::string& event) {
+949:   std::ostringstream output;
+950:   const auto row = Event(event);
+951:   for (const auto& item : row) {
+952:     output << item.first << '=' << CsvCell(item.second) << '\n';
+953:   }
+954:   for (const auto& session :
+955:        database_.Query("SELECT * FROM sessions WHERE event_id=? ORDER BY id", {event})) {
+956:     output << "SESSION\n";
+957:     for (const auto& item : session) {
+958:       output << item.first << '=' << CsvCell(item.second) << '\n';
+959:     }
+960:     for (const auto& ticket : database_.Query(
+961:              "SELECT * FROM tickets WHERE session_id=? ORDER BY id", {Value(session, "id")})) {
+962:       output << "TICKET\n";
+963:       for (const auto& item : ticket) {
+964:         output << item.first << '=' << CsvCell(item.second) << '\n';
+965:       }
+966:       for (const auto& seat : database_.Query(
+967:                "SELECT label FROM seats WHERE ticket_id=? ORDER BY label", {Value(ticket, "id")})) {
+968:         output << "seat=" << CsvCell(Value(seat, "label")) << '\n';
+969:       }
+970:     }
+971:   }
+972:   return output.str();
+973: }
+974: 
+975: void Service::ApplyEventEdit(const std::string& review, const std::string& event,
+976:                              const std::string& request) {
+977:   const auto proposal = database_.One("SELECT * FROM proposals WHERE review_id=?", {review});
+978:   for (const auto& change :
+979:        database_.Query("SELECT * FROM session_proposals WHERE review_id=?", {review})) {
+980:     const auto session_id = Value(change, "session_id");
+981:     const auto original = Session(session_id);
+982:     if (Value(change, "deadline") != Value(original, "deadline")) {
+983:       Ensure(clock_() < Number(original, "deadline"), "原截止已到，不能批准截止修改");
+984:       Ensure(database_
+985:                  .Query("SELECT id FROM registrations WHERE session_id=? AND status='pending'",
+986:                         {session_id})
+987:                  .empty(),
+988:              "存在待付款报名，不能批准截止时间修改");
+989:     }
+990:     Ensure(clock_() < Number(original, "start"), "原场次开始后的时间修改暂不支持");
+991:     Ensure(Number(change, "start") > clock_(), "新开始时间必须晚于审核时间");
+992:     database_.Execute(
+993:         "UPDATE sessions SET location=?,deadline=?,start=?,end=?,capacity=? WHERE id=?",
+994:         {Value(change, "location"), Value(change, "deadline"), Value(change, "start"),
+995:          Value(change, "end"), Value(change, "capacity"), session_id});
+996:     if (Value(change, "location") != Value(original, "location") ||
+997:         Value(change, "start") != Value(original, "start") ||
+998:         Value(change, "end") != Value(original, "end")) {
+999:       database_.Execute(
+1000:           "INSERT INTO notifications(user_id,event_id,message,time) "
+1001:           "SELECT user_id,event_id,?,? FROM registrations WHERE session_id=?",
+1002:           {"场次时间或地点已更新，请查看活动详情", std::to_string(clock_()), session_id});
+1003:     }
+1004:   }
+1005:   for (const auto& change :
+1006:        database_.Query("SELECT * FROM session_name_proposals WHERE review_id=?", {review})) {
+1007:     database_.Execute("UPDATE sessions SET name=? WHERE id=? AND event_id=?",
+1008:                       {Value(change, "name"), Value(change, "session_id"), event});
+1009:   }
+1010:   for (const auto& change : database_.Query(
+1011:            "SELECT * FROM new_session_proposals WHERE review_id=? ORDER BY id", {review})) {
+1012:     Ensure(clock_() < Number(change, "deadline"), "新增场次的报名截止时间已到，不能批准");
+1013:     database_.Execute(
+1014:         "INSERT INTO sessions(event_id,name,location,deadline,start,end,capacity) "
+1015:         "VALUES(?,?,?,?,?,?,?)",
+1016:         {event, Value(change, "name"), Value(change, "location"), Value(change, "deadline"),
+1017:          Value(change, "start"), Value(change, "end"), Value(change, "capacity")});
+1018:     const auto session = database_.LastId();
+1019:     Log(event, "", "session", session, "create_session", "", "published", request);
+1020:     for (const auto& ticket :
+1021:          database_.Query("SELECT * FROM new_session_tickets WHERE proposal_id=? ORDER BY id",
+1022:                          {Value(change, "id")})) {
+1023:       database_.Execute(
+1024:           "INSERT INTO tickets(session_id,name,price,capacity) VALUES(?,?,?,?)",
+1025:           {session, Value(ticket, "name"), Value(ticket, "price"), Value(ticket, "capacity")});
+1026:       const auto id = database_.LastId();
+1027:       std::istringstream labels(Value(ticket, "labels"));
+1028:       std::string seat;
+1029:       while (std::getline(labels, seat)) {
+1030:         database_.Execute("INSERT INTO seats(session_id,ticket_id,label) VALUES(?,?,?)",
+1031:                           {session, id, seat});
+1032:       }
+1033:       Log(event, "", "ticket", id, "create_ticket", "", "published", request);
+1034:     }
+1035:   }
+1036:   for (const auto& change :
+1037:        database_.Query("SELECT * FROM ticket_proposals WHERE review_id=? ORDER BY id", {review})) {
+1038:     const auto session = Value(change, "session_id");
+1039:     Ensure(clock_() < Number(Session(session), "deadline"), "票种修改或新增必须在截止前通过");
+1040:     const auto ticket = Value(change, "ticket_id");
+1041:     Params labels;
+1042:     std::istringstream stream(Value(change, "labels"));
+1043:     std::string label;
+1044:     while (std::getline(stream, label)) {
+1045:       labels.push_back(label);
+1046:     }
+1047:     std::string target = ticket;
+1048:     if (ticket.empty()) {
+1049:       database_.Execute(
+1050:           "INSERT INTO tickets(session_id,name,price,capacity) VALUES(?,?,?,?)",
+1051:           {session, Value(change, "name"), Value(change, "price"), std::to_string(labels.size())});
+1052:       target = database_.LastId();
+1053:     } else {
+1054:       const auto original = Ticket(ticket);
+1055:       if (Value(original, "price") != Value(change, "price")) {
+1056:         Ensure(database_.Query("SELECT id FROM registrations WHERE ticket_id=?", {ticket}).empty(),
+1057:                "已有报名，禁止修改原票价；请新增票种");
+1058:       }
+1059:       const auto assigned = database_.Query(
+1060:           "SELECT id FROM registrations WHERE ticket_id=? AND seat_id IS NOT NULL", {ticket});
+1061:       std::set<std::string> original_labels;
+1062:       for (const auto& seat :
+1063:            database_.Query("SELECT label FROM seats WHERE ticket_id=?", {ticket})) {
+1064:         original_labels.insert(Value(seat, "label"));
+1065:       }
+1066:       const std::set<std::string> proposed_labels(labels.begin(), labels.end());
+1067:       Ensure(assigned.empty() ||
+1068:                  (original_labels == proposed_labels &&
+1069:                   labels.size() >= static_cast<std::size_t>(Number(original, "capacity"))),
+1070:              "已排座后禁止修改座位范围或缩减容量");
+1071:       database_.Execute(
+1072:           "UPDATE tickets SET name=?,price=?,capacity=? WHERE id=?",
+1073:           {Value(change, "name"), Value(change, "price"), std::to_string(labels.size()), ticket});
+1074:       if (original_labels == proposed_labels) {
+1075:         continue;
+1076:       }
+1077:       database_.Execute("DELETE FROM seats WHERE ticket_id=?", {ticket});
+1078:     }
+1079:     for (const auto& seat : labels) {
+1080:       Ensure(database_.Query("SELECT id FROM seats WHERE session_id=? AND label=?", {session, seat})
+1081:                  .empty(),
+1082:              "候选票种的座位与本场次已有座位重复，请调整候选座位范围");
+1083:       database_.Execute("INSERT INTO seats(session_id,ticket_id,label) VALUES(?,?,?)",
+1084:                         {session, target, seat});
+1085:     }
+1086:   }
+1087:   database_.Execute(
+1088:       "UPDATE events SET name=?,category=?,description=?,version=version+1 WHERE id=?",
+1089:       {Value(proposal, "name"), Value(proposal, "category"), Value(proposal, "description"),
+1090:        event});
+1091:   Validate(event);
+1092:   ValidateAssignmentSchedule(event);
+1093: }
+1094: 
+1095: void Service::Decide(const std::string& review, bool approved, const std::string& reason,
+1096:                      const std::string& request) {
+1097:   Transaction transaction(database_);
+1098:   Require("admin");
+1099:   BeginRequest(request);
+1100:   const auto row = database_.One("SELECT * FROM reviews WHERE id=?", {review});
+1101:   Ensure(Value(row, "status") == "pending", "申请不是待审核");
+1102:   Ensure(approved || !reason.empty(), "拒绝审核必须填写原因");
+1103:   const auto event = Value(row, "event_id");
+1104:   const auto kind = Value(row, "kind");
+1105:   if (approved && kind == "publish") {
+1106:     Validate(event);
+1107:     for (const auto& session :
+1108:          database_.Query("SELECT * FROM sessions WHERE event_id=?", {event})) {
+1109:       Ensure(clock_() < Number(session, "deadline"), "审核时场次已经截止");
+1110:     }
+1111:     database_.Execute("UPDATE events SET status='published',version=version+1 WHERE id=?", {event});
+1112:   }
+1113:   if (approved && kind == "edit") {
+1114:     ApplyEventEdit(review, event, request);
+1115:   }
+1116:   if (approved && kind == "cancel") {
+1117:     const auto scope = Value(row, "scope");
+1118:     const auto target = Value(row, "target_id");
+1119:     if (scope != "event") {
+1120:       const auto child = scope == "session" ? Session(target) : Ticket(target);
+1121:       Ensure(clock_() < Number(child, "end"), "取消申请已过场次结束时间");
+1122:     }
+1123:     std::string condition = "s.event_id=?";
+1124:     if (scope == "session") {
+1125:       condition += " AND s.id=" + std::to_string(std::stoll(target));
+1126:     }
+1127:     if (scope == "ticket") {
+1128:       condition += " AND t.id=" + std::to_string(std::stoll(target));
+1129:     }
+1130:     const auto targets = database_.Query(
+1131:         "SELECT t.id FROM tickets t JOIN sessions s ON "
+1132:         "s.id=t.session_id WHERE " +
+1133:             condition + " AND s.end>?",
+1134:         {event, std::to_string(clock_())});
+1135:     for (const auto& ticket : targets) {
+1136:       const auto ticket_id = Value(ticket, "id");
+1137:       for (const auto& registration :
+1138:            database_.Query("SELECT * FROM registrations WHERE ticket_id=?", {ticket_id})) {
+1139:         const auto status = Value(registration, "status");
+1140:         if (status == "waiting" || status == "pending" || status == "registered") {
+1141:           Transition(registration, "cancelled", "object_cancel", request);
+1142:         }
+1143:         if (status != "absent") {
+1144:           Refund(Value(registration, "id"), "对象取消获批");
+1145:         }
+1146:       }
+1147:       database_.Execute("UPDATE tickets SET cancelled=1 WHERE id=?", {ticket_id});
+1148:     }
+1149:     if (scope == "session") {
+1150:       database_.Execute("UPDATE sessions SET cancelled=1 WHERE id=?", {target});
+1151:     }
+1152:     if (scope == "event") {
+1153:       database_.Execute("UPDATE events SET status='cancelled' WHERE id=?", {event});
+1154:       database_.Execute("UPDATE sessions SET cancelled=1 WHERE event_id=? AND end>?",
+1155:                         {event, std::to_string(clock_())});
+1156:     }
+1157:   }
+1158:   if (approved && (kind == "publish" || kind == "edit")) {
+1159:     database_.Execute(
+1160:         "INSERT INTO versions(event_id,number,snapshot,effective) "
+1161:         "SELECT id,version,?,? FROM events WHERE id=?",
+1162:         {Snapshot(event), std::to_string(clock_()), event});
+1163:   }
+1164:   const std::string status = approved ? "approved" : "rejected";
+1165:   database_.Execute("UPDATE reviews SET status=?,reason=?,reviewer=? WHERE id=?",
+1166:                     {status, reason, user_id_, review});
+1167:   Log(event, "", "review", review, "decide_review", "pending", status, request,
+1168:       approved ? "approved" : reason);
+1169:   EndRequest(request, review);
+1170:   transaction.Commit();
+1171: }
+1172: 
+1173: Rows Service::Reviews() {
+1174:   const auto user = Require();
+1175:   Ensure(Value(user, "role") == "admin" || Value(user, "role") == "organizer", "无审核查询权限");
+1176:   std::string sql =
+1177:       "SELECT v.*,e.name AS event_name,coalesce(p.name,'') AS proposed_name,"
+1178:       "coalesce(p.description,'') AS proposed_description FROM reviews v "
+1179:       "JOIN events e ON e.id=v.event_id LEFT JOIN proposals p ON p.review_id=v.id";
+1180:   Params parameters;
+1181:   if (Value(user, "role") == "organizer") {
+1182:     sql += " WHERE e.owner_id=?";
+1183:     parameters.push_back(user_id_);
+1184:   }
+1185:   return database_.Query(sql + " ORDER BY v.id DESC", parameters);
+1186: }
+1187: 
+1188: bool Service::Visible(const Row& event, const Row& user) {
+1189:   const auto role = Value(user, "role");
+1190:   if (role == "admin") {
+1191:     return true;
+1192:   }
+1193:   if (role == "organizer") {
+1194:     return Value(event, "owner_id") == user_id_;
+1195:   }
+1196:   if (role == "participant") {
+1197:     return Value(event, "status") == "published";
+1198:   }
+1199:   return !database_
+1200:               .Query(
+1201:                   "SELECT a.session_id FROM assignments a JOIN sessions s "
+1202:                   "ON s.id=a.session_id WHERE a.checker_id=? AND s.event_id=?",
+1203:                   {user_id_, Value(event, "id")})
+1204:               .empty();
+1205: }
+1206: 
+1207: Rows Service::Events(const Search& search) {
+1208:   const auto user = Require();
+1209:   Rows output;
+1210:   for (auto event : database_.Query("SELECT * FROM events ORDER BY id DESC")) {
+1211:     if (!Visible(event, user)) {
+1212:       continue;
+1213:     }
+1214:     const auto id = Value(event, "id");
+1215:     if (!search.keyword.empty() && Value(event, "name").find(search.keyword) == std::string::npos &&
+1216:         Value(event, "description").find(search.keyword) == std::string::npos) {
+1217:       continue;
+1218:     }
+1219:     if (!search.category.empty() && Value(event, "category") != search.category) {
+1220:       continue;
+1221:     }
+1222:     if (!search.status.empty() && database_
+1223:                                       .Query("SELECT id FROM registrations WHERE "
+1224:                                              "event_id=? AND user_id=? AND status=?",
+1225:                                              {id, user_id_, search.status})
+1226:                                       .empty()) {
+1227:       continue;
+1228:     }
+1229:     bool matches = search.date.empty() && search.location.empty();
+1230:     for (const auto& session : database_.Query("SELECT * FROM sessions WHERE event_id=?", {id})) {
+1231:       if ((search.date.empty() ||
+1232:            TimeText(Number(session, "start")).substr(0, 10) == search.date) &&
+1233:           (search.location.empty() ||
+1234:            Value(session, "location").find(search.location) != std::string::npos)) {
+1235:         matches = true;
+1236:       }
+1237:     }
+1238:     if (matches) {
+1239:       output.push_back(std::move(event));
+1240:     }
+1241:   }
+1242:   return output;
+1243: }
+1244: 
+1245: Rows Service::Sessions(const std::string& event) {
+1246:   const auto user = Require();
+1247:   Ensure(Visible(Event(event), user), "无活动查看权限");
+1248:   if (Value(user, "role") == "checker") {
+1249:     return database_.Query(
+1250:         "SELECT s.* FROM sessions s JOIN assignments a ON a.session_id=s.id "
+1251:         "WHERE s.event_id=? AND a.checker_id=? ORDER BY s.id",
+1252:         {event, user_id_});
+1253:   }
+1254:   return database_.Query("SELECT * FROM sessions WHERE event_id=? ORDER BY id", {event});
+1255: }
+1256: 
+1257: Rows Service::Tickets(const std::string& session) {
+1258:   const auto parent = Session(session);
+1259:   const auto sessions = Sessions(Value(parent, "event_id"));
+1260:   Ensure(std::any_of(sessions.begin(), sessions.end(),
+1261:                      [&](const Row& row) { return Value(row, "id") == session; }),
+1262:          "无场次查看权限");
+1263:   return database_.Query(R"(SELECT t.*,(SELECT count(*) FROM registrations r
+1264:     WHERE r.ticket_id=t.id AND r.status IN ('pending','registered','checked')) AS occupied,
+1265:     (SELECT count(*) FROM registrations r WHERE r.ticket_id=t.id AND r.status='waiting') AS waiting
+1266:     FROM tickets t WHERE session_id=? ORDER BY t.id)",
+1267:                          {session});
+1268: }
+1269: 
+1270: Rows Service::Versions(const std::string& event) {
+1271:   const auto user = Require();
+1272:   Ensure(Visible(Event(event), user), "无活动查看权限");
+1273:   return database_.Query("SELECT * FROM versions WHERE event_id=? ORDER BY number DESC", {event});
+1274: }
+1275: 
+1276: bool Service::Blocked(const Row& ticket, bool cancellation_only) {
+1277:   const auto event = Value(ticket, "event_id");
+1278:   if (Value(Event(event), "status") != "published" || Value(ticket, "cancelled") == "1" ||
+1279:       Value(ticket, "session_cancelled") == "1") {
+1280:     return true;
+1281:   }
+1282:   for (const auto& review :
+1283:        database_.Query("SELECT * FROM reviews WHERE event_id=? AND status='pending'", {event})) {
+1284:     if (!cancellation_only && Value(review, "kind") == "edit") {
+1285:       return true;
+1286:     }
+1287:     if (Value(review, "kind") != "cancel") {
+1288:       continue;
+1289:     }
+1290:     const auto scope = Value(review, "scope");
+1291:     const auto target = Value(review, "target_id");
+1292:     if (scope == "event" || (scope == "session" && target == Value(ticket, "session_id")) ||
+1293:         (scope == "ticket" && target == Value(ticket, "id"))) {
+1294:       return true;
+1295:     }
+1296:   }
+1297:   return false;
+1298: }
+1299: 
+1300: bool Service::Available(const Row& ticket) {
+1301:   const auto occupied = database_.Scalar(
+1302:       "SELECT count(*) FROM registrations WHERE ticket_id=? "
+1303:       "AND status IN ('pending','registered','checked')",
+1304:       {Value(ticket, "id")});
+1305:   const auto parent = Session(Value(ticket, "session_id"));
+1306:   const auto total = database_.Scalar(
+1307:       "SELECT count(*) FROM registrations WHERE session_id=? "
+1308:       "AND status IN ('pending','registered','checked')",
+1309:       {Value(ticket, "session_id")});
+1310:   return std::stoll(occupied) < Number(ticket, "capacity") &&
+1311:          std::stoll(total) < Number(parent, "capacity");
+1312: }
+1313: 
+1314: std::string Service::Register(const std::string& ticket_id, const std::string& request) {
+1315:   Transaction transaction(database_);
+1316:   Require("participant");
+1317:   BeginRequest(request);
+1318:   const auto ticket = Ticket(ticket_id);
+1319:   Ensure(!Blocked(ticket) && clock_() < Number(ticket, "deadline"), "报名未开放、暂停或已截止");
+1320:   const auto previous =
+1321:       database_.Query("SELECT status FROM registrations WHERE user_id=? AND event_id=?",
+1322:                       {user_id_, Value(ticket, "event_id")});
+1323:   if (!previous.empty()) {
+1324:     Ensure(false, Value(previous.front(), "status") == "cancelled"
+1325:                       ? "你已取消过此活动的报名，不能重新报名同一活动"
+1326:                       : "你已报名此活动，请到我的报名查看现有记录");
+1327:   }
+1328:   Promote(ticket_id, request);
+1329:   const bool waiting = !Available(ticket) || !database_
+1330:                                                   .Query(
+1331:                                                       "SELECT id FROM registrations "
+1332:                                                       "WHERE ticket_id=? AND status='waiting'",
+1333:                                                       {ticket_id})
+1334:                                                   .empty();
+1335:   const std::string status = waiting                        ? "waiting"
+1336:                              : Number(ticket, "price") == 0 ? "registered"
+1337:                                                             : "pending";
+1338:   const auto now = std::to_string(clock_());
+1339:   database_.Execute(
+1340:       "INSERT INTO registrations(user_id,event_id,session_id,ticket_id,status,created,"
+1341:       "confirmed,payment_due) VALUES(?,?,?,?,?,?,nullif(?,''),nullif(?,''))",
+1342:       {user_id_, Value(ticket, "event_id"), Value(ticket, "session_id"), ticket_id, status, now,
+1343:        status == "registered" ? now : "",
+1344:        status == "pending" ? std::to_string(std::min(clock_() + 1800, Number(ticket, "deadline")))
+1345:                            : ""});
+1346:   const auto id = database_.LastId();
+1347:   Log(Value(ticket, "event_id"), user_id_, "registration", id, "register", "", status, request);
+1348:   EndRequest(request, id);
+1349:   transaction.Commit();
+1350:   return id;
+1351: }
+1352: 
+1353: void Service::Transition(const Row& registration, const std::string& status,
+1354:                          const std::string& action, const std::string& request) {
+1355:   const auto before = Value(registration, "status");
+1356:   const std::map<std::string, std::set<std::string>> allowed{
+1357:       {"waiting", {"pending", "registered", "cancelled"}},
+1358:       {"pending", {"registered", "cancelled"}},
+1359:       {"registered", {"checked", "cancelled", "absent"}}};
+1360:   const auto found = allowed.find(before);
+1361:   Ensure(found != allowed.end() && found->second.count(status), "请求失败");
+1362:   database_.Execute("UPDATE registrations SET status=? WHERE id=?",
+1363:                     {status, Value(registration, "id")});
+1364:   Log(Value(registration, "event_id"), Value(registration, "user_id"), "registration",
+1365:       Value(registration, "id"), action, before, status, request);
+1366: }
+1367: 
+1368: void Service::Promote(const std::string& ticket_id, const std::string& request) {
+1369:   const auto ticket = Ticket(ticket_id);
+1370:   if (Blocked(ticket) || clock_() >= Number(ticket, "deadline")) {
+1371:     return;
+1372:   }
+1373:   for (const auto& registration :
+1374:        database_.Query("SELECT * FROM registrations WHERE "
+1375:                        "ticket_id=? AND status='waiting' ORDER BY created,id",
+1376:                        {ticket_id})) {
+1377:     if (!Available(ticket)) {
+1378:       break;
+1379:     }
+1380:     const bool free = Number(ticket, "price") == 0;
+1381:     Transition(registration, free ? "registered" : "pending", "promote", request);
+1382:     database_.Execute(
+1383:         "UPDATE registrations SET confirmed=nullif(?,''),payment_due=nullif(?,'') WHERE id=?",
+1384:         {free ? std::to_string(clock_()) : "",
+1385:          free ? "" : std::to_string(std::min(clock_() + 1800, Number(ticket, "deadline"))),
+1386:          Value(registration, "id")});
+1387:   }
+1388: }
+1389: 
+1390: void Service::Refund(const std::string& registration, const std::string& reason) {
+1391:   database_.Execute(
+1392:       "INSERT OR IGNORE INTO refunds(receipt_id,reason) "
+1393:       "SELECT id,? FROM receipts WHERE registration_id=?",
+1394:       {reason, registration});
+1395: }
+1396: 
+1397: void Service::Cancel(const std::string& registration, const std::string& request) {
+1398:   Transaction transaction(database_);
+1399:   Require("participant");
+1400:   BeginRequest(request);
+1401:   const auto row = Registration(registration);
+1402:   Ensure(Value(row, "user_id") == user_id_, "无报名权限");
+1403:   const auto ticket = Ticket(Value(row, "ticket_id"));
+1404:   Ensure(clock_() < Number(ticket, "deadline"), "已经截止");
+1405:   const auto status = Value(row, "status");
+1406:   Ensure(status == "waiting" || status == "pending" || status == "registered", "请求失败");
+1407:   Transition(row, "cancelled", "cancel_registration", request);
+1408:   Refund(registration, "本人取消");
+1409:   Promote(Value(row, "ticket_id"), request);
+1410:   EndRequest(request, registration);
+1411:   transaction.Commit();
+1412: }
+1413: 
+1414: void Service::Receive(const std::string& registration, int amount_cents,
+1415:                       const std::string& request) {
+1416:   Transaction transaction(database_);
+1417:   const auto row = Registration(registration);
+1418:   Own(Value(row, "event_id"));
+1419:   BeginRequest(request);
+1420:   const auto ticket = Ticket(Value(row, "ticket_id"));
+1421:   Ensure(Value(row, "status") == "pending" && !Blocked(ticket, true) &&
+1422:              clock_() < Number(row, "payment_due") && clock_() < Number(ticket, "deadline"),
+1423:          "收款确认失败");
+1424:   Ensure(amount_cents == Number(ticket, "price") && amount_cents > 0, "实收金额应等于票价（分）");
+1425:   database_.Execute(
+1426:       "INSERT INTO receipts(registration_id,amount,confirmed,actor) VALUES(?,?,?,?)",
+1427:       {registration, std::to_string(amount_cents), std::to_string(clock_()), user_id_});
+1428:   Transition(row, "registered", "receive", request);
+1429:   database_.Execute("UPDATE registrations SET confirmed=? WHERE id=?",
+1430:                     {std::to_string(clock_()), registration});
+1431:   EndRequest(request, registration);
+1432:   transaction.Commit();
+1433: }
+1434: 
+1435: void Service::AbnormalReceipt(const std::string& registration, int amount_cents,
+1436:                               const std::string& request) {
+1437:   Transaction transaction(database_);
+1438:   const auto row = Registration(registration);
+1439:   Own(Value(row, "event_id"));
+1440:   BeginRequest(request);
+1441:   const auto ticket = Ticket(Value(row, "ticket_id"));
+1442:   Ensure(amount_cents > 0 && Number(ticket, "price") > 0, "异常实收金额或票种不合法");
+1443:   Ensure(Value(row, "status") == "cancelled" ||
+1444:              (Value(row, "status") == "pending" &&
+1445:               (clock_() >= Number(row, "payment_due") || clock_() >= Number(ticket, "deadline"))),
+1446:          "仅记录超时或取消后的异常实收");
+1447:   if (Value(row, "status") == "pending") {
+1448:     Transition(row, "cancelled", "payment_timeout", request);
+1449:   }
+1450:   database_.Execute(
+1451:       "INSERT INTO receipts(registration_id,amount,confirmed,actor,abnormal) VALUES(?,?,?,?,1)",
+1452:       {registration, std::to_string(amount_cents), std::to_string(clock_()), user_id_});
+1453:   Refund(registration, "超时或取消后异常实收");
+1454:   Log(Value(row, "event_id"), Value(row, "user_id"), "registration", registration,
+1455:       "abnormal_receipt", "", std::to_string(amount_cents), request);
+1456:   Promote(Value(row, "ticket_id"), request);
+1457:   EndRequest(request, registration);
+1458:   transaction.Commit();
+1459: }
+1460: 
+1461: void Service::CompleteRefund(const std::string& refund, const std::string& request) {
+1462:   Transaction transaction(database_);
+1463:   const auto row = database_.One(
+1464:       "SELECT f.*,r.event_id,r.user_id FROM refunds f "
+1465:       "JOIN receipts p ON p.id=f.receipt_id JOIN registrations r ON r.id=p.registration_id WHERE "
+1466:       "f.id=?",
+1467:       {refund});
+1468:   Own(Value(row, "event_id"));
+1469:   BeginRequest(request);
+1470:   Ensure(Value(row, "status") == "pending", "请求失败");
+1471:   database_.Execute("UPDATE refunds SET status='completed',completed=?,actor=? WHERE id=?",
+1472:                     {std::to_string(clock_()), user_id_, refund});
+1473:   Log(Value(row, "event_id"), Value(row, "user_id"), "refund", refund, "complete_refund", "pending",
+1474:       "completed", request);
+1475:   EndRequest(request, refund);
+1476:   transaction.Commit();
+1477: }
+1478: 
+1479: bool Service::CheckerConflict(const std::string& checker, const Row& session) {
+1480:   // Use half-open intervals [start,end): adjoining sessions do not overlap.
+1481:   return !database_
+1482:               .Query(
+1483:                   R"(SELECT a.session_id FROM assignments a
+1484:       JOIN sessions s ON s.id=a.session_id JOIN events e ON e.id=s.event_id
+1485:       WHERE a.checker_id=? AND s.id<>? AND e.status='published' AND s.cancelled=0
+1486:       AND s.start<? AND s.end>?
+1487:       AND EXISTS(SELECT 1 FROM tickets t WHERE t.session_id=s.id AND t.cancelled=0)
+1488:       LIMIT 1)",
+1489:                   {checker, Value(session, "id"), Value(session, "end"), Value(session, "start")})
+1490:               .empty();
+1491: }
+1492: 
+1493: void Service::ValidateAssignmentSchedule(const std::string& event) {
+1494:   for (const auto& session : database_.Query(R"(SELECT s.* FROM sessions s
+1495:       JOIN events e ON e.id=s.event_id WHERE s.event_id=? AND e.status='published'
+1496:       AND s.cancelled=0 AND EXISTS(SELECT 1 FROM tickets t
+1497:       WHERE t.session_id=s.id AND t.cancelled=0))",
+1498:                                              {event})) {
+1499:     for (const auto& assignment : database_.Query(
+1500:              "SELECT checker_id FROM assignments WHERE session_id=?", {Value(session, "id")})) {
+1501:       Ensure(!CheckerConflict(Value(assignment, "checker_id"), session),
+1502:              "修改后的场次时间与检票人员的其他分配冲突，请调整时间或先撤销冲突分配");
+1503:     }
+1504:   }
+1505: }
+1506: 
+1507: Rows Service::AssignmentSessions() {
+1508:   Require("admin");
+1509:   return database_.Query(R"(SELECT s.*,e.name AS event_name,e.status AS event_status,
+1510:       (SELECT count(*) FROM assignments a WHERE a.session_id=s.id) AS assigned_count,
+1511:       CASE WHEN e.status='published' AND s.cancelled=0 AND s.end>?
+1512:         AND EXISTS(SELECT 1 FROM tickets t WHERE t.session_id=s.id AND t.cancelled=0)
+1513:         THEN 1 ELSE 0 END AS can_assign
+1514:       FROM sessions s JOIN events e ON e.id=s.event_id
+1515:       WHERE e.status='published' OR EXISTS(SELECT 1 FROM assignments a WHERE a.session_id=s.id)
+1516:       ORDER BY s.start,s.id)",
+1517:                          {std::to_string(clock_())});
+1518: }
+1519: 
+1520: Rows Service::AssignmentCheckers(const std::string& session, bool assigned) {
+1521:   Require("admin");
+1522:   const auto parent = Session(session);
+1523:   const std::string membership = assigned ? "EXISTS" : "NOT EXISTS";
+1524:   auto users = database_.Query(
+1525:       "SELECT u.id,u.username,u.name,u.role,u.enabled FROM users u "
+1526:       "WHERE u.role='checker'" +
+1527:           std::string(assigned ? "" : " AND u.enabled=1") + " AND " + membership +
+1528:           "(SELECT 1 FROM assignments a WHERE a.session_id=? "
+1529:           "AND a.checker_id=u.id) ORDER BY u.id",
+1530:       {session});
+1531:   if (!assigned) {
+1532:     users.erase(
+1533:         std::remove_if(users.begin(), users.end(),
+1534:                        [&](const Row& user) { return CheckerConflict(Value(user, "id"), parent); }),
+1535:         users.end());
+1536:   }
+1537:   return users;
+1538: }
+1539: 
+1540: void Service::Assign(const std::string& session, const std::string& checker, bool remove,
+1541:                      const std::string& request) {
+1542:   Transaction transaction(database_);
+1543:   Require("admin");
+1544:   BeginRequest(request);
+1545:   const auto parent = Session(session);
+1546:   const auto user = database_.One("SELECT role,enabled FROM users WHERE id=?", {checker});
+1547:   Ensure(Value(user, "role") == "checker", "目标账号不是检票人员");
+1548:   const bool exists = !database_
+1549:                            .Query("SELECT 1 FROM assignments WHERE session_id=? AND checker_id=?",
+1550:                                   {session, checker})
+1551:                            .empty();
+1552:   if (remove) {
+1553:     Ensure(exists, "该检票人员未分配到此场次，请刷新列表");
+1554:     // Disabled accounts and historical assignments must remain removable.
+1555:     database_.Execute("DELETE FROM assignments WHERE session_id=? AND checker_id=?",
+1556:                       {session, checker});
+1557:   } else {
+1558:     Ensure(!exists, "该检票人员已分配到此场次，无需重复分配");
+1559:     Ensure(Value(user, "enabled") == "1", "检票账号已停用，不能新增分配");
+1560:     Ensure(Value(Event(Value(parent, "event_id")), "status") == "published" &&
+1561:                Value(parent, "cancelled") == "0" && clock_() < Number(parent, "end"),
+1562:            "只能为已发布且未取消、未结束的场次新增分配");
+1563:     Ensure(!database_.Query("SELECT id FROM tickets WHERE session_id=? AND cancelled=0", {session})
+1564:                 .empty(),
+1565:            "场次没有可用票种");
+1566:     Ensure(!CheckerConflict(checker, parent),
+1567:            "该检票人员已分配到时间重叠的场次，请另选人员或先撤销冲突分配");
+1568:     database_.Execute("INSERT INTO assignments VALUES(?,?)", {session, checker});
+1569:   }
+1570:   Log(Value(parent, "event_id"), checker, "session", session,
+1571:       remove ? "remove_checker" : "assign_checker", remove ? checker : "", remove ? "" : checker,
+1572:       request);
+1573:   EndRequest(request, session);
+1574:   transaction.Commit();
+1575: }
+1576: 
+1577: void Service::CheckIn(const std::string& registration, const std::string& request) {
+1578:   Transaction transaction(database_);
+1579:   Require("checker");
+1580:   BeginRequest(request);
+1581:   const auto row = Registration(registration);
+1582:   const auto ticket = Ticket(Value(row, "ticket_id"));
+1583:   Ensure(!database_
+1584:               .Query("SELECT * FROM assignments WHERE session_id=? AND checker_id=?",
+1585:                      {Value(row, "session_id"), user_id_})
+1586:               .empty(),
+1587:          "请求失败");
+1588:   Ensure(Value(row, "status") == "registered" && !Blocked(ticket, true) &&
+1589:              clock_() >= Number(ticket, "start") && clock_() < Number(ticket, "end"),
+1590:          "请求失败");
+1591:   Transition(row, "checked", "check_in", request);
+1592:   database_.Execute("UPDATE registrations SET checked_at=? WHERE id=?",
+1593:                     {std::to_string(clock_()), registration});
+1594:   EndRequest(request, registration);
+1595:   transaction.Commit();
+1596: }
+1597: 
+1598: Rows Service::Registrations(const std::string& event, const Search& filter) {
+1599:   const auto user = Require();
+1600:   const auto role = Value(user, "role");
+1601:   Ensure(role != "admin", "管理员不代组织者查询报名名单");
+1602:   std::string sql = kRegistrationSelect;
+1603:   Params parameters;
+1604:   if (role == "participant") {
+1605:     sql += " AND r.user_id=?";
+1606:     parameters.push_back(user_id_);
+1607:   } else if (role == "organizer") {
+1608:     sql += " AND e.owner_id=?";
+1609:     parameters.push_back(user_id_);
+1610:   } else {
+1611:     sql +=
+1612:         " AND EXISTS(SELECT 1 FROM assignments a WHERE a.session_id=r.session_id AND "
+1613:         "a.checker_id=?)";
+1614:     parameters.push_back(user_id_);
+1615:   }
+1616:   if (!event.empty()) {
+1617:     sql += " AND r.event_id=?";
+1618:     parameters.push_back(event);
+1619:   }
+1620:   if (!filter.session.empty()) {
+1621:     sql += " AND r.session_id=?";
+1622:     parameters.push_back(filter.session);
+1623:   }
+1624:   if (!filter.status.empty()) {
+1625:     sql += " AND r.status=?";
+1626:     parameters.push_back(filter.status);
+1627:   }
+1628:   if (!filter.keyword.empty()) {
+1629:     sql += " AND (instr(u.name,?)>0 OR CAST(r.id AS TEXT)=?)";
+1630:     parameters.push_back(filter.keyword);
+1631:     parameters.push_back(filter.keyword);
+1632:   }
+1633:   auto rows = database_.Query(sql + " ORDER BY r.id", parameters);
+1634:   if (role == "checker") {
+1635:     for (auto& row : rows) {
+1636:       for (const auto& key : {"received", "refund_pending", "refunded", "price", "payment_due"}) {
+1637:         row.erase(key);
+1638:       }
+1639:     }
+1640:   }
+1641:   return rows;
+1642: }
+1643: 
+1644: Rows Service::Refunds(const std::string& event) {
+1645:   Own(event);
+1646:   return database_.Query(
+1647:       "SELECT f.*,p.amount,p.registration_id FROM refunds f JOIN receipts p "
+1648:       "ON p.id=f.receipt_id JOIN registrations r ON r.id=p.registration_id WHERE r.event_id=? "
+1649:       "ORDER BY f.id",
+1650:       {event});
+1651: }
+1652: 
+1653: Rows Service::Statistics(const std::string& event) {
+1654:   Own(event);
+1655:   Rows output;
+1656:   for (const auto& session : database_.Query("SELECT * FROM sessions WHERE event_id=?", {event})) {
+1657:     for (auto ticket :
+1658:          database_.Query("SELECT * FROM tickets WHERE session_id=?", {Value(session, "id")})) {
+1659:       const auto id = Value(ticket, "id");
+1660:       ticket["session_name"] = Value(session, "name");
+1661:       std::int64_t occupied = 0;
+1662:       for (const auto& status :
+1663:            {"waiting", "pending", "registered", "checked", "absent", "cancelled"}) {
+1664:         const auto count = database_.Scalar(
+1665:             "SELECT count(*) FROM registrations WHERE ticket_id=? AND status=?", {id, status});
+1666:         ticket[status] = count;
+1667:         if (std::string(status) == "pending" || std::string(status) == "registered" ||
+1668:             std::string(status) == "checked") {
+1669:           occupied += std::stoll(count);
+1670:         }
+1671:       }
+1672:       ticket["occupied"] = std::to_string(occupied);
+1673:       const bool closed = clock_() >= Number(session, "end") || Value(ticket, "cancelled") == "1" ||
+1674:                           Value(session, "cancelled") == "1" ||
+1675:                           Value(Event(event), "status") == "cancelled";
+1676:       ticket["remaining"] = closed ? "0" : std::to_string(Number(ticket, "capacity") - occupied);
+1677:       ticket["note"] = closed ? "已结束或取消，不再分配" : "";
+1678:       output.push_back(std::move(ticket));
+1679:     }
+1680:   }
+1681:   return output;
+1682: }
+1683: 
+1684: Rows Service::Logs(const std::string& event, const std::string& action, const std::string& actor,
+1685:                    std::int64_t since) {
+1686:   const auto user = Require();
+1687:   const auto role = Value(user, "role");
+1688:   Ensure(role != "checker", "检票角色不开放日志查询");
+1689:   std::string sql = "SELECT l.* FROM logs l WHERE l.time>=?";
+1690:   Params parameters{std::to_string(since)};
+1691:   if (role == "participant") {
+1692:     sql += " AND l.user_id=?";
+1693:     parameters.push_back(user_id_);
+1694:   }
+1695:   if (role == "organizer") {
+1696:     sql += " AND l.event_id IN(SELECT id FROM events WHERE owner_id=?)";
+1697:     parameters.push_back(user_id_);
+1698:   }
+1699:   if (!event.empty()) {
+1700:     sql += " AND l.event_id=?";
+1701:     parameters.push_back(event);
+1702:   }
+1703:   if (!action.empty()) {
+1704:     sql += " AND l.action=?";
+1705:     parameters.push_back(action);
+1706:   }
+1707:   if (!actor.empty()) {
+1708:     sql += " AND l.actor=?";
+1709:     parameters.push_back(actor);
+1710:   }
+1711:   return database_.Query(sql + " ORDER BY l.id DESC", parameters);
+1712: }
+1713: 
+1714: Rows Service::Notifications() {
+1715:   Require("participant");
+1716:   return database_.Query("SELECT * FROM notifications WHERE user_id=? ORDER BY id DESC",
+1717:                          {user_id_});
+1718: }
+1719: 
+1720: std::string Service::OperationResult(const std::string& request) {
+1721:   Require();
+1722:   const auto rows =
+1723:       database_.Query("SELECT result FROM requests WHERE id=? AND actor=?", {request, user_id_});
+1724:   return rows.empty() ? "unknown" : Value(rows.front(), "result");
+1725: }
+1726: 
+1727: void Service::ExportCsv(const std::string& event, const std::string& destination,
+1728:                         const std::string& session, const std::string& ticket,
+1729:                         const std::string& status) {
+1730:   Own(event);
+1731:   Search filter;
+1732:   filter.status = status;
+1733:   const auto rows = Registrations(event, filter);
+1734:   std::ofstream output(destination, std::ios::binary);
+1735:   Ensure(output.good(), "无法写入导出文件");
+1736:   output << "\xEF\xBB\xBF报名编号,姓名,场次,票种,座位号,报名状态,实收分,待退款分,已退款分,"
+1737:             "首次签到时间\r\n";
+1738:   for (const auto& row : rows) {
+1739:     if ((!session.empty() && Value(row, "session_id") != session) ||
+1740:         (!ticket.empty() && Value(row, "ticket_id") != ticket)) {
+1741:       continue;
+1742:     }
+1743:     const Params cells{Value(row, "id"),
+1744:                        Value(row, "participant"),
+1745:                        Value(row, "session_name"),
+1746:                        Value(row, "ticket_name"),
+1747:                        Value(row, "seat"),
+1748:                        StatusText(Value(row, "status")),
+1749:                        Value(row, "received"),
+1750:                        Value(row, "refund_pending"),
+1751:                        Value(row, "refunded"),
+1752:                        Value(row, "checked_at").empty() ? "" : TimeText(Number(row, "checked_at"))};
+1753:     for (std::size_t i = 0; i < cells.size(); ++i) {
+1754:       output << (i ? "," : "") << CsvCell(cells[i]);
+1755:     }
+1756:     output << "\r\n";
+1757:   }
+1758:   output.flush();
+1759:   Ensure(output.good(), "导出写入失败");
+1760: }
+1761: 
+1762: void Service::Allocate(const Row& session, const std::string& request) {
+1763:   if (clock_() < Number(session, "deadline") || Value(session, "cancelled") == "1") {
+1764:     return;
+1765:   }
+1766:   const auto session_id = Value(session, "id");
+1767:   for (const auto& ticket :
+1768:        database_.Query("SELECT id FROM tickets WHERE session_id=? AND cancelled=0", {session_id})) {
+1769:     const auto ticket_id = Value(ticket, "id");
+1770:     if (Blocked(Ticket(ticket_id), true)) {
+1771:       continue;
+1772:     }
+1773:     const auto seats = database_.Query(
+1774:         "SELECT z.id FROM seats z WHERE z.ticket_id=? AND NOT EXISTS "
+1775:         "(SELECT 1 FROM registrations r WHERE r.seat_id=z.id) ORDER BY z.label",
+1776:         {ticket_id});
+1777:     const auto registrations = database_.Query(
+1778:         "SELECT * FROM registrations WHERE ticket_id=? "
+1779:         "AND status='registered' AND seat_id IS NULL ORDER BY confirmed,id",
+1780:         {ticket_id});
+1781:     Ensure(seats.size() >= registrations.size(), "可用座位不足");
+1782:     for (std::size_t i = 0; i < registrations.size(); ++i) {
+1783:       const auto& row = registrations[i];
+1784:       database_.Execute("UPDATE registrations SET seat_id=? WHERE id=?",
+1785:                         {Value(seats[i], "id"), Value(row, "id")});
+1786:       Log(Value(row, "event_id"), Value(row, "user_id"), "registration", Value(row, "id"),
+1787:           "allocate_seat", "", Value(seats[i], "id"), request);
+1788:     }
+1789:   }
+1790: }
+1791: 
+1792: void Service::Tick() {
+1793:   // Scheduler is an internal entry point. Its principal is always system, even
+1794:   // when a logged-in desktop window triggers the periodic timer.
+1795:   const auto saved_user = user_id_;
+1796:   user_id_.clear();
+1797:   try {
+1798:     Transaction transaction(database_);
+1799:     const auto request = "timer-" + RequestId();
+1800:     for (const auto& row : database_.Query("SELECT * FROM registrations WHERE status IN "
+1801:                                            "('waiting','pending','registered') ORDER BY id")) {
+1802:       const auto session = Session(Value(row, "session_id"));
+1803:       const auto status = Value(row, "status");
+1804:       if ((status == "waiting" || status == "pending") &&
+1805:           (clock_() >= Number(session, "deadline") ||
+1806:            (status == "pending" && clock_() >= Number(row, "payment_due")))) {
+1807:         Transition(row, "cancelled", "timeout_or_deadline", request);
+1808:       } else if (status == "registered" && clock_() >= Number(session, "end") &&
+1809:                  Value(session, "cancelled") == "0") {
+1810:         Transition(row, "absent", "mark_absent", request);
+1811:       }
+1812:     }
+1813:     for (const auto& review : database_.Query(
+1814:              "SELECT * FROM reviews WHERE kind='cancel' AND status='pending' AND scope<>'event'")) {
+1815:       const auto scope = Value(review, "scope");
+1816:       const auto target = Value(review, "target_id");
+1817:       const auto child = scope == "session" ? Session(target) : Ticket(target);
+1818:       if (clock_() >= Number(child, "end")) {
+1819:         database_.Execute("UPDATE reviews SET status='expired' WHERE id=?", {Value(review, "id")});
+1820:         Log(Value(review, "event_id"), "", "review", Value(review, "id"), "expire_review",
+1821:             "pending", "expired", request);
+1822:       }
+1823:     }
+1824:     for (const auto& ticket : database_.Query("SELECT id FROM tickets ORDER BY id")) {
+1825:       Promote(Value(ticket, "id"), request);
+1826:     }
+1827:     for (const auto& session : database_.Query("SELECT * FROM sessions ORDER BY id")) {
+1828:       Allocate(session, request);
+1829:     }
+1830:     transaction.Commit();
+1831:     if (path_ != ":memory:") {
+1832:       const auto backup = path_ + ".daily-" + TimeText(clock_()).substr(0, 10) + ".bak";
+1833:       if (!std::filesystem::exists(backup)) {
+1834:         database_.Backup(backup);
+1835:       }
+1836:     }
+1837:     user_id_ = saved_user;
+1838:   } catch (...) {
+1839:     user_id_ = saved_user;
+1840:     throw;
+1841:   }
+1842: }
+1843: 
+1844: void Service::Backup(const std::string& destination) {
+1845:   Require("admin");
+1846:   database_.CheckIntegrity();
+1847:   database_.Backup(destination);
+1848: }
+1849: 
+1850: void Service::CheckIntegrity() {
+1851:   Require("admin");
+1852:   database_.CheckIntegrity();
+1853: }
+1854: 
+1855: void Service::SeedDemo() {
+1856:   Ensure(database_.Scalar("SELECT count(*) FROM users") == "0", "演示数据只可写入空数据库");
+1857:   Bootstrap("admin", "Campus2026!");
+1858:   Login("admin", "Campus2026!");
+1859:   CreateUser("organizer", "校园文艺社", "organizer", "Campus2026!", RequestId());
+1860:   CreateUser("student", "程同学", "participant", "Campus2026!", RequestId());
+1861:   CreateUser("student2", "林同学", "participant", "Campus2026!", RequestId());
+1862:   CreateUser("checker", "入口检票员", "checker", "Campus2026!", RequestId());
+1863:   Login("organizer", "Campus2026!");
+1864:   const auto event = CreateEvent("秋日草坪音乐会", "文艺演出",
+1865:                                  "校园乐队与民谣之夜。仅登记线下收退款。", RequestId());
+1866:   const auto now = clock_();
+1867:   const auto session =
+1868:       AddSession(event, {"第一场", "仙林校区四组团体育场", now + 7200, now + 10800, now + 18000, 5},
+1869:                  RequestId());
+1870:   AddTicket(session, "普通票", 2000, 3, {"A01", "A02", "A03"}, RequestId());
+1871:   AddTicket(session, "前排票", 3500, 2, {"B01", "B02"}, RequestId());
+1872:   const auto review = Submit(event, RequestId());
+1873:   Login("admin", "Campus2026!");
+1874:   Decide(review, true, "信息完整", RequestId());
+1875:   Assign(session, "5", false, RequestId());
+1876:   Login("organizer", "Campus2026!");
+1877:   const auto lecture =
+1878:       CreateEvent("大气活性物种的检测及应用", "校园讲座", "欢迎同学们参加学术交流。", RequestId());
+1879:   const auto lecture_session =
+1880:       AddSession(lecture, {"报告场", "大气楼D103报告厅", now + 86400, now + 90000, now + 93600, 3},
+1881:                  RequestId());
+1882:   AddTicket(lecture_session, "免费票", 0, 3, {"C01", "C02", "C03"}, RequestId());
+1883:   const auto lecture_review = Submit(lecture, RequestId());
+1884:   Login("admin", "Campus2026!");
+1885:   Decide(lecture_review, true, "通过", RequestId());
+1886:   Login("student", "Campus2026!");
+1887:   Register("1", RequestId());
+1888:   Login("student2", "Campus2026!");
+1889:   const auto paid = Register("1", RequestId());
+1890:   Login("organizer", "Campus2026!");
+1891:   Receive(paid, 2000, RequestId());
+1892:   Login("student2", "Campus2026!");
+1893:   Cancel(paid, RequestId());
+1894:   Register("3", RequestId());
+1895:   Logout();
+1896: }
+1897: 
+1898: }  // namespace campus
+
+===== exp3/src/main.cpp:1-55 =====
+1: #include <QApplication>
+2: #include <QDir>
+3: #include <QMessageBox>
+4: #include <QStandardPaths>
+5: #include <QTimer>
+6: #include <iostream>
+7: #include <string>
+8: 
+9: #include "campus/window.h"
+10: int main(int argc, char* argv[]) {
+11:   QApplication application(argc, argv);
+12:   application.setApplicationName("CampusTickets");
+13:   application.setOrganizationName("CampusLab");
+14:   QString path = QStandardPaths::writableLocation(QStandardPaths::AppDataLocation);
+15:   QDir().mkpath(path);
+16:   std::string database = (path + "/campus.db").toStdString();
+17:   QString screenshots;
+18:   bool demo = false;
+19:   for (int i = 1; i < argc; ++i) {
+20:     const std::string argument = argv[i];
+21:     if (argument == "--db" && i + 1 < argc) {
+22:       database = argv[++i];
+23:     } else if (argument == "--demo") {
+24:       demo = true;
+25:     } else if (argument == "--smoke" && i + 1 < argc) {
+26:       screenshots = argv[++i];
+27:     } else {
+28:       std::cerr << "Usage: campus_gui [--db PATH] [--demo] [--smoke DIRECTORY]\n";
+29:       return 2;
+30:     }
+31:   }
+32:   try {
+33:     if (demo) {
+34:       campus::Service seed(database);
+35:       seed.SeedDemo();
+36:     }
+37:     campus::Window window(database);
+38:     window.show();
+39:     if (!screenshots.isEmpty()) {
+40:       QTimer::singleShot(100, &window, [&] {
+41:         try {
+42:           window.SmokeScreenshot(screenshots);
+43:           application.exit(0);
+44:         } catch (const std::exception& error) {
+45:           std::cerr << error.what() << '\n';
+46:           application.exit(1);
+47:         }
+48:       });
+49:     }
+50:     return application.exec();
+51:   } catch (const std::exception& error) {
+52:     std::cerr << error.what() << '\n';
+53:     return 1;
+54:   }
+55: }
+
+===== exp3/src/cli.cpp:1-155 =====
+1: #include <iostream>
+2: #include <string>
+3: 
+4: #include "campus/service.h"
+5: 
+6: namespace {
+7: void Print(const campus::Rows& rows) {
+8:   for (const auto& row : rows) {
+9:     for (const auto& field : row) {
+10:       std::cout << field.first << '=' << field.second << " | ";
+11:     }
+12:     std::cout << '\n';
+13:   }
+14:   std::cout << rows.size() << " record(s)\n";
+15: }
+16: 
+17: void Help() {
+18:   std::cout << "CampusTickets CLI\n"
+19:                "Usage: campus_cli DATABASE COMMAND [arguments]\n"
+20:                "  demo                              seed an empty demonstration database\n"
+21:                "  init ADMIN PASSWORD               initialize an empty database\n"
+22:                "  tick                              run timeout, queue, seat and absence jobs\n"
+23:                "  shell                             interactive authenticated terminal\n"
+24:                "Shell commands (IDs are integers):\n"
+25:                "  login USERNAME PASSWORD | logout | whoami\n"
+26:                "  events | sessions EVENT | tickets SESSION | mine\n"
+27:                "  register TICKET | cancel REGISTRATION\n"
+28:                "  receive REGISTRATION AMOUNT_CENTS | abnormal REGISTRATION AMOUNT_CENTS\n"
+29:                "  refund REFUND | checkin REGISTRATION\n"
+30:                "  reviews | approve REVIEW | reject REVIEW REASON\n"
+31:                "  stats EVENT | refunds EVENT | logs | users | notifications\n"
+32:                "  export EVENT PATH | backup PATH | integrity | tick | help | quit\n"
+33:                "Quoted values containing spaces are supported in the shell.\n";
+34: }
+35: }  // namespace
+36: 
+37: #include <iomanip>
+38: #include <sstream>
+39: 
+40: int main(int argc, char* argv[]) {
+41:   if (argc < 3) {
+42:     Help();
+43:     return 2;
+44:   }
+45:   try {
+46:     campus::Service service(argv[1]);
+47:     const std::string command = argv[2];
+48:     if (command == "demo") {
+49:       service.SeedDemo();
+50:       std::cout << "Demo ready\n";
+51:       return 0;
+52:     }
+53:     if (command == "init" && argc == 5) {
+54:       service.Bootstrap(argv[3], argv[4]);
+55:       std::cout << "Administrator created\n";
+56:       return 0;
+57:     }
+58:     if (command == "tick") {
+59:       service.Tick();
+60:       return 0;
+61:     }
+62:     if (command != "shell") {
+63:       Help();
+64:       return 2;
+65:     }
+66:     Help();
+67:     std::string line;
+68:     while (std::cout << "campus> " && std::getline(std::cin, line)) {
+69:       try {
+70:         std::istringstream input(line);
+71:         std::string operation;
+72:         input >> operation;
+73:         if (operation.empty()) {
+74:           continue;
+75:         }
+76:         if (operation == "quit") {
+77:           break;
+78:         }
+79:         campus::Params arguments;
+80:         std::string argument;
+81:         while (input >> std::quoted(argument)) {
+82:           arguments.push_back(argument);
+83:         }
+84:         const auto get = [&](std::size_t index) -> std::string {
+85:           if (index >= arguments.size()) {
+86:             throw campus::Error("Missing command argument");
+87:           }
+88:           return arguments[index];
+89:         };
+90:         const auto request = campus::RequestId();
+91:         if (operation == "login") {
+92:           Print({service.Login(get(0), get(1))});
+93:         } else if (operation == "logout") {
+94:           service.Logout();
+95:         } else if (operation == "whoami") {
+96:           Print({service.CurrentUser()});
+97:         } else if (operation == "events") {
+98:           Print(service.Events());
+99:         } else if (operation == "sessions") {
+100:           Print(service.Sessions(get(0)));
+101:         } else if (operation == "tickets") {
+102:           Print(service.Tickets(get(0)));
+103:         } else if (operation == "mine") {
+104:           Print(service.Registrations());
+105:         } else if (operation == "register") {
+106:           std::cout << service.Register(get(0), request) << '\n';
+107:         } else if (operation == "cancel") {
+108:           service.Cancel(get(0), request);
+109:         } else if (operation == "receive") {
+110:           service.Receive(get(0), std::stoi(get(1)), request);
+111:         } else if (operation == "abnormal") {
+112:           service.AbnormalReceipt(get(0), std::stoi(get(1)), request);
+113:         } else if (operation == "refund") {
+114:           service.CompleteRefund(get(0), request);
+115:         } else if (operation == "checkin") {
+116:           service.CheckIn(get(0), request);
+117:         } else if (operation == "reviews") {
+118:           Print(service.Reviews());
+119:         } else if (operation == "approve") {
+120:           service.Decide(get(0), true, "CLI approved", request);
+121:         } else if (operation == "reject") {
+122:           service.Decide(get(0), false, get(1), request);
+123:         } else if (operation == "stats") {
+124:           Print(service.Statistics(get(0)));
+125:         } else if (operation == "refunds") {
+126:           Print(service.Refunds(get(0)));
+127:         } else if (operation == "logs") {
+128:           Print(service.Logs());
+129:         } else if (operation == "users") {
+130:           Print(service.Users());
+131:         } else if (operation == "notifications") {
+132:           Print(service.Notifications());
+133:         } else if (operation == "export") {
+134:           service.ExportCsv(get(0), get(1));
+135:         } else if (operation == "backup") {
+136:           service.Backup(get(0));
+137:         } else if (operation == "integrity") {
+138:           service.CheckIntegrity();
+139:         } else if (operation == "tick") {
+140:           service.Tick();
+141:         } else if (operation == "help") {
+142:           Help();
+143:         } else {
+144:           throw campus::Error("Unknown command");
+145:         }
+146:       } catch (const std::exception& error) {
+147:         std::cout << "FAILED: " << error.what() << '\n';
+148:       }
+149:     }
+150:     return 0;
+151:   } catch (const std::exception& error) {
+152:     std::cerr << "FAILED: " << error.what() << '\n';
+153:     return 1;
+154:   }
+155: }
+
+===== exp3/src/window.cpp:1-330 =====
+1: #include "campus/window.h"
+2: 
+3: #include <QApplication>
+4: #include <QButtonGroup>
+5: #include <QCheckBox>
+6: #include <QComboBox>
+7: #include <QDateTimeEdit>
+8: #include <QDialog>
+9: #include <QDialogButtonBox>
+10: #include <QDir>
+11: #include <QDoubleSpinBox>
+12: #include <QFile>
+13: #include <QFileDialog>
+14: #include <QFormLayout>
+15: #include <QFrame>
+16: #include <QGridLayout>
+17: #include <QHeaderView>
+18: #include <QInputDialog>
+19: #include <QInputMethodEvent>
+20: #include <QLabel>
+21: #include <QLineEdit>
+22: #include <QMessageBox>
+23: #include <QMouseEvent>
+24: #include <QPushButton>
+25: #include <QRadioButton>
+26: #include <QScrollArea>
+27: #include <QScrollBar>
+28: #include <QSignalBlocker>
+29: #include <QSpinBox>
+30: #include <QSplitter>
+31: #include <QStandardPaths>
+32: #include <QStatusBar>
+33: #include <QTextEdit>
+34: #include <QTimer>
+35: #include <QToolButton>
+36: #include <algorithm>
+37: #include <memory>
+38: #include <string>
+39: #include <utility>
+40: #include <vector>
+41: 
+42: namespace campus {
+43: namespace {
+44: // User cancellation stops the current UI flow without an error warning.
+45: class UserCancelled : public std::exception {
+46:  public:
+47:   const char* what() const noexcept override { return "User cancelled"; }
+48: };
+49: 
+50: // A card can be selected for the additional actions in the header menu.
+51: class RecordCard : public QFrame {
+52:  public:
+53:   explicit RecordCard(std::function<void()> select) : select_(std::move(select)) {}
+54: 
+55:  protected:
+56:   void mousePressEvent(QMouseEvent* event) override {
+57:     select_();
+58:     QFrame::mousePressEvent(event);
+59:   }
+60: 
+61:  private:
+62:   std::function<void()> select_;
+63: };
+64: 
+65: QString Text(const std::string& value) { return QString::fromStdString(value); }
+66: std::string String(const QString& value) { return value.trimmed().toStdString(); }
+67: 
+68: QLineEdit* Field(QFormLayout* form, const QString& label, const QString& value = "") {
+69:   form->setRowWrapPolicy(QFormLayout::WrapAllRows);
+70:   auto* input = new QLineEdit(value);
+71:   input->setAttribute(Qt::WA_InputMethodEnabled, true);
+72:   input->setInputMethodHints(Qt::ImhNone);
+73:   form->addRow(label, input);
+74:   return input;
+75: }
+76: 
+77: bool Accept(QDialog* dialog, QFormLayout* form) {
+78:   dialog->setFixedWidth(361);
+79:   form->setRowWrapPolicy(QFormLayout::WrapAllRows);
+80:   auto* buttons = new QDialogButtonBox(QDialogButtonBox::Ok | QDialogButtonBox::Cancel);
+81:   form->addRow(buttons);
+82:   QObject::connect(buttons, &QDialogButtonBox::accepted, dialog, &QDialog::accept);
+83:   QObject::connect(buttons, &QDialogButtonBox::rejected, dialog, &QDialog::reject);
+84:   return dialog->exec() == QDialog::Accepted;
+85: }
+86: 
+87: struct TicketEditor : public QFrame {
+88:   std::string id;
+89:   QLineEdit* name = nullptr;
+90:   QDoubleSpinBox* price = nullptr;
+91:   QSpinBox* capacity = nullptr;
+92:   QTextEdit* seats = nullptr;
+93:   bool removed = false;
+94: 
+95:   TicketEditor(const DraftTicket& input, int ordinal, bool published = false) : id(input.id) {
+96:     setObjectName("card");
+97:     setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Fixed);
+98:     auto* layout = new QVBoxLayout(this);
+99:     layout->setSizeConstraint(QLayout::SetMinimumSize);
+100:     layout->setContentsMargins(12, 14, 12, 14);
+101:     auto* heading = new QLabel(QString("票种 %1").arg(ordinal));
+102:     heading->setObjectName("cardTitle");
+103:     layout->addWidget(heading);
+104:     auto* form = new QFormLayout;
+105:     name = Field(form, "票种名称", Text(input.name));
+106:     name->setObjectName("draftTicketName");
+107:     price = new QDoubleSpinBox;
+108:     price->setRange(0, 100000);
+109:     price->setDecimals(2);
+110:     price->setSuffix(" 元");
+111:     price->setValue(input.price_cents / 100.0);
+112:     form->addRow("价格（免费填 0）", price);
+113:     capacity = new QSpinBox;
+114:     capacity->setObjectName("draftTicketCapacity");
+115:     capacity->setRange(1, 100000);
+116:     capacity->setValue(input.capacity);
+117:     form->addRow("票种容量", capacity);
+118:     auto* prefix = Field(form, "自动排号前缀", QString("T%1-").arg(ordinal));
+119:     auto* generate = new QPushButton("按容量生成座位编号");
+120:     generate->setProperty("secondary", true);
+121:     form->addRow(generate);
+122:     seats = new QTextEdit;
+123:     seats->setObjectName("draftTicketSeats");
+124:     seats->setAcceptRichText(false);
+125:     seats->setFixedHeight(90);
+126:     seats->setPlaceholderText("例如 A01,A02,A03；场次内座位编号不能重复");
+127:     QStringList labels;
+128:     for (const auto& label : input.seats) {
+129:       labels << Text(label);
+130:     }
+131:     seats->setPlainText(labels.join(','));
+132:     form->addRow("座位编号（逗号或换行分隔）", seats);
+133:     layout->addLayout(form);
+134:     connect(generate, &QPushButton::clicked, this, [this, prefix] {
+135:       QStringList labels;
+136:       for (int i = 1; i <= capacity->value(); ++i) {
+137:         labels << prefix->text().trimmed() + QString::number(i).rightJustified(3, '0');
+138:       }
+139:       seats->setPlainText(labels.join(','));
+140:     });
+141:     auto* remove = new QPushButton("移除此票种");
+142:     remove->setProperty("secondary", true);
+143:     remove->setVisible(!published || id.empty());
+144:     layout->addWidget(remove);
+145:     if (published && !id.empty()) {
+146:       price->setEnabled(!input.price_locked);
+147:       if (input.price_locked) {
+148:         auto* locked = new QLabel("已有报名，原票价不可修改；新价格请添加票种。");
+149:         locked->setWordWrap(true);
+150:         locked->setObjectName("muted");
+151:         layout->addWidget(locked);
+152:       }
+153:       if (input.seats_locked) {
+154:         capacity->setEnabled(false);
+155:         seats->setReadOnly(true);
+156:         prefix->setEnabled(false);
+157:         generate->setEnabled(false);
+158:       }
+159:       if (input.cancelled) {
+160:         setEnabled(false);
+161:       }
+162:     }
+163:     connect(remove, &QPushButton::clicked, this, [this] {
+164:       removed = true;
+165:       hide();
+166:     });
+167:   }
+168: 
+169:   DraftTicket Read() const {
+170:     DraftTicket output;
+171:     output.id = id;
+172:     output.name = String(name->text());
+173:     output.price_cents = qRound(price->value() * 100);
+174:     output.capacity = capacity->value();
+175:     auto text = seats->toPlainText();
+176:     text.replace(QString("，"), ",").replace('\n', ',');
+177:     for (const auto& seat : text.split(',', Qt::SkipEmptyParts)) {
+178:       if (!seat.trimmed().isEmpty()) {
+179:         output.seats.push_back(String(seat));
+180:       }
+181:     }
+182:     return output;
+183:   }
+184: };
+185: 
+186: struct SessionEditor : public QFrame {
+187:   std::string id;
+188:   QLineEdit* name = nullptr;
+189:   QLineEdit* location = nullptr;
+190:   QDateTimeEdit* deadline = nullptr;
+191:   QDateTimeEdit* start = nullptr;
+192:   QDateTimeEdit* end = nullptr;
+193:   QSpinBox* capacity = nullptr;
+194:   QVBoxLayout* ticket_layout = nullptr;
+195:   std::vector<TicketEditor*> tickets;
+196:   bool removed = false;
+197:   bool published = false;
+198:   bool tickets_locked = false;
+199: 
+200:   SessionEditor(const DraftSession& input, int ordinal, bool published_edit = false)
+201:       : id(input.id), published(published_edit) {
+202:     setObjectName("card");
+203:     setSizePolicy(QSizePolicy::Expanding, QSizePolicy::Fixed);
+204:     auto* layout = new QVBoxLayout(this);
+205:     layout->setSizeConstraint(QLayout::SetMinimumSize);
+206:     layout->setContentsMargins(12, 16, 12, 16);
+207:     layout->setSpacing(12);
+208:     auto* heading = new QLabel(QString("场次 %1 · 报名设置").arg(ordinal));
+209:     heading->setObjectName("cardTitle");
+210:     layout->addWidget(heading);
+211:     auto* form = new QFormLayout;
+212:     name = Field(form, "场次名称", Text(input.details.name));
+213:     name->setObjectName("draftSessionName");
+214:     location = Field(form, "活动地点", Text(input.details.location));
+215:     location->setObjectName("draftSessionLocation");
+216:     auto date = [&](const QString& label, std::int64_t time, const char* object) {
+217:       auto* field = new QDateTimeEdit(QDateTime::fromSecsSinceEpoch(time));
+218:       field->setObjectName(object);
+219:       field->setDisplayFormat("yyyy-MM-dd HH:mm");
+220:       field->setCalendarPopup(true);
+221:       form->addRow(label, field);
+222:       return field;
+223:     };
+224:     deadline = date("报名截止时间", input.details.deadline, "draftSessionDeadline");
+225:     start = date("场次开始时间", input.details.start, "draftSessionStart");
+226:     end = date("场次结束时间", input.details.end, "draftSessionEnd");
+227:     capacity = new QSpinBox;
+228:     capacity->setObjectName("draftSessionCapacity");
+229:     capacity->setRange(1, 100000);
+230:     capacity->setValue(input.details.capacity);
+231:     form->addRow("场次总容量", capacity);
+232:     layout->addLayout(form);
+233:     ticket_layout = new QVBoxLayout;
+234:     layout->addLayout(ticket_layout);
+235:     tickets_locked =
+236:         published && !id.empty() && (input.cancelled || Now() >= input.details.deadline);
+237:     for (const auto& ticket : input.tickets) {
+238:       AddTicket(ticket);
+239:     }
+240:     auto* add = new QPushButton("添加票种 ＋");
+241:     add->setObjectName("addDraftTicketButton");
+242:     add->setProperty("secondary", true);
+243:     layout->addWidget(add);
+244:     connect(add, &QPushButton::clicked, this, [this] {
+245:       DraftTicket ticket;
+246:       ticket.name = "普通票";
+247:       ticket.capacity = 5;
+248:       const auto prefix = "T" + std::to_string(tickets.size() + 1) + "-";
+249:       for (int i = 1; i <= 5; ++i) {
+250:         ticket.seats.push_back(prefix + std::to_string(i));
+251:       }
+252:       AddTicket(ticket);
+253:     });
+254:     auto* remove = new QPushButton("移除此场次");
+255:     remove->setProperty("secondary", true);
+256:     remove->setVisible(!published || id.empty());
+257:     if (published && !id.empty()) {
+258:       if (input.deadline_locked) {
+259:         deadline->setReadOnly(true);
+260:       }
+261:       if (input.cancelled || Now() >= input.details.start) {
+262:         for (auto* field : {static_cast<QWidget*>(name), static_cast<QWidget*>(location),
+263:                             static_cast<QWidget*>(deadline), static_cast<QWidget*>(start),
+264:                             static_cast<QWidget*>(end), static_cast<QWidget*>(capacity)}) {
+265:           field->setEnabled(false);
+266:         }
+267:       }
+268:       add->setEnabled(!tickets_locked);
+269:       auto* note = new QLabel(
+270:           "原有场次、票种不能直接删除，取消需单独提交取消审核。锁定的票价、座位或截止时间不能修改"
+271:           "。");
+272:       note->setWordWrap(true);
+273:       note->setObjectName("muted");
+274:       layout->addWidget(note);
+275:     }
+276:     layout->addWidget(remove);
+277:     connect(remove, &QPushButton::clicked, this, [this] {
+278:       removed = true;
+279:       hide();
+280:     });
+281:   }
+282: 
+283:   void AddTicket(const DraftTicket& input) {
+284:     auto* editor = new TicketEditor(input, static_cast<int>(tickets.size() + 1), published);
+285:     if (tickets_locked) {
+286:       editor->setEnabled(false);
+287:     }
+288:     tickets.push_back(editor);
+289:     ticket_layout->addWidget(editor);
+290:   }
+291: 
+292:   DraftSession Read() const {
+293:     DraftSession output;
+294:     output.id = id;
+295:     output.details = {String(name->text()),
+296:                       String(location->text()),
+297:                       deadline->dateTime().toSecsSinceEpoch(),
+298:                       start->dateTime().toSecsSinceEpoch(),
+299:                       end->dateTime().toSecsSinceEpoch(),
+300:                       capacity->value()};
+301:     for (const auto* ticket : tickets) {
+302:       if (!ticket->removed) {
+303:         output.tickets.push_back(ticket->Read());
+304:       }
+305:     }
+306:     return output;
+307:   }
+308: };
+309: 
+310: DraftSession DefaultDraftSession(int ordinal) {
+311:   DraftSession session;
+312:   const auto now = Now();
+313:   session.details = {
+314:       "第" + std::to_string(ordinal) + "场", "", now + 86400, now + 90000, now + 93600, 5};
+315:   DraftTicket ticket;
+316:   ticket.name = "普通票";
+317:   ticket.capacity = 5;
+318:   for (int i = 1; i <= 5; ++i) {
+319:     ticket.seats.push_back("A0" + std::to_string(i));
+320:   }
+321:   session.tickets.push_back(ticket);
+322:   return session;
+323: }
+324: 
+325: QString Format(const Row& row, const std::string& key) {
+326:   const auto value = Value(row, key);
+327:   if (key == "status") {
+328:     return Text(StatusText(value));
+329:   }
+330:   if (key == "role") {
+
+===== exp3/src/window.cpp:389-400 =====
+389:   auto* timer = new QTimer(this);
+390:   connect(timer, &QTimer::timeout, this, [this] {
+391:     try {
+392:       service_.Tick();
+393:     } catch (const std::exception& error) {
+394:       statusBar()->showMessage("后台任务失败：" + Text(error.what()), 15000);
+395:     }
+396:   });
+397:   timer->start(1000);
+398: }
+399: 
+400: void Window::LoginPage() {
+
+===== exp3/src/window.cpp:410-700 =====
+410:   auto* header = new QWidget;
+411:   header->setObjectName("header");
+412:   header->setFixedHeight(57);
+413:   auto* top = new QHBoxLayout(header);
+414:   top->setContentsMargins(20, 0, 20, 0);
+415:   auto* brand = new QLabel("校园活动");
+416:   brand->setObjectName("brand");
+417:   top->addWidget(brand);
+418:   root->addWidget(header);
+419:   auto* content = new QWidget;
+420:   auto* layout = new QVBoxLayout(content);
+421:   layout->setContentsMargins(16, 22, 16, 16);
+422:   layout->setSpacing(10);
+423:   auto* title = new QLabel("发现活动，连接校园");
+424:   title->setObjectName("title");
+425:   title->setStyleSheet("color:#24634E;");
+426:   layout->addWidget(title);
+427:   layout->addSpacing(8);
+428:   layout->addWidget(new QLabel("账号"));
+429:   auto* username = new QLineEdit;
+430:   username->setPlaceholderText("请输入账号");
+431:   username->setObjectName("loginUsername");
+432:   layout->addWidget(username);
+433:   layout->addSpacing(12);
+434:   layout->addWidget(new QLabel("密码"));
+435:   auto* password = new QLineEdit;
+436:   password->setPlaceholderText("请输入密码");
+437:   password->setObjectName("loginPassword");
+438:   password->setEchoMode(QLineEdit::Password);
+439:   layout->addWidget(password);
+440:   layout->addSpacing(12);
+441:   layout->addWidget(new QLabel("选择身份"));
+442:   auto* identity = new QComboBox;
+443:   identity->addItem("根据登录账号自动识别");
+444:   layout->addWidget(identity);
+445:   layout->addSpacing(14);
+446:   auto* login = new QPushButton("登录");
+447:   login->setObjectName("loginButton");
+448:   login->setMinimumHeight(49);
+449:   layout->addWidget(login);
+450:   auto* initialize = new QPushButton("首次使用 · 初始化管理员", content);
+451:   initialize->setProperty("secondary", true);
+452:   initialize->hide();
+453:   top->addStretch();
+454:   auto* setup = new QToolButton;
+455:   setup->setObjectName("more");
+456:   setup->setText("⋯");
+457:   auto* setup_menu = new QMenu(setup);
+458:   setup_menu->addAction("首次使用 · 初始化管理员", initialize, &QPushButton::click);
+459:   setup->setMenu(setup_menu);
+460:   setup->setPopupMode(QToolButton::InstantPopup);
+461:   top->addWidget(setup);
+462:   connect(initialize, &QPushButton::clicked, this, [this, username, password] {
+463:     Run([&] { service_.Bootstrap(String(username->text()), password->text().toStdString()); },
+464:         false);
+465:   });
+466:   connect(login, &QPushButton::clicked, this, [this, username, password] {
+467:     Run(
+468:         [&] {
+469:           user_ = service_.Login(String(username->text()), password->text().toStdString());
+470:           Shell();
+471:         },
+472:         false);
+473:   });
+474:   connect(password, &QLineEdit::returnPressed, login, &QPushButton::click);
+475:   layout->addStretch();
+476:   root->addWidget(content, 1);
+477:   auto* footer = new QWidget;
+478:   footer->setObjectName("footer");
+479:   footer->setFixedHeight(83);
+480:   auto* navigation = new QHBoxLayout(footer);
+481:   for (const auto& name : {"发现活动", "我的报名", "操作记录"}) {
+482:     auto* tab = new QPushButton(name);
+483:     tab->setObjectName("tab");
+484:     navigation->addWidget(tab, 1);
+485:     connect(tab, &QPushButton::clicked, this, [username] { username->setFocus(); });
+486:   }
+487:   root->addWidget(footer);
+488:   setCentralWidget(container);
+489: }
+490: 
+491: void Window::Shell() {
+492:   tabs_.clear();
+493:   auto* container = new QWidget;
+494:   root_layout_ = new QVBoxLayout(container);
+495:   root_layout_->setContentsMargins(0, 0, 0, 0);
+496:   root_layout_->setSpacing(0);
+497:   auto* header = new QWidget;
+498:   header->setObjectName("header");
+499:   header->setFixedHeight(57);
+500:   auto* top = new QHBoxLayout(header);
+501:   top->setContentsMargins(20, 0, 14, 0);
+502:   auto* brand = new QLabel("校园活动");
+503:   brand->setObjectName("brand");
+504:   top->addWidget(brand);
+505:   top->addStretch();
+506:   auto* role_label = new QLabel(Text(RoleText(Value(user_, "role"))));
+507:   role_label->setObjectName("muted");
+508:   top->addWidget(role_label);
+509:   auto* more = new QToolButton;
+510:   more->setObjectName("more");
+511:   more->setText("⋯");
+512:   more_menu_ = new QMenu(more);
+513:   more->setMenu(more_menu_);
+514:   more->setPopupMode(QToolButton::InstantPopup);
+515:   top->addWidget(more);
+516:   root_layout_->addWidget(header);
+517:   auto* panel = new QWidget;
+518:   body_ = new QVBoxLayout(panel);
+519:   body_->setContentsMargins(16, 16, 16, 18);
+520:   body_->setSpacing(14);
+521:   body_->setAlignment(Qt::AlignTop);
+522:   body_->setSizeConstraint(QLayout::SetMinimumSize);
+523:   auto* scroll = new QScrollArea;
+524:   scroll->setWidgetResizable(true);
+525:   scroll->setHorizontalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
+526:   scroll->setWidget(panel);
+527:   root_layout_->addWidget(scroll, 1);
+528:   const auto role = Value(user_, "role");
+529:   QStringList pages;
+530:   if (role == "participant") {
+531:     pages = QStringList{"发现活动", "我的报名", "操作记录"};
+532:   }
+533:   if (role == "organizer") {
+534:     pages = QStringList{"我的活动", "报名与收退款", "统计与导出", "操作记录"};
+535:   }
+536:   if (role == "admin") {
+537:     pages = QStringList{"活动审核", "账号管理", "检票分配", "操作记录"};
+538:   }
+539:   if (role == "checker") {
+540:     pages = QStringList{"分配场次与检票"};
+541:   }
+542:   auto* footer = new QWidget;
+543:   footer->setObjectName("footer");
+544:   footer->setFixedHeight(83);
+545:   auto* navigation = new QHBoxLayout(footer);
+546:   navigation->setContentsMargins(12, 8, 12, 24);
+547:   navigation->setSpacing(4);
+548:   for (const auto& page : pages) {
+549:     QString label = page;
+550:     if (page == "报名与收退款") {
+551:       label = "报名管理";
+552:     }
+553:     if (page == "统计与导出") {
+554:       label = "统计导出";
+555:     }
+556:     auto* tab = new QPushButton(label);
+557:     tab->setObjectName("tab");
+558:     tab->setProperty("page", page);
+559:     tab->setCheckable(true);
+560:     tabs_.push_back(tab);
+561:     navigation->addWidget(tab, 1);
+562:     connect(tab, &QPushButton::clicked, this,
+563:             [this, page] { Run([&] { ShowPage(page); }, false); });
+564:   }
+565:   root_layout_->addWidget(footer);
+566:   setCentralWidget(container);
+567:   ShowPage(pages.front());
+568: }
+569: 
+570: void Window::ShowPage(const QString& page) {
+571:   page_ = page;
+572:   while (auto* item = body_->takeAt(0)) {
+573:     if (item->widget()) {
+574:       item->widget()->hide();
+575:       item->widget()->deleteLater();
+576:     }
+577:     delete item;
+578:   }
+579:   records_ = nullptr;
+580:   selected_row_ = -1;
+581:   actions_by_name_.clear();
+582:   more_menu_->clear();
+583:   const auto role = Value(user_, "role");
+584:   if (role == "participant") {
+585:     more_menu_->addAction("消息通知", this, [this] { Run([&] { ShowPage("消息通知"); }, false); });
+586:   }
+587:   if (role == "organizer") {
+588:     more_menu_->addAction("我的申请", this, [this] { Run([&] { ShowPage("我的申请"); }, false); });
+589:   }
+590:   if (role == "admin") {
+591:     more_menu_->addAction("备份与检查", this,
+592:                           [this] { Run([&] { ShowPage("备份与检查"); }, false); });
+593:   }
+594:   more_menu_->addAction("退出登录", this, [this] {
+595:     service_.Logout();
+596:     LoginPage();
+597:   });
+598:   more_menu_->addSeparator();
+599:   for (auto* tab : tabs_) {
+600:     auto target = page;
+601:     if (page == "编辑账号") {
+602:       target = "账号管理";
+603:     }
+604:     if (page == "新建活动" || page == "编辑草稿" || page == "修改已发布活动") {
+605:       target = "我的活动";
+606:     }
+607:     if (page == "活动详情" || page == "选择票种") {
+608:       target = "发现活动";
+609:     }
+610:     tab->setChecked(tab->property("page").toString() == target);
+611:   }
+612:   auto* title = new QLabel(page);
+613:   title->setObjectName("title");
+614:   if (page != "发现活动" && page != "操作记录") {
+615:     body_->addWidget(title);
+616:   } else {
+617:     title->deleteLater();
+618:   }
+619:   if (page == "新建活动" || page == "编辑草稿" || page == "修改已发布活动") {
+620:     CreateEventPage();
+621:   } else if (page == "活动详情") {
+622:     DetailsPage();
+623:   } else if (page == "选择票种") {
+624:     TicketPage();
+625:   } else if (page == "发现活动" || page == "我的活动") {
+626:     EventsPage();
+627:   } else if (page == "我的报名" || page == "报名与收退款" || page == "分配场次与检票") {
+628:     RegistrationsPage();
+629:   } else if (page == "活动审核" || page == "我的申请") {
+630:     ReviewsPage();
+631:   } else if (page == "编辑账号") {
+632:     EditUserPage();
+633:   } else if (page == "账号管理") {
+634:     UsersPage();
+635:   } else if (page == "检票分配") {
+636:     AssignmentPage();
+637:   } else if (page == "统计与导出") {
+638:     StatisticsPage();
+639:   } else if (page == "操作记录") {
+640:     LogsPage();
+641:   } else if (page == "消息通知") {
+642:     NotificationsPage();
+643:   } else {
+644:     Button("备份数据库", [this] {
+645:       const auto path = QFileDialog::getSaveFileName(this, "备份", "campus-backup.db");
+646:       if (!path.isEmpty()) {
+647:         service_.Backup(path.toStdString());
+648:       }
+649:     });
+650:     Button("检查数据完整性", [this] { service_.CheckIntegrity(); });
+651:   }
+652: }
+653: 
+654: void Window::Run(const std::function<void()>& action, bool refresh) {
+655:   try {
+656:     const auto previous_page = page_;
+657:     action();
+658:     if (refresh && !user_.empty() && page_ == previous_page) {
+659:       ShowPage(page_);
+660:     }
+661:   } catch (const UserCancelled&) {
+662:     return;
+663:   } catch (const std::exception& error) {
+664:     QMessageBox::warning(this, "操作未完成", Text(error.what()));
+665:   }
+666: }
+667: 
+668: void Window::Button(const QString& text, const std::function<void()>& action) {
+669:   actions_by_name_[text] = action;
+670:   if (text == "新建活动" || text == "创建新账号" || text == "导出当前活动 CSV 名单" ||
+671:       page_ == "备份与检查") {
+672:     auto* button = new QPushButton(text == "新建活动" ? "新建活动 ＋" : text);
+673:     if (text == "新建活动") {
+674:       button->setObjectName("createEventButton");
+675:       body_->insertWidget(1, button);
+676:     } else {
+677:       body_->addWidget(button);
+678:     }
+679:     connect(button, &QPushButton::clicked, this,
+680:             [this, action, text] { Run(action, text != "新建活动"); });
+681:   } else {
+682:     more_menu_->addAction(text, this, [this, action, text] { Run(action, text != "新建活动"); });
+683:   }
+684: }
+685: 
+686: void Window::CardAction(QVBoxLayout* layout, const QString& label, int row, const QString& action,
+687:                         bool secondary) {
+688:   auto* button = new QPushButton(label);
+689:   if (action == "编辑账号") {
+690:     button->setObjectName("editUserButton_" + Text(Value(displayed_[row], "id")));
+691:   }
+692:   button->setMinimumHeight(46);
+693:   button->setProperty("secondary", secondary);
+694:   layout->addWidget(button);
+695:   connect(button, &QPushButton::clicked, this, [this, row, action] {
+696:     selected_row_ = row;
+697:     const auto found = actions_by_name_.find(action);
+698:     if (found != actions_by_name_.end()) {
+699:       Run(found->second);
+700:     }
+
+===== exp3/src/window.cpp:800-820 =====
+800:         }
+801:         if (!pending.empty()) {
+802:           const Row kinds{{"publish", "发布"}, {"edit", "修改"}, {"cancel", "取消"}};
+803:           label(Text(Value(kinds, Value(pending, "kind"))) + "申请待审核，可主动撤回");
+804:         }
+805:         auto* edit = new QPushButton(pending.empty() ? "编辑活动" : "查看待审核申请");
+806:         edit->setObjectName("editEventButton_" + Text(Value(row, "id")));
+807:         edit->setProperty("secondary", true);
+808:         layout->addWidget(edit);
+809:         connect(edit, &QPushButton::clicked, this, [this, row, pending, i] {
+810:           selected_row_ = static_cast<int>(i);
+811:           Run([&] {
+812:             if (pending.empty()) {
+813:               EditEventDialog(row);
+814:             } else {
+815:               ShowPage("我的申请");
+816:             }
+817:           });
+818:         });
+819:         if (!pending.empty()) {
+820:           auto* withdraw = new QPushButton("撤回待审核申请");
+
+===== exp3/src/window.cpp:1938-1970 =====
+1938:                 [&] {
+1939:                   update_tickets();
+1940:                   update();
+1941:                 },
+1942:                 false);
+1943:           });
+1944:   connect(tickets, QOverload<int>::of(&QComboBox::currentIndexChanged), this,
+1945:           [this, update](int) { Run(update, false); });
+1946:   update_sessions();
+1947:   auto* export_button = new QPushButton("导出 CSV 名单");
+1948:   body_->addWidget(export_button);
+1949:   connect(export_button, &QPushButton::clicked, this, [this, events, sessions, tickets, status] {
+1950:     Run(
+1951:         [&] {
+1952:           if (events->currentIndex() < 0) {
+1953:             throw Error("请先选择活动");
+1954:           }
+1955:           const auto destination =
+1956:               QFileDialog::getSaveFileName(this, "导出名单", "registrations.csv", "CSV (*.csv)");
+1957:           if (!destination.isEmpty()) {
+1958:             service_.ExportCsv(events->currentData().toString().toStdString(),
+1959:                                destination.toStdString(),
+1960:                                sessions->currentData().toString().toStdString(),
+1961:                                tickets->currentData().toString().toStdString(),
+1962:                                status->currentData().toString().toStdString());
+1963:           }
+1964:         },
+1965:         false);
+1966:   });
+1967: }
+1968: 
+1969: void Window::LogsPage() {
+1970:   auto* filters = new QWidget;
+
+===== exp3/tests/core_tests.cpp:1-170 =====
+1: #include <atomic>
+2: #include <filesystem>
+3: #include <fstream>
+4: #include <functional>
+5: #include <iostream>
+6: #include <stdexcept>
+7: #include <string>
+8: #include <thread>
+9: #include <vector>
+10: 
+11: #include "campus/service.h"
+12: 
+13: namespace {
+14: int assertions = 0;
+15: 
+16: void Check(bool condition, const std::string& message) {
+17:   ++assertions;
+18:   if (!condition) {
+19:     throw std::runtime_error(message);
+20:   }
+21: }
+22: 
+23: void Reject(const std::function<void()>& operation, const std::string& message) {
+24:   ++assertions;
+25:   try {
+26:     operation();
+27:   } catch (const campus::Error&) {
+28:     return;
+29:   }
+30:   throw std::runtime_error("Expected rejection: " + message);
+31: }
+32: 
+33: struct Fixture {
+34:   std::string path = "/tmp/campus-test-" + campus::RequestId() + ".db";
+35:   std::int64_t time = 1900000000;
+36:   campus::Service service{path, [this] { return time; }};
+37:   std::string event;
+38:   std::string session;
+39:   std::string ticket;
+40:   std::string checker;
+41: 
+42:   Fixture() {
+43:     service.Bootstrap("admin", "TestPass2026!");
+44:     service.Login("admin", "TestPass2026!");
+45:     service.CreateUser("owner", "组织者", "organizer", "TestPass2026!", campus::RequestId());
+46:     service.CreateUser("other", "另一组织者", "organizer", "TestPass2026!", campus::RequestId());
+47:     checker =
+48:         service.CreateUser("checker", "检票员", "checker", "TestPass2026!", campus::RequestId());
+49:     for (int i = 0; i < 8; ++i) {
+50:       const auto name = "p" + std::to_string(i);
+51:       service.CreateUser(name, i == 0 ? "=HYPERLINK(1)" : name, "participant", "TestPass2026!",
+52:                          campus::RequestId());
+53:     }
+54:     Login("owner");
+55:   }
+56: 
+57:   ~Fixture() {
+58:     for (const auto& file : std::filesystem::directory_iterator("/tmp")) {
+59:       if (file.path().string().find(path + ".daily-") == 0) {
+60:         std::error_code ignored;
+61:         std::filesystem::remove(file.path(), ignored);
+62:       }
+63:     }
+64:     // The connection is closed after this body; POSIX permits removing open files.
+65:     for (const auto& suffix : {"", "-wal", "-shm", ".bak", ".csv"}) {
+66:       std::error_code ignored;
+67:       std::filesystem::remove(path + suffix, ignored);
+68:     }
+69:   }
+70: 
+71:   void Login(const std::string& name) { service.Login(name, "TestPass2026!"); }
+72: 
+73:   void Publish(int price = 0, int capacity = 1) {
+74:     Login("owner");
+75:     event = service.CreateEvent("音乐会", "文艺", "校园音乐会", campus::RequestId());
+76:     session = service.AddSession(
+77:         event, {"第一场", "仙林", time + 3600, time + 7200, time + 10800, capacity},
+78:         campus::RequestId());
+79:     campus::Params seats;
+80:     for (int i = 0; i < capacity; ++i) {
+81:       seats.push_back("A0" + std::to_string(i));
+82:     }
+83:     ticket = service.AddTicket(session, "普通票", price, capacity, seats, campus::RequestId());
+84:     const auto review = service.Submit(event, campus::RequestId());
+85:     Login("admin");
+86:     service.Decide(review, true, "ok", campus::RequestId());
+87:     service.Assign(session, checker, false, campus::RequestId());
+88:   }
+89: 
+90:   std::string Register(int participant) {
+91:     Login("p" + std::to_string(participant));
+92:     return service.Register(ticket, campus::RequestId());
+93:   }
+94: 
+95:   campus::Row Registration(const std::string& id) {
+96:     Login("owner");
+97:     for (const auto& row : service.Registrations(event)) {
+98:       if (campus::Value(row, "id") == id) {
+99:         return row;
+100:       }
+101:     }
+102:     throw std::runtime_error("Missing registration");
+103:   }
+104: };
+105: 
+106: void TestQueueAndCancellation() {
+107:   Fixture f;
+108:   f.Publish();
+109:   const auto first = f.Register(0);
+110:   const auto second = f.Register(1);
+111:   const auto third = f.Register(2);
+112:   Check(campus::Value(f.Registration(second), "status") == "waiting", "full -> waiting");
+113:   f.Login("p0");
+114:   f.service.Cancel(first, campus::RequestId());
+115:   Check(campus::Value(f.Registration(second), "status") == "registered", "first waiter promoted");
+116:   Check(campus::Value(f.Registration(third), "status") == "waiting", "FIFO remains");
+117:   f.Login("p0");
+118:   Reject([&] { f.service.Register(f.ticket, campus::RequestId()); },
+119:          "cancelled cannot re-register");
+120:   f.Login("owner");
+121:   Check(f.service.Refunds(f.event).empty(), "free cancellation no refund");
+122:   Check(campus::Value(f.service.Statistics(f.event).front(), "occupied") == "1", "one occupied");
+123: }
+124: 
+125: void TestPaymentAndRefund() {
+126:   Fixture f;
+127:   f.Publish(2000);
+128:   const auto first = f.Register(0);
+129:   const auto second = f.Register(1);
+130:   Check(campus::Value(f.Registration(first), "status") == "pending", "paid ticket pending");
+131:   f.Login("other");
+132:   Reject([&] { f.service.Receive(first, 2000, campus::RequestId()); }, "cross owner money");
+133:   f.Login("owner");
+134:   Reject([&] { f.service.Receive(first, 1999, campus::RequestId()); }, "wrong amount");
+135:   const auto request = campus::RequestId();
+136:   f.service.Receive(first, 2000, request);
+137:   Check(f.service.OperationResult(request) == first, "query successful request");
+138:   const auto logs = f.service.Logs().size();
+139:   Reject([&] { f.service.Receive(first, 2000, request); }, "duplicate request");
+140:   Check(f.service.Logs().size() == logs, "failure creates no log");
+141:   f.Login("p0");
+142:   f.service.Cancel(first, campus::RequestId());
+143:   Check(campus::Value(f.Registration(second), "status") == "pending", "paid waiter pending");
+144:   Check(campus::Number(f.Registration(second), "payment_due") == f.time + 1800,
+145:         "promotion starts payment timer");
+146:   f.Login("owner");
+147:   const auto refund = campus::Value(f.service.Refunds(f.event).front(), "id");
+148:   f.service.CompleteRefund(refund, campus::RequestId());
+149:   Reject([&] { f.service.CompleteRefund(refund, campus::RequestId()); }, "duplicate refund");
+150:   Check(campus::Value(f.Registration(first), "status") == "cancelled",
+151:         "refund never restores state");
+152: }
+153: 
+154: void TestTimeoutBoundary() {
+155:   Fixture f;
+156:   f.Publish(2000);
+157:   const auto first = f.Register(0);
+158:   const auto second = f.Register(1);
+159:   f.time += 1800;
+160:   f.Login("owner");
+161:   Reject([&] { f.service.Receive(first, 2000, campus::RequestId()); }, "exact payment deadline");
+162:   f.service.Tick();
+163:   Check(campus::Value(f.Registration(first), "status") == "cancelled", "timeout cancel");
+164:   Check(campus::Value(f.Registration(second), "status") == "pending", "timeout promote");
+165:   f.service.AbnormalReceipt(first, 2000, campus::RequestId());
+166:   Check(f.service.Refunds(f.event).size() == 1, "late actual payment refunded");
+167:   Check(campus::Value(f.Registration(first), "status") == "cancelled", "late receipt no recovery");
+168:   f.time += 1800;
+169:   f.service.Tick();
+170:   Check(campus::Value(f.Registration(second), "status") == "cancelled", "cutoff cancels pending");
+
+===== exp3/tests/core_tests.cpp:273-303 =====
+273: void TestRollbackBackupCsv() {
+274:   Fixture f;
+275:   f.Publish(2000);
+276:   const auto registration = f.Register(0);
+277:   f.Login("owner");
+278:   campus::Database fault(f.path);
+279:   fault.Execute(
+280:       "CREATE TRIGGER fail_log BEFORE INSERT ON logs BEGIN SELECT RAISE(ABORT,'injected failure'); "
+281:       "END");
+282:   Reject([&] { f.service.Receive(registration, 2000, campus::RequestId()); },
+283:          "log failure rollback");
+284:   Check(fault.Scalar("SELECT count(*) FROM receipts") == "0", "receipt rolled back");
+285:   Check(campus::Value(f.Registration(registration), "status") == "pending", "state rolled back");
+286:   fault.Execute("DROP TRIGGER fail_log");
+287:   f.service.Receive(registration, 2000, campus::RequestId());
+288:   f.service.ExportCsv(f.event, f.path + ".csv");
+289:   std::ifstream input(f.path + ".csv");
+290:   const std::string csv((std::istreambuf_iterator<char>(input)), std::istreambuf_iterator<char>());
+291:   Check(csv.find("'=HYPERLINK") != std::string::npos, "CSV formula neutralized");
+292:   f.Login("admin");
+293:   f.service.Backup(f.path + ".bak");
+294:   campus::Service restored(f.path + ".bak", [&f] { return f.time; });
+295:   restored.Login("admin", "TestPass2026!");
+296:   restored.CheckIntegrity();
+297:   Check(restored.Logs().size() == f.service.Logs().size(), "backup logs preserved");
+298:   restored.Login("owner", "TestPass2026!");
+299:   Check(campus::Value(restored.Registrations().front(), "received") == "2000",
+300:         "backup funds preserved");
+301: }
+302: 
+303: void TestConcurrentLastSeat() {
+
+===== exp3/tests/core_tests.cpp:330-405 =====
+330:   for (auto& worker : workers) {
+331:     worker.join();
+332:   }
+333:   Check(failures == 0, "all concurrent requests finish");
+334:   f.Login("owner");
+335:   const auto stats = f.service.Statistics(f.event).front();
+336:   Check(campus::Value(stats, "occupied") == "1", "no oversell");
+337:   Check(campus::Value(stats, "waiting") == "7", "remaining users queued");
+338:   f.Login("admin");
+339:   f.service.CheckIntegrity();
+340: }
+341: 
+342: void TestDraftValidation() {
+343:   Fixture f;
+344:   const auto event = f.service.CreateEvent("草稿", "", "", campus::RequestId());
+345:   Reject([&] { f.service.Submit(event, campus::RequestId()); }, "incomplete draft");
+346:   f.service.EditDraft(event, "草稿", "讲座", "介绍", campus::RequestId());
+347:   const auto session = f.service.AddSession(
+348:       event, {"场次", "地点", f.time + 1, f.time + 2, f.time + 3, 1}, campus::RequestId());
+349:   Reject([&] { f.service.AddTicket(session, "票", -1, 1, {"A"}, campus::RequestId()); },
+350:          "negative price");
+351:   Reject([&] { f.service.AddTicket(session, "票", 0, 2, {"A", "A"}, campus::RequestId()); },
+352:          "overlap seats");
+353:   Check(f.service.Tickets(session).empty(), "invalid ticket fully rolled back");
+354:   f.service.AddTicket(session, "票", 0, 2, {"A", "B"}, campus::RequestId());
+355:   Reject([&] { f.service.Submit(event, campus::RequestId()); }, "ticket sum exceeds capacity");
+356: }
+357: void TestDraftEditing() {
+358:   Fixture f;
+359:   const auto event = f.service.CreateEvent("草稿", "讲座", "介绍", campus::RequestId());
+360:   const auto session = f.service.AddSession(
+361:       event, {"一", "旧地点", f.time + 100, f.time + 200, f.time + 300, 2}, campus::RequestId());
+362:   const auto ticket = f.service.AddTicket(session, "旧票", 100, 1, {"A"}, campus::RequestId());
+363:   f.service.EditSessionDraft(session,
+364:                              {"新场次", "新地点", f.time + 100, f.time + 200, f.time + 300, 3},
+365:                              campus::RequestId());
+366:   f.service.EditTicketDraft(ticket, "新票", 0, {"B", "C"}, campus::RequestId());
+367:   Check(campus::Value(f.service.Tickets(session).front(), "capacity") == "2",
+368:         "ticket edit seats and capacity");
+369:   Reject([&] { f.service.EditTicketDraft(ticket, "错误", 0, {"D", "D"}, campus::RequestId()); },
+370:          "duplicate replacement seats");
+371:   Check(campus::Value(f.service.Tickets(session).front(), "name") == "新票",
+372:         "bad edit rolled back");
+373:   f.service.DeleteDraftChild("ticket", ticket, campus::RequestId());
+374:   Check(f.service.Tickets(session).empty(), "delete draft ticket");
+375:   f.service.DeleteDraftChild("session", session, campus::RequestId());
+376:   f.service.DeleteDraft(event, campus::RequestId());
+377:   Check(f.service.Events().empty(), "delete draft hierarchy");
+378: }
+379: 
+380: void TestPublishedTicketProtection() {
+381:   Fixture f;
+382:   f.Publish(2000);
+383:   f.Register(0);
+384:   f.Login("owner");
+385:   auto review = f.service.ProposeEdit(f.event, "音乐会", "文艺", "新介绍", campus::RequestId());
+386:   f.service.ProposeTicket(review, f.session, f.ticket, "普通票", 3000, {"A00"},
+387:                           campus::RequestId());
+388:   Check(f.service.ReviewDetails(review).find("3000") != std::string::npos,
+389:         "candidate visible for review");
+390:   f.Login("admin");
+391:   Reject([&] { f.service.Decide(review, true, "ok", campus::RequestId()); },
+392:          "price protected after registration");
+393:   Check(f.service.Versions(f.event).size() == 1, "failed approval no version");
+394:   f.Login("owner");
+395:   f.service.Withdraw(review, campus::RequestId());
+396:   review = f.service.ProposeEdit(f.event, "音乐会", "文艺", "新介绍", campus::RequestId());
+397:   f.service.ProposeSession(review, f.session,
+398:                            {"第一场", "仙林", f.time + 3600, f.time + 7200, f.time + 10800, 2},
+399:                            campus::RequestId());
+400:   f.service.ProposeTicket(review, f.session, "", "新票价", 3000, {"B01"}, campus::RequestId());
+401:   f.Login("admin");
+402:   f.service.Decide(review, true, "ok", campus::RequestId());
+403:   Check(f.service.Tickets(f.session).size() == 2, "new price uses new ticket");
+404:   Check(campus::Value(f.service.Tickets(f.session).front(), "price") == "2000",
+405:         "old ticket price unchanged");

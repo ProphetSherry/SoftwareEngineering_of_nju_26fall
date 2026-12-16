@@ -1,0 +1,14 @@
+AddressSanitizer:DEADLYSIGNAL
+=================================================================
+==26532==ERROR: AddressSanitizer: SEGV on unknown address 0x000000000000 (pc 0x0000004012e1 bp 0x7ffc65db8d40 sp 0x7ffc65db8d30 T0)
+==26532==The signal is caused by a WRITE memory access.
+==26532==Hint: address points to the zero page.
+    #0 0x4012e1 in NullWrite tests/memory_faults.cpp:19
+    #1 0x401397 in main tests/memory_faults.cpp:27
+    #2 0x737321a2a1c9  (/lib/x86_64-linux-gnu/libc.so.6+0x2a1c9) (BuildId: 36332baa6d9a6dea0fc8a69c4fabb902da2741ed)
+    #3 0x737321a2a28a in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x2a28a) (BuildId: 36332baa6d9a6dea0fc8a69c4fabb902da2741ed)
+    #4 0x401134 in _start (/tmp/tmp.9aThot1VOG/probe+0x401134) (BuildId: d47b162df753f48f857e7a4f0917585d3b1aafec)
+
+AddressSanitizer can not provide additional info.
+SUMMARY: AddressSanitizer: SEGV tests/memory_faults.cpp:19 in NullWrite
+==26532==ABORTING

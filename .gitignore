@@ -1,0 +1,8 @@
+# Machine-specific editor settings.
+/.vscode/
+.DS_Store
+Thumbs.db
+
+# Local working material; excluded from the experiment submission.
+/_extra/
+/实验4_*.zip

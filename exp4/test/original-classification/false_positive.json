@@ -1,0 +1,14 @@
+{
+  "1": {
+    "Tool": "Cppcheck",
+    "Rule": "knownConditionTrueFalse",
+    "CWE": "CWE-571",
+    "name": "误判页面比较恒真",
+    "File": "src/window.cpp",
+    "Line": "658",
+    "At": "if (refresh && !user_.empty() && page_ == previous_page) {",
+    "Category": "原有",
+    "Reason": "从我的活动编辑有待审申请的活动时，Run 默认 refresh=true，回调在第 815 行调用 ShowPage，第 571 行修改 page_，比较可为假。",
+    "Evidence": "evidence/cppcheck/diagnostics.txt"
+  }
+}

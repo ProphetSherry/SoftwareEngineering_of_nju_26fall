@@ -1,0 +1,38 @@
+[
+  {
+    "Tool": "Codex",
+    "Rule": "MEM-1",
+    "CWE": "CWE-401",
+    "name": "Memory Leak",
+    "File": "../../project/tests/memory_faults.cpp",
+    "Line": "5",
+    "At": "char* buffer = static_cast<char*>(std::malloc(64));",
+    "Category": "植入",
+    "Reason": "malloc 成功且非空时，函数返回未释放 64 字节；分配失败路径提前返回不构成泄漏。",
+    "Evidence": "../../test/evidence/current/evaluation/asan-1.log"
+  },
+  {
+    "Tool": "Codex",
+    "Rule": "MEM-2",
+    "CWE": "CWE-415",
+    "name": "Double Free",
+    "File": "../../project/tests/memory_faults.cpp",
+    "Line": "14",
+    "At": "std::free(buffer);",
+    "Category": "植入",
+    "Reason": "分配成功后第13行释放，第14行再次释放同一非空指针；不是对 nullptr 的合法释放。",
+    "Evidence": "../../test/evidence/current/evaluation/asan-2.log"
+  },
+  {
+    "Tool": "Codex",
+    "Rule": "MEM-3",
+    "CWE": "CWE-476",
+    "name": "NULL Pointer Dereference",
+    "File": "../../project/tests/memory_faults.cpp",
+    "Line": "19",
+    "At": "buffer[0] = 'A';",
+    "Category": "植入",
+    "Reason": "buffer 明确赋为 nullptr，随后执行写入，缺少非空条件。",
+    "Evidence": "../../test/evidence/current/evaluation/asan-3.log"
+  }
+]

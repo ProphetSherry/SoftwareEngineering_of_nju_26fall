@@ -1,0 +1,180 @@
+/home/chianti/26fall/SE/exp3/include/campus/database.h:4: [information] missingIncludeSystem: Include file: <sqlite3.h> not found. Please note: Cppcheck does not need standard library headers to get proper results.
+/home/chianti/26fall/SE/exp3/include/campus/database.h:6: [information] missingIncludeSystem: Include file: <cstdint> not found. Please note: Cppcheck does not need standard library headers to get proper results.
+/home/chianti/26fall/SE/exp3/include/campus/database.h:7: [information] missingIncludeSystem: Include file: <map> not found. Please note: Cppcheck does not need standard library headers to get proper results.
+/home/chianti/26fall/SE/exp3/include/campus/database.h:8: [information] missingIncludeSystem: Include file: <stdexcept> not found. Please note: Cppcheck does not need standard library headers to get proper results.
+/home/chianti/26fall/SE/exp3/include/campus/database.h:9: [information] missingIncludeSystem: Include file: <string> not found. Please note: Cppcheck does not need standard library headers to get proper results.
+/home/chianti/26fall/SE/exp3/include/campus/database.h:10: [information] missingIncludeSystem: Include file: <vector> not found. Please note: Cppcheck does not need standard library headers to get proper results.
+/home/chianti/26fall/SE/exp3/src/database.cpp:3: [information] missingIncludeSystem: Include file: <atomic> not found. Please note: Cppcheck does not need standard library headers to get proper results.
+/home/chianti/26fall/SE/exp3/src/database.cpp:4: [information] missingIncludeSystem: Include file: <chrono> not found. Please note: Cppcheck does not need standard library headers to get proper results.
+/home/chianti/26fall/SE/exp3/src/database.cpp:5: [information] missingIncludeSystem: Include file: <ctime> not found. Please note: Cppcheck does not need standard library headers to get proper results.
+/home/chianti/26fall/SE/exp3/src/database.cpp:6: [information] missingIncludeSystem: Include file: <iomanip> not found. Please note: Cppcheck does not need standard library headers to get proper results.
+/home/chianti/26fall/SE/exp3/src/database.cpp:7: [information] missingIncludeSystem: Include file: <memory> not found. Please note: Cppcheck does not need standard library headers to get proper results.
+/home/chianti/26fall/SE/exp3/src/database.cpp:8: [information] missingIncludeSystem: Include file: <sstream> not found. Please note: Cppcheck does not need standard library headers to get proper results.
+/home/chianti/26fall/SE/exp3/src/database.cpp:9: [information] missingIncludeSystem: Include file: <string> not found. Please note: Cppcheck does not need standard library headers to get proper results.
+/home/chianti/26fall/SE/exp3/src/database.cpp:10: [information] missingIncludeSystem: Include file: <utility> not found. Please note: Cppcheck does not need standard library headers to get proper results.
+/home/chianti/26fall/SE/exp3/src/database.cpp:11: [information] missingIncludeSystem: Include file: <vector> not found. Please note: Cppcheck does not need standard library headers to get proper results.
+/home/chianti/26fall/SE/exp3/include/campus/service.h:4: [information] missingIncludeSystem: Include file: <functional> not found. Please note: Cppcheck does not need standard library headers to get proper results.
+/home/chianti/26fall/SE/exp3/include/campus/service.h:5: [information] missingIncludeSystem: Include file: <string> not found. Please note: Cppcheck does not need standard library headers to get proper results.
+/home/chianti/26fall/SE/exp3/include/campus/service.h:6: [information] missingIncludeSystem: Include file: <vector> not found. Please note: Cppcheck does not need standard library headers to get proper results.
+/home/chianti/26fall/SE/exp3/src/service.cpp:3: [information] missingIncludeSystem: Include file: <crypt.h> not found. Please note: Cppcheck does not need standard library headers to get proper results.
+/home/chianti/26fall/SE/exp3/src/service.cpp:5: [information] missingIncludeSystem: Include file: <algorithm> not found. Please note: Cppcheck does not need standard library headers to get proper results.
+/home/chianti/26fall/SE/exp3/src/service.cpp:6: [information] missingIncludeSystem: Include file: <filesystem> not found. Please note: Cppcheck does not need standard library headers to get proper results.
+/home/chianti/26fall/SE/exp3/src/service.cpp:7: [information] missingIncludeSystem: Include file: <fstream> not found. Please note: Cppcheck does not need standard library headers to get proper results.
+/home/chianti/26fall/SE/exp3/src/service.cpp:8: [information] missingIncludeSystem: Include file: <map> not found. Please note: Cppcheck does not need standard library headers to get proper results.
+/home/chianti/26fall/SE/exp3/src/service.cpp:9: [information] missingIncludeSystem: Include file: <random> not found. Please note: Cppcheck does not need standard library headers to get proper results.
+/home/chianti/26fall/SE/exp3/src/service.cpp:10: [information] missingIncludeSystem: Include file: <set> not found. Please note: Cppcheck does not need standard library headers to get proper results.
+/home/chianti/26fall/SE/exp3/src/service.cpp:11: [information] missingIncludeSystem: Include file: <sstream> not found. Please note: Cppcheck does not need standard library headers to get proper results.
+/home/chianti/26fall/SE/exp3/src/service.cpp:12: [information] missingIncludeSystem: Include file: <string> not found. Please note: Cppcheck does not need standard library headers to get proper results.
+/home/chianti/26fall/SE/exp3/src/service.cpp:13: [information] missingIncludeSystem: Include file: <utility> not found. Please note: Cppcheck does not need standard library headers to get proper results.
+/home/chianti/26fall/SE/exp3/src/service.cpp:14: [information] missingIncludeSystem: Include file: <vector> not found. Please note: Cppcheck does not need standard library headers to get proper results.
+/home/chianti/26fall/SE/exp3/src/service.cpp:761: [style] useStlAlgorithm: Consider using std::any_of, std::all_of, std::none_of algorithm instead of a raw loop.
+/home/chianti/26fall/SE/exp3/src/service.cpp:805: [style] useStlAlgorithm: Consider using std::any_of, std::all_of, std::none_of algorithm instead of a raw loop.
+/home/chianti/26fall/SE/exp3/src/service.cpp:1282: [style] useStlAlgorithm: Consider using std::any_of algorithm instead of a raw loop.
+/home/chianti/26fall/SE/exp3/src/cli.cpp:1: [information] missingIncludeSystem: Include file: <iostream> not found. Please note: Cppcheck does not need standard library headers to get proper results.
+/home/chianti/26fall/SE/exp3/src/cli.cpp:2: [information] missingIncludeSystem: Include file: <string> not found. Please note: Cppcheck does not need standard library headers to get proper results.
+/home/chianti/26fall/SE/exp3/src/cli.cpp:37: [information] missingIncludeSystem: Include file: <iomanip> not found. Please note: Cppcheck does not need standard library headers to get proper results.
+/home/chianti/26fall/SE/exp3/src/cli.cpp:38: [information] missingIncludeSystem: Include file: <sstream> not found. Please note: Cppcheck does not need standard library headers to get proper results.
+/home/chianti/26fall/SE/exp3/src/cli.cpp:40: [style] constParameter: Parameter 'argv' can be declared as const array
+/home/chianti/26fall/SE/exp3/src/main.cpp:1: [information] missingIncludeSystem: Include file: <QApplication> not found. Please note: Cppcheck does not need standard library headers to get proper results.
+/home/chianti/26fall/SE/exp3/src/main.cpp:2: [information] missingIncludeSystem: Include file: <QDir> not found. Please note: Cppcheck does not need standard library headers to get proper results.
+/home/chianti/26fall/SE/exp3/src/main.cpp:3: [information] missingIncludeSystem: Include file: <QMessageBox> not found. Please note: Cppcheck does not need standard library headers to get proper results.
+/home/chianti/26fall/SE/exp3/src/main.cpp:4: [information] missingIncludeSystem: Include file: <QStandardPaths> not found. Please note: Cppcheck does not need standard library headers to get proper results.
+/home/chianti/26fall/SE/exp3/src/main.cpp:5: [information] missingIncludeSystem: Include file: <QTimer> not found. Please note: Cppcheck does not need standard library headers to get proper results.
+/home/chianti/26fall/SE/exp3/src/main.cpp:6: [information] missingIncludeSystem: Include file: <iostream> not found. Please note: Cppcheck does not need standard library headers to get proper results.
+/home/chianti/26fall/SE/exp3/src/main.cpp:7: [information] missingIncludeSystem: Include file: <string> not found. Please note: Cppcheck does not need standard library headers to get proper results.
+/home/chianti/26fall/SE/exp3/include/campus/window.h:4: [information] missingIncludeSystem: Include file: <QMainWindow> not found. Please note: Cppcheck does not need standard library headers to get proper results.
+/home/chianti/26fall/SE/exp3/include/campus/window.h:5: [information] missingIncludeSystem: Include file: <QMenu> not found. Please note: Cppcheck does not need standard library headers to get proper results.
+/home/chianti/26fall/SE/exp3/include/campus/window.h:6: [information] missingIncludeSystem: Include file: <QPushButton> not found. Please note: Cppcheck does not need standard library headers to get proper results.
+/home/chianti/26fall/SE/exp3/include/campus/window.h:7: [information] missingIncludeSystem: Include file: <QVBoxLayout> not found. Please note: Cppcheck does not need standard library headers to get proper results.
+/home/chianti/26fall/SE/exp3/include/campus/window.h:8: [information] missingIncludeSystem: Include file: <functional> not found. Please note: Cppcheck does not need standard library headers to get proper results.
+/home/chianti/26fall/SE/exp3/include/campus/window.h:9: [information] missingIncludeSystem: Include file: <map> not found. Please note: Cppcheck does not need standard library headers to get proper results.
+/home/chianti/26fall/SE/exp3/include/campus/window.h:10: [information] missingIncludeSystem: Include file: <string> not found. Please note: Cppcheck does not need standard library headers to get proper results.
+/home/chianti/26fall/SE/exp3/include/campus/window.h:11: [information] missingIncludeSystem: Include file: <vector> not found. Please note: Cppcheck does not need standard library headers to get proper results.
+/home/chianti/26fall/SE/exp3/src/window.cpp:3: [information] missingIncludeSystem: Include file: <QApplication> not found. Please note: Cppcheck does not need standard library headers to get proper results.
+/home/chianti/26fall/SE/exp3/src/window.cpp:4: [information] missingIncludeSystem: Include file: <QButtonGroup> not found. Please note: Cppcheck does not need standard library headers to get proper results.
+/home/chianti/26fall/SE/exp3/src/window.cpp:5: [information] missingIncludeSystem: Include file: <QCheckBox> not found. Please note: Cppcheck does not need standard library headers to get proper results.
+/home/chianti/26fall/SE/exp3/src/window.cpp:6: [information] missingIncludeSystem: Include file: <QComboBox> not found. Please note: Cppcheck does not need standard library headers to get proper results.
+/home/chianti/26fall/SE/exp3/src/window.cpp:7: [information] missingIncludeSystem: Include file: <QDateTimeEdit> not found. Please note: Cppcheck does not need standard library headers to get proper results.
+/home/chianti/26fall/SE/exp3/src/window.cpp:8: [information] missingIncludeSystem: Include file: <QDialog> not found. Please note: Cppcheck does not need standard library headers to get proper results.
+/home/chianti/26fall/SE/exp3/src/window.cpp:9: [information] missingIncludeSystem: Include file: <QDialogButtonBox> not found. Please note: Cppcheck does not need standard library headers to get proper results.
+/home/chianti/26fall/SE/exp3/src/window.cpp:10: [information] missingIncludeSystem: Include file: <QDir> not found. Please note: Cppcheck does not need standard library headers to get proper results.
+/home/chianti/26fall/SE/exp3/src/window.cpp:11: [information] missingIncludeSystem: Include file: <QDoubleSpinBox> not found. Please note: Cppcheck does not need standard library headers to get proper results.
+/home/chianti/26fall/SE/exp3/src/window.cpp:12: [information] missingIncludeSystem: Include file: <QFile> not found. Please note: Cppcheck does not need standard library headers to get proper results.
+/home/chianti/26fall/SE/exp3/src/window.cpp:13: [information] missingIncludeSystem: Include file: <QFileDialog> not found. Please note: Cppcheck does not need standard library headers to get proper results.
+/home/chianti/26fall/SE/exp3/src/window.cpp:14: [information] missingIncludeSystem: Include file: <QFormLayout> not found. Please note: Cppcheck does not need standard library headers to get proper results.
+/home/chianti/26fall/SE/exp3/src/window.cpp:15: [information] missingIncludeSystem: Include file: <QFrame> not found. Please note: Cppcheck does not need standard library headers to get proper results.
+/home/chianti/26fall/SE/exp3/src/window.cpp:16: [information] missingIncludeSystem: Include file: <QGridLayout> not found. Please note: Cppcheck does not need standard library headers to get proper results.
+/home/chianti/26fall/SE/exp3/src/window.cpp:17: [information] missingIncludeSystem: Include file: <QHeaderView> not found. Please note: Cppcheck does not need standard library headers to get proper results.
+/home/chianti/26fall/SE/exp3/src/window.cpp:18: [information] missingIncludeSystem: Include file: <QInputDialog> not found. Please note: Cppcheck does not need standard library headers to get proper results.
+/home/chianti/26fall/SE/exp3/src/window.cpp:19: [information] missingIncludeSystem: Include file: <QInputMethodEvent> not found. Please note: Cppcheck does not need standard library headers to get proper results.
+/home/chianti/26fall/SE/exp3/src/window.cpp:20: [information] missingIncludeSystem: Include file: <QLabel> not found. Please note: Cppcheck does not need standard library headers to get proper results.
+/home/chianti/26fall/SE/exp3/src/window.cpp:21: [information] missingIncludeSystem: Include file: <QLineEdit> not found. Please note: Cppcheck does not need standard library headers to get proper results.
+/home/chianti/26fall/SE/exp3/src/window.cpp:22: [information] missingIncludeSystem: Include file: <QMessageBox> not found. Please note: Cppcheck does not need standard library headers to get proper results.
+/home/chianti/26fall/SE/exp3/src/window.cpp:23: [information] missingIncludeSystem: Include file: <QMouseEvent> not found. Please note: Cppcheck does not need standard library headers to get proper results.
+/home/chianti/26fall/SE/exp3/src/window.cpp:24: [information] missingIncludeSystem: Include file: <QPushButton> not found. Please note: Cppcheck does not need standard library headers to get proper results.
+/home/chianti/26fall/SE/exp3/src/window.cpp:25: [information] missingIncludeSystem: Include file: <QRadioButton> not found. Please note: Cppcheck does not need standard library headers to get proper results.
+/home/chianti/26fall/SE/exp3/src/window.cpp:26: [information] missingIncludeSystem: Include file: <QScrollArea> not found. Please note: Cppcheck does not need standard library headers to get proper results.
+/home/chianti/26fall/SE/exp3/src/window.cpp:27: [information] missingIncludeSystem: Include file: <QScrollBar> not found. Please note: Cppcheck does not need standard library headers to get proper results.
+/home/chianti/26fall/SE/exp3/src/window.cpp:28: [information] missingIncludeSystem: Include file: <QSignalBlocker> not found. Please note: Cppcheck does not need standard library headers to get proper results.
+/home/chianti/26fall/SE/exp3/src/window.cpp:29: [information] missingIncludeSystem: Include file: <QSpinBox> not found. Please note: Cppcheck does not need standard library headers to get proper results.
+/home/chianti/26fall/SE/exp3/src/window.cpp:30: [information] missingIncludeSystem: Include file: <QSplitter> not found. Please note: Cppcheck does not need standard library headers to get proper results.
+/home/chianti/26fall/SE/exp3/src/window.cpp:31: [information] missingIncludeSystem: Include file: <QStandardPaths> not found. Please note: Cppcheck does not need standard library headers to get proper results.
+/home/chianti/26fall/SE/exp3/src/window.cpp:32: [information] missingIncludeSystem: Include file: <QStatusBar> not found. Please note: Cppcheck does not need standard library headers to get proper results.
+/home/chianti/26fall/SE/exp3/src/window.cpp:33: [information] missingIncludeSystem: Include file: <QTextEdit> not found. Please note: Cppcheck does not need standard library headers to get proper results.
+/home/chianti/26fall/SE/exp3/src/window.cpp:34: [information] missingIncludeSystem: Include file: <QTimer> not found. Please note: Cppcheck does not need standard library headers to get proper results.
+/home/chianti/26fall/SE/exp3/src/window.cpp:35: [information] missingIncludeSystem: Include file: <QToolButton> not found. Please note: Cppcheck does not need standard library headers to get proper results.
+/home/chianti/26fall/SE/exp3/src/window.cpp:36: [information] missingIncludeSystem: Include file: <algorithm> not found. Please note: Cppcheck does not need standard library headers to get proper results.
+/home/chianti/26fall/SE/exp3/src/window.cpp:37: [information] missingIncludeSystem: Include file: <memory> not found. Please note: Cppcheck does not need standard library headers to get proper results.
+/home/chianti/26fall/SE/exp3/src/window.cpp:38: [information] missingIncludeSystem: Include file: <string> not found. Please note: Cppcheck does not need standard library headers to get proper results.
+/home/chianti/26fall/SE/exp3/src/window.cpp:39: [information] missingIncludeSystem: Include file: <utility> not found. Please note: Cppcheck does not need standard library headers to get proper results.
+/home/chianti/26fall/SE/exp3/src/window.cpp:40: [information] missingIncludeSystem: Include file: <vector> not found. Please note: Cppcheck does not need standard library headers to get proper results.
+/home/chianti/26fall/SE/exp3/src/window.cpp:658: [style] knownConditionTrueFalse: Condition 'page_==previous_page' is always true
+/home/chianti/26fall/SE/exp3/src/window.cpp:731: [style] useStlAlgorithm: Consider using std::copy_if algorithm instead of a raw loop.
+/home/chianti/26fall/SE/exp3/src/window.cpp:766: [style] useStlAlgorithm: Consider using std::any_of, std::all_of, std::none_of algorithm instead of a raw loop.
+/home/chianti/26fall/SE/exp3/src/window.cpp:791: [style] useStlAlgorithm: Consider using std::accumulate algorithm instead of a raw loop.
+/home/chianti/26fall/SE/exp3/src/window.cpp:798: [style] useStlAlgorithm: Consider using std::any_of, std::all_of, std::none_of algorithm instead of a raw loop.
+/home/chianti/26fall/SE/exp3/src/window.cpp:1095: [style] useStlAlgorithm: Consider using std::transform algorithm instead of a raw loop.
+/home/chianti/26fall/SE/exp3/src/window.cpp:1394: [style] useStlAlgorithm: Consider using std::transform algorithm instead of a raw loop.
+/home/chianti/26fall/SE/exp3/src/window.cpp:1520: [style] useStlAlgorithm: Consider using std::copy_if algorithm instead of a raw loop.
+/home/chianti/26fall/SE/exp3/src/window.cpp:1566: [style] useStlAlgorithm: Consider using std::transform algorithm instead of a raw loop.
+/home/chianti/26fall/SE/exp3/src/window.cpp:2236: [style] useStlAlgorithm: Consider using std::find_if algorithm instead of a raw loop.
+/home/chianti/26fall/SE/exp3/tests/core_tests.cpp:1: [information] missingIncludeSystem: Include file: <atomic> not found. Please note: Cppcheck does not need standard library headers to get proper results.
+/home/chianti/26fall/SE/exp3/tests/core_tests.cpp:2: [information] missingIncludeSystem: Include file: <filesystem> not found. Please note: Cppcheck does not need standard library headers to get proper results.
+/home/chianti/26fall/SE/exp3/tests/core_tests.cpp:3: [information] missingIncludeSystem: Include file: <fstream> not found. Please note: Cppcheck does not need standard library headers to get proper results.
+/home/chianti/26fall/SE/exp3/tests/core_tests.cpp:4: [information] missingIncludeSystem: Include file: <functional> not found. Please note: Cppcheck does not need standard library headers to get proper results.
+/home/chianti/26fall/SE/exp3/tests/core_tests.cpp:5: [information] missingIncludeSystem: Include file: <iostream> not found. Please note: Cppcheck does not need standard library headers to get proper results.
+/home/chianti/26fall/SE/exp3/tests/core_tests.cpp:6: [information] missingIncludeSystem: Include file: <stdexcept> not found. Please note: Cppcheck does not need standard library headers to get proper results.
+/home/chianti/26fall/SE/exp3/tests/core_tests.cpp:7: [information] missingIncludeSystem: Include file: <string> not found. Please note: Cppcheck does not need standard library headers to get proper results.
+/home/chianti/26fall/SE/exp3/tests/core_tests.cpp:8: [information] missingIncludeSystem: Include file: <thread> not found. Please note: Cppcheck does not need standard library headers to get proper results.
+/home/chianti/26fall/SE/exp3/tests/core_tests.cpp:9: [information] missingIncludeSystem: Include file: <vector> not found. Please note: Cppcheck does not need standard library headers to get proper results.
+/home/chianti/26fall/SE/exp3/tests/core_tests.cpp:645: [style] constParameterReference: Parameter 'f' can be declared as reference to const
+/home/chianti/26fall/SE/exp3/tests/core_tests.cpp:98: [style] useStlAlgorithm: Consider using std::find_if algorithm instead of a raw loop.
+/home/chianti/26fall/SE/exp3/tests/core_tests.cpp:606: [style] useStlAlgorithm: Consider using std::transform algorithm instead of a raw loop.
+/home/chianti/26fall/SE/exp3/tests/core_tests.cpp:638: [style] useStlAlgorithm: Consider using std::count_if algorithm instead of a raw loop.
+/home/chianti/26fall/SE/exp3/tools/benchmark.cpp:1: [information] missingIncludeSystem: Include file: <algorithm> not found. Please note: Cppcheck does not need standard library headers to get proper results.
+/home/chianti/26fall/SE/exp3/tools/benchmark.cpp:2: [information] missingIncludeSystem: Include file: <atomic> not found. Please note: Cppcheck does not need standard library headers to get proper results.
+/home/chianti/26fall/SE/exp3/tools/benchmark.cpp:3: [information] missingIncludeSystem: Include file: <chrono> not found. Please note: Cppcheck does not need standard library headers to get proper results.
+/home/chianti/26fall/SE/exp3/tools/benchmark.cpp:4: [information] missingIncludeSystem: Include file: <filesystem> not found. Please note: Cppcheck does not need standard library headers to get proper results.
+/home/chianti/26fall/SE/exp3/tools/benchmark.cpp:5: [information] missingIncludeSystem: Include file: <iomanip> not found. Please note: Cppcheck does not need standard library headers to get proper results.
+/home/chianti/26fall/SE/exp3/tools/benchmark.cpp:6: [information] missingIncludeSystem: Include file: <iostream> not found. Please note: Cppcheck does not need standard library headers to get proper results.
+/home/chianti/26fall/SE/exp3/tools/benchmark.cpp:7: [information] missingIncludeSystem: Include file: <mutex> not found. Please note: Cppcheck does not need standard library headers to get proper results.
+/home/chianti/26fall/SE/exp3/tools/benchmark.cpp:8: [information] missingIncludeSystem: Include file: <string> not found. Please note: Cppcheck does not need standard library headers to get proper results.
+/home/chianti/26fall/SE/exp3/tools/benchmark.cpp:9: [information] missingIncludeSystem: Include file: <thread> not found. Please note: Cppcheck does not need standard library headers to get proper results.
+/home/chianti/26fall/SE/exp3/tools/benchmark.cpp:10: [information] missingIncludeSystem: Include file: <vector> not found. Please note: Cppcheck does not need standard library headers to get proper results.
+/home/chianti/26fall/SE/exp3/tests/gui_tests.cpp:1: [information] missingIncludeSystem: Include file: <QApplication> not found. Please note: Cppcheck does not need standard library headers to get proper results.
+/home/chianti/26fall/SE/exp3/tests/gui_tests.cpp:2: [information] missingIncludeSystem: Include file: <QComboBox> not found. Please note: Cppcheck does not need standard library headers to get proper results.
+/home/chianti/26fall/SE/exp3/tests/gui_tests.cpp:3: [information] missingIncludeSystem: Include file: <QInputMethodEvent> not found. Please note: Cppcheck does not need standard library headers to get proper results.
+/home/chianti/26fall/SE/exp3/tests/gui_tests.cpp:4: [information] missingIncludeSystem: Include file: <QLineEdit> not found. Please note: Cppcheck does not need standard library headers to get proper results.
+/home/chianti/26fall/SE/exp3/tests/gui_tests.cpp:5: [information] missingIncludeSystem: Include file: <QPushButton> not found. Please note: Cppcheck does not need standard library headers to get proper results.
+/home/chianti/26fall/SE/exp3/tests/gui_tests.cpp:6: [information] missingIncludeSystem: Include file: <QSpinBox> not found. Please note: Cppcheck does not need standard library headers to get proper results.
+/home/chianti/26fall/SE/exp3/tests/gui_tests.cpp:7: [information] missingIncludeSystem: Include file: <QTextEdit> not found. Please note: Cppcheck does not need standard library headers to get proper results.
+/home/chianti/26fall/SE/exp3/tests/gui_tests.cpp:8: [information] missingIncludeSystem: Include file: <QTimer> not found. Please note: Cppcheck does not need standard library headers to get proper results.
+/home/chianti/26fall/SE/exp3/tests/gui_tests.cpp:9: [information] missingIncludeSystem: Include file: <cstdint> not found. Please note: Cppcheck does not need standard library headers to get proper results.
+/home/chianti/26fall/SE/exp3/tests/gui_tests.cpp:10: [information] missingIncludeSystem: Include file: <filesystem> not found. Please note: Cppcheck does not need standard library headers to get proper results.
+/home/chianti/26fall/SE/exp3/tests/gui_tests.cpp:11: [information] missingIncludeSystem: Include file: <iostream> not found. Please note: Cppcheck does not need standard library headers to get proper results.
+/home/chianti/26fall/SE/exp3/tests/gui_tests.cpp:12: [information] missingIncludeSystem: Include file: <stdexcept> not found. Please note: Cppcheck does not need standard library headers to get proper results.
+/home/chianti/26fall/SE/exp3/tests/gui_tests.cpp:13: [information] missingIncludeSystem: Include file: <string> not found. Please note: Cppcheck does not need standard library headers to get proper results.
+/home/chianti/26fall/SE/exp3/tests/button_tests.cpp:1: [information] missingIncludeSystem: Include file: <QAction> not found. Please note: Cppcheck does not need standard library headers to get proper results.
+/home/chianti/26fall/SE/exp3/tests/button_tests.cpp:2: [information] missingIncludeSystem: Include file: <QApplication> not found. Please note: Cppcheck does not need standard library headers to get proper results.
+/home/chianti/26fall/SE/exp3/tests/button_tests.cpp:3: [information] missingIncludeSystem: Include file: <QButtonGroup> not found. Please note: Cppcheck does not need standard library headers to get proper results.
+/home/chianti/26fall/SE/exp3/tests/button_tests.cpp:4: [information] missingIncludeSystem: Include file: <QCheckBox> not found. Please note: Cppcheck does not need standard library headers to get proper results.
+/home/chianti/26fall/SE/exp3/tests/button_tests.cpp:5: [information] missingIncludeSystem: Include file: <QComboBox> not found. Please note: Cppcheck does not need standard library headers to get proper results.
+/home/chianti/26fall/SE/exp3/tests/button_tests.cpp:6: [information] missingIncludeSystem: Include file: <QDateTimeEdit> not found. Please note: Cppcheck does not need standard library headers to get proper results.
+/home/chianti/26fall/SE/exp3/tests/button_tests.cpp:7: [information] missingIncludeSystem: Include file: <QDialog> not found. Please note: Cppcheck does not need standard library headers to get proper results.
+/home/chianti/26fall/SE/exp3/tests/button_tests.cpp:8: [information] missingIncludeSystem: Include file: <QDialogButtonBox> not found. Please note: Cppcheck does not need standard library headers to get proper results.
+/home/chianti/26fall/SE/exp3/tests/button_tests.cpp:9: [information] missingIncludeSystem: Include file: <QFile> not found. Please note: Cppcheck does not need standard library headers to get proper results.
+/home/chianti/26fall/SE/exp3/tests/button_tests.cpp:10: [information] missingIncludeSystem: Include file: <QFileDialog> not found. Please note: Cppcheck does not need standard library headers to get proper results.
+/home/chianti/26fall/SE/exp3/tests/button_tests.cpp:11: [information] missingIncludeSystem: Include file: <QFileInfo> not found. Please note: Cppcheck does not need standard library headers to get proper results.
+/home/chianti/26fall/SE/exp3/tests/button_tests.cpp:12: [information] missingIncludeSystem: Include file: <QFormLayout> not found. Please note: Cppcheck does not need standard library headers to get proper results.
+/home/chianti/26fall/SE/exp3/tests/button_tests.cpp:13: [information] missingIncludeSystem: Include file: <QFrame> not found. Please note: Cppcheck does not need standard library headers to get proper results.
+/home/chianti/26fall/SE/exp3/tests/button_tests.cpp:14: [information] missingIncludeSystem: Include file: <QInputDialog> not found. Please note: Cppcheck does not need standard library headers to get proper results.
+/home/chianti/26fall/SE/exp3/tests/button_tests.cpp:15: [information] missingIncludeSystem: Include file: <QJsonArray> not found. Please note: Cppcheck does not need standard library headers to get proper results.
+/home/chianti/26fall/SE/exp3/tests/button_tests.cpp:16: [information] missingIncludeSystem: Include file: <QJsonDocument> not found. Please note: Cppcheck does not need standard library headers to get proper results.
+/home/chianti/26fall/SE/exp3/tests/button_tests.cpp:17: [information] missingIncludeSystem: Include file: <QJsonObject> not found. Please note: Cppcheck does not need standard library headers to get proper results.
+/home/chianti/26fall/SE/exp3/tests/button_tests.cpp:18: [information] missingIncludeSystem: Include file: <QLabel> not found. Please note: Cppcheck does not need standard library headers to get proper results.
+/home/chianti/26fall/SE/exp3/tests/button_tests.cpp:19: [information] missingIncludeSystem: Include file: <QLineEdit> not found. Please note: Cppcheck does not need standard library headers to get proper results.
+/home/chianti/26fall/SE/exp3/tests/button_tests.cpp:20: [information] missingIncludeSystem: Include file: <QMenu> not found. Please note: Cppcheck does not need standard library headers to get proper results.
+/home/chianti/26fall/SE/exp3/tests/button_tests.cpp:21: [information] missingIncludeSystem: Include file: <QMessageBox> not found. Please note: Cppcheck does not need standard library headers to get proper results.
+/home/chianti/26fall/SE/exp3/tests/button_tests.cpp:22: [information] missingIncludeSystem: Include file: <QMouseEvent> not found. Please note: Cppcheck does not need standard library headers to get proper results.
+/home/chianti/26fall/SE/exp3/tests/button_tests.cpp:23: [information] missingIncludeSystem: Include file: <QPushButton> not found. Please note: Cppcheck does not need standard library headers to get proper results.
+/home/chianti/26fall/SE/exp3/tests/button_tests.cpp:24: [information] missingIncludeSystem: Include file: <QRadioButton> not found. Please note: Cppcheck does not need standard library headers to get proper results.
+/home/chianti/26fall/SE/exp3/tests/button_tests.cpp:25: [information] missingIncludeSystem: Include file: <QScrollArea> not found. Please note: Cppcheck does not need standard library headers to get proper results.
+/home/chianti/26fall/SE/exp3/tests/button_tests.cpp:26: [information] missingIncludeSystem: Include file: <QScrollBar> not found. Please note: Cppcheck does not need standard library headers to get proper results.
+/home/chianti/26fall/SE/exp3/tests/button_tests.cpp:27: [information] missingIncludeSystem: Include file: <QSpinBox> not found. Please note: Cppcheck does not need standard library headers to get proper results.
+/home/chianti/26fall/SE/exp3/tests/button_tests.cpp:28: [information] missingIncludeSystem: Include file: <QTextEdit> not found. Please note: Cppcheck does not need standard library headers to get proper results.
+/home/chianti/26fall/SE/exp3/tests/button_tests.cpp:29: [information] missingIncludeSystem: Include file: <QTimer> not found. Please note: Cppcheck does not need standard library headers to get proper results.
+/home/chianti/26fall/SE/exp3/tests/button_tests.cpp:30: [information] missingIncludeSystem: Include file: <QToolButton> not found. Please note: Cppcheck does not need standard library headers to get proper results.
+/home/chianti/26fall/SE/exp3/tests/button_tests.cpp:31: [information] missingIncludeSystem: Include file: <filesystem> not found. Please note: Cppcheck does not need standard library headers to get proper results.
+/home/chianti/26fall/SE/exp3/tests/button_tests.cpp:32: [information] missingIncludeSystem: Include file: <functional> not found. Please note: Cppcheck does not need standard library headers to get proper results.
+/home/chianti/26fall/SE/exp3/tests/button_tests.cpp:33: [information] missingIncludeSystem: Include file: <iostream> not found. Please note: Cppcheck does not need standard library headers to get proper results.
+/home/chianti/26fall/SE/exp3/tests/button_tests.cpp:34: [information] missingIncludeSystem: Include file: <memory> not found. Please note: Cppcheck does not need standard library headers to get proper results.
+/home/chianti/26fall/SE/exp3/tests/button_tests.cpp:35: [information] missingIncludeSystem: Include file: <stdexcept> not found. Please note: Cppcheck does not need standard library headers to get proper results.
+/home/chianti/26fall/SE/exp3/tests/button_tests.cpp:36: [information] missingIncludeSystem: Include file: <string> not found. Please note: Cppcheck does not need standard library headers to get proper results.
+/home/chianti/26fall/SE/exp3/tests/button_tests.cpp:37: [information] missingIncludeSystem: Include file: <vector> not found. Please note: Cppcheck does not need standard library headers to get proper results.
+/home/chianti/26fall/SE/exp3/tests/button_tests.cpp:86: [style] constVariablePointer: Variable 'label' can be declared as pointer to const
+/home/chianti/26fall/SE/exp3/tests/button_tests.cpp:95: [style] constVariablePointer: Variable 'label' can be declared as pointer to const
+/home/chianti/26fall/SE/exp3/tests/button_tests.cpp:86: [style] useStlAlgorithm: Consider using std::any_of algorithm instead of a raw loop.
+/home/chianti/26fall/SE/exp3/tests/button_tests.cpp:96: [style] useStlAlgorithm: Consider using std::any_of algorithm instead of a raw loop.
+/home/chianti/26fall/SE/exp3/tests/button_tests.cpp:299: [style] useStlAlgorithm: Consider using std::find_if algorithm instead of a raw loop.
+/home/chianti/26fall/SE/exp3/tests/button_tests.cpp:341: [style] useStlAlgorithm: Consider using std::find_if algorithm instead of a raw loop.
+:: [information] checkersReport: Active checkers: 162/592 (use --checkers-report=<filename> to see details)

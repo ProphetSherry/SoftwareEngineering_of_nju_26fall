@@ -1,0 +1,14 @@
+{
+  "1": {
+    "Tool": "Cppcheck",
+    "Rule": "nullPointer",
+    "CWE": "CWE-476",
+    "name": "NULL Pointer Dereference",
+    "File": "../../project/tests/memory_faults.cpp",
+    "Line": "19",
+    "At": "buffer[0] = 'A';",
+    "Category": "植入",
+    "Reason": "第 18 行赋空后向地址 0 写入。",
+    "Evidence": "../../test/evidence/evaluation/cppcheck.log"
+  }
+}

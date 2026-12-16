@@ -1,0 +1,14 @@
+GCC 13.3.0 campus::CsvCell calls: 18
+Line coverage: 12/12 = 100.00%
+src/database.cpp:337 hits=18
+src/database.cpp:338 hits=18
+src/database.cpp:339 hits=31
+src/database.cpp:340 hits=13
+src/database.cpp:341 hits=7
+src/database.cpp:343 hits=18
+src/database.cpp:344 hits=4170
+src/database.cpp:345 hits=4152
+src/database.cpp:346 hits=7
+src/database.cpp:348 hits=4152
+src/database.cpp:350 hits=36
+src/database.cpp:351 hits=18

@@ -1,0 +1,30 @@
+{
+  "version": "Cppcheck 2.13.0",
+  "by_severity": {
+    "information": 156,
+    "style": 24
+  },
+  "by_id": {
+    "missingIncludeSystem": 155,
+    "useStlAlgorithm": 19,
+    "constParameter": 1,
+    "knownConditionTrueFalse": 1,
+    "constParameterReference": 1,
+    "constVariablePointer": 2,
+    "checkersReport": 1
+  },
+  "source_sha256": {
+    "src/cli.cpp": "57588a06a73a1ec1fcb8dd8c38e5f27625d8f6be1f4665bc84e0057ae4c53c87",
+    "src/database.cpp": "369003da71989db862a5aeac1fd5cb4db1266ad6fc598ac19ae5936d66a6f5cb",
+    "src/main.cpp": "fb16ca49a06f2dd83f0697447b13577d97acd6e5e6f8ff1677d18f7ac55a9564",
+    "src/service.cpp": "87d0969c48166d236ac14e245d546bdc42284665be755bf90010d2feb655c921",
+    "src/window.cpp": "e82c8f3ba675f9f542fbbbf3021509ef255dd1cd69285ad8c5731079e7d7d901",
+    "include/campus/database.h": "32ed80485eec557c04170ed83e8cd1748de2a4a28ef616efff1180562f2c333c",
+    "include/campus/service.h": "8f21fd506e1fdd0d2a82d7df2d04ce77543df9d8466cc522f143c6dc82441d8d",
+    "include/campus/window.h": "1dd4ed3bb546590060b9b35a7f78e38a673e44187405daa5be54f107df5084a4",
+    "tests/button_tests.cpp": "32e6a4d4601ccbed521065310c0dc055d110d6996e62cf669dc9d8d87d1dc9f7",
+    "tests/core_tests.cpp": "acc2aba62662c3069c3562475a9e1dd4e1b262ef0a0141d5ff11a915aa1a7834",
+    "tests/gui_tests.cpp": "a7e395b231dfc65eed0f8164372db8df33e20d3321ed6dcaf7b7ca9223569e92",
+    "tools/benchmark.cpp": "7be4e0ff5263f1c316fa7bb5c4323aa79254d6e20b3d342482621fc26563b0a6"
+  }
+}

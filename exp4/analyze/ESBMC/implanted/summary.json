@@ -1,0 +1,50 @@
+[
+  {
+    "mode": 1,
+    "command": [
+      "/tmp/exp4-esbmc/release/bin/esbmc",
+      "formal/memory_harness.cpp",
+      "-DMODE=1",
+      "--64",
+      "--unwind",
+      "8",
+      "--memory-leak-check",
+      "--multi-property",
+      "--z3"
+    ],
+    "exit_code": 1,
+    "verification_failed": true
+  },
+  {
+    "mode": 2,
+    "command": [
+      "/tmp/exp4-esbmc/release/bin/esbmc",
+      "formal/memory_harness.cpp",
+      "-DMODE=2",
+      "--64",
+      "--unwind",
+      "8",
+      "--memory-leak-check",
+      "--multi-property",
+      "--z3"
+    ],
+    "exit_code": 1,
+    "verification_failed": true
+  },
+  {
+    "mode": 3,
+    "command": [
+      "/tmp/exp4-esbmc/release/bin/esbmc",
+      "formal/memory_harness.cpp",
+      "-DMODE=3",
+      "--64",
+      "--unwind",
+      "8",
+      "--memory-leak-check",
+      "--multi-property",
+      "--z3"
+    ],
+    "exit_code": 1,
+    "verification_failed": true
+  }
+]

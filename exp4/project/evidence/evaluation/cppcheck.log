@@ -1,0 +1,9 @@
+tests/memory_faults.cpp:19:3: error: Null pointer dereference: buffer [nullPointer]
+  buffer[0] = 'A';
+  ^
+tests/memory_faults.cpp:18:18: note: Assignment 'buffer=nullptr', assigned value is 0
+  char* buffer = nullptr;
+                 ^
+tests/memory_faults.cpp:19:3: note: Null pointer dereference
+  buffer[0] = 'A';
+  ^
